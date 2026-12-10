@@ -234,7 +234,7 @@ export const ExportView: React.FC<ExportViewProps> = ({ workspaceId }) => {
               onChange={(e) => setSyncToViewer(e.target.checked)}
               className="rounded border-slate-300 text-blue-600"
             />
-            公開検索ビューア（<code>02_search_viewer/scores_data.json</code>）へも同時反映する
+            公開検索ビューア（<code>viewer/scores_data.json</code>）へも同時反映する
           </label>
 
           <button

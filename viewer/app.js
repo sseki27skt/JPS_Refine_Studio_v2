@@ -285,8 +285,8 @@ function renderCards() {
                     <h3 style="color: var(--text-main); font-size: 1.25rem;">公開用データセットが未エクスポートです</h3>
                     <p style="margin-top: 0.5rem; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.6;">
                         現在、表示可能な精緻化済み楽譜メタデータが存在しません。<br>
-                        <code>01_cleansing_studio</code> を起動し、Step 5 で <strong>「統合検索ポータル用データ出力」</strong> を実行するか、<br>
-                        <code>python3 02_search_viewer/build_viewer_data.py</code> を実行してデータを生成してください。
+                        <code>./start.sh</code>（または <code>./dev.sh</code>）で JPS Refine Studio v2 を起動し、Step 5 で <strong>「公開検索ビューアへも同時反映」</strong> を実行するか、<br>
+                        <code>uv run python viewer/build_viewer_data.py</code> を実行してデータを生成してください。
                     </p>
                 </div>
             `;
@@ -511,7 +511,7 @@ async function loadProvenanceData() {
 
     // 1. Try to load Acquisition Manifest
     try {
-        const manifestRes = await fetch('../data/acquisition_manifest.json').catch(() => fetch('data/acquisition_manifest.json'));
+        const manifestRes = await fetch('data/acquisition_manifest.json').catch(() => fetch('../data/acquisition_manifest.json'));
         if (manifestRes && manifestRes.ok) {
             const manifest = await manifestRes.json();
             const initCond = manifest.initial_condition || {};
@@ -535,7 +535,7 @@ async function loadProvenanceData() {
 
     // 2. Try to load PRISMA Flow Summary
     try {
-        const prismaRes = await fetch('../data/prisma_flow_summary.json').catch(() => fetch('data/prisma_flow_summary.json'));
+        const prismaRes = await fetch('data/prisma_flow_summary.json').catch(() => fetch('../data/prisma_flow_summary.json'));
         if (prismaRes && prismaRes.ok) {
             const flow = await prismaRes.json();
             const counts = flow.counts || flow || {};

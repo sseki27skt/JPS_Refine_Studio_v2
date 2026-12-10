@@ -4,13 +4,13 @@
 日本文化資源（Japan Search）等の数万〜数十万件規模の書誌・メタデータを収集・クレンジング・キュレーションし、学術監査パッケージおよび検索ビューワー用データを生成するためのデスクトップ Web アプリケーション。
 
 - メインシステム (v2): `backend/` (Python, FastAPI, DuckDB) ＋ `frontend/` (React 18, TypeScript, Vite, Tailwind CSS)
-- 公開ビューワー: `02_search_viewer/` (静的 Web: HTML, CSS, Vanilla JS)
+- 公開ビューワー: `viewer/` (静的 Web: HTML, CSS, Vanilla JS)
 
 ---
 
 ## 基本行動規範
 1. **最小限の破壊**: 既存の動作しているフィルタロジック（NDC判定、正規表現、N-gram判定、SPARQLクエリ等）を無断で書き換えない。
-2. **スコープの遵守**: 明示的な指示がない限り、`02_search_viewer/`、`archive/`、`backend/app/data/default_rules/` 配下のマスターデータは触らない。
+2. **スコープの遵守**: 明示的な指示がない限り、`viewer/` および `backend/app/data/default_rules/` 配下のマスターデータは触らない。
 3. **ローカル検証の徹底**: ファイル変更後は必ず `uv run` を用いた Python 構文チェック・テスト、およびフロントエンド変更時は `npm run build`（`tsc && vite build`）を実行し、エラーのない状態を維持する。
 
 ---

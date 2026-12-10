@@ -89,12 +89,11 @@ JPS_Refine_Studio_v2/
 │   │   ├── components/             # Header, Sidebar, JobProgressBar, NdcSelector, RuleImpactDrawer
 │   │   └── views/                  # Workspace, Dashboard, Fetch, Type/About/Ngram/LLM, Review, Export
 │   └── package.json
-├── 02_search_viewer/               # 静的検索ビューア (HTML / CSS / Vanilla JS)
+├── viewer/                         # 静的検索ビューア (HTML / CSS / Vanilla JS)
 ├── data/
 │   ├── presets/fetch/              # 取得条件プリセット
 │   └── workspaces/<ws_id>/         # ワークスペース別データ (data/, rules/, snapshots/, exports/)
-├── docs/                           # 設計・改修ドキュメント
-├── archive/                        # 過去データ資産・旧スクリプト
+├── docs/                           # v2 設計・改修ドキュメント
 ├── requirements.txt                # Python 依存関係一覧
 ├── dev.sh                          # 開発用一括起動スクリプト (HMR)
 └── start.sh                        # 本番用単一ポート統合起動スクリプト (Port 8000)
@@ -112,10 +111,13 @@ uv run python backend/test_e2e_pipeline.py
 cd frontend && npm run build
 ```
 
-## 検索ビューア (`02_search_viewer`) のローカル確認
+## 検索ビューア (`viewer/`) のローカル確認
 
 ```bash
-cd 02_search_viewer
+# 任意: CLIから最新ワークスペースのデータを viewer/ へ反映する場合
+uv run python viewer/build_viewer_data.py
+
+cd viewer
 python3 -m http.server 8080
 ```
-ブラウザで http://localhost:8080 を開くと、Step 5 で `02_search_viewer/scores_data.json` へ反映したデータセットを閲覧できます。
+ブラウザで http://localhost:8080 を開くと、Step 5 で `viewer/scores_data.json` へ反映したデータセットおよび PRISMA 監査証跡を閲覧できます。

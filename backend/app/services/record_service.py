@@ -277,10 +277,21 @@ class RecordService:
 
         synced_viewer_path = None
         if sync_to_viewer:
+            import shutil
             viewer_export_path = paths["PATH_EXPORT_JSON"]
-            os.makedirs(os.path.dirname(viewer_export_path), exist_ok=True)
+            viewer_dir = os.path.dirname(viewer_export_path)
+            viewer_data_dir = os.path.join(viewer_dir, "data")
+            os.makedirs(viewer_data_dir, exist_ok=True)
             with open(viewer_export_path, "w", encoding="utf-8") as f:
                 json.dump(viewer_records, f, ensure_ascii=False, indent=2)
+            for src_p, dst_name in [
+                (audit_csv_path, "complete_audit_trail.csv"),
+                (paths["PATH_ACQUISITION_MANIFEST"], "acquisition_manifest.json"),
+                (prisma_json_path, "prisma_flow_summary.json"),
+                (prisma_md_path, "prisma_flow_report.md"),
+            ]:
+                if os.path.exists(src_p):
+                    shutil.copy2(src_p, os.path.join(viewer_data_dir, dst_name))
             synced_viewer_path = viewer_export_path
 
         return {

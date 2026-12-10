@@ -14,7 +14,7 @@ PROJECT_ROOT = BACKEND_DIR.parent
 DATA_DIR = PROJECT_ROOT / "data"
 WORKSPACES_DIR = DATA_DIR / "workspaces"
 DEFAULT_RULES_DIR = APP_DIR / "data" / "default_rules"
-VIEWER_DIR = PROJECT_ROOT / "02_search_viewer"
+VIEWER_DIR = PROJECT_ROOT / "viewer"
 PRESETS_DIR = DATA_DIR / "presets" / "fetch"
 
 # キャッシュパス

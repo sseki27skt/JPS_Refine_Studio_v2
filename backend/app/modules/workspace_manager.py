@@ -47,7 +47,7 @@ class WorkspaceManager:
         self.data_root = os.path.join(self.project_root, "data")
         self.workspaces_root = os.path.join(self.data_root, "workspaces")
         self.default_rules_dir = os.path.join(self.base_dir, "data", "default_rules")
-        self.viewer_dir = os.path.join(self.project_root, "02_search_viewer")
+        self.viewer_dir = os.path.join(self.project_root, "viewer")
 
         os.makedirs(self.workspaces_root, exist_ok=True)
         self._migrate_legacy_data_if_needed()

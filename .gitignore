@@ -85,7 +85,7 @@ data/fetch_job_status.json
 data/fetch_job_status.json.tmp
 data/workspaces/
 data/backups/
-archive/data/
+viewer/data/
 
 # Whitelist: システム稼働に必要な軽量APIキャッシュ・辞書のみ許可
 !data/ndc_api_cache.json
