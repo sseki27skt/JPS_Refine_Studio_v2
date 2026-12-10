@@ -1,0 +1,32 @@
+{
+  "490": {
+    "status": 200,
+    "label": "病因と治療",
+    "prefLabel": "病因と治療",
+    "uri": "http://id.ndl.go.jp/class/ndc10/490"
+  },
+  "288.2": {
+    "status": 200,
+    "label": "系譜",
+    "prefLabel": "系譜",
+    "uri": "http://id.ndl.go.jp/class/ndc9/288.2"
+  },
+  "768.2": {
+    "status": 200,
+    "label": "風俗歌",
+    "prefLabel": "風俗歌",
+    "uri": "http://id.ndl.go.jp/class/ndc9/768.2"
+  },
+  "288": {
+    "status": 200,
+    "label": "伝記",
+    "prefLabel": "伝記",
+    "uri": "http://id.ndl.go.jp/class/ndc9/288"
+  },
+  "768": {
+    "status": 200,
+    "label": "音楽 (日本)",
+    "prefLabel": "音楽 (日本)",
+    "uri": "http://id.ndl.go.jp/class/ndc9/768"
+  }
+}

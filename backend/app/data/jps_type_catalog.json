@@ -1,0 +1,2297 @@
+[
+  {
+    "short_label": "アクセス情報",
+    "full_uri": "https://jpsearch.go.jp/term/type/アクセス情報",
+    "count": 30527570
+  },
+  {
+    "short_label": "ソース情報",
+    "full_uri": "https://jpsearch.go.jp/term/type/ソース情報",
+    "count": 30527531
+  },
+  {
+    "short_label": "図書",
+    "full_uri": "https://jpsearch.go.jp/term/type/図書",
+    "count": 9919129
+  },
+  {
+    "short_label": "Agent",
+    "full_uri": "https://jpsearch.go.jp/term/type/Agent",
+    "count": 4832224
+  },
+  {
+    "short_label": "行政文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/行政文書",
+    "count": 3616534
+  },
+  {
+    "short_label": "動物標本",
+    "full_uri": "https://jpsearch.go.jp/term/type/動物標本",
+    "count": 3082199
+  },
+  {
+    "short_label": "植物標本",
+    "full_uri": "https://jpsearch.go.jp/term/type/植物標本",
+    "count": 2996569
+  },
+  {
+    "short_label": "Manifest",
+    "full_uri": "http://iiif.io/api/presentation/2#Manifest",
+    "count": 1749599
+  },
+  {
+    "short_label": "雑誌",
+    "full_uri": "https://jpsearch.go.jp/term/type/雑誌",
+    "count": 1738418
+  },
+  {
+    "short_label": "記事",
+    "full_uri": "https://jpsearch.go.jp/term/type/記事",
+    "count": 1358007
+  },
+  {
+    "short_label": "古書・古文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/古書・古文書",
+    "count": 1177306
+  },
+  {
+    "short_label": "記事・論文",
+    "full_uri": "https://jpsearch.go.jp/term/type/記事・論文",
+    "count": 928341
+  },
+  {
+    "short_label": "内閣文庫",
+    "full_uri": "https://jpsearch.go.jp/term/type/内閣文庫",
+    "count": 558497
+  },
+  {
+    "short_label": "歴史資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/歴史資料",
+    "count": 504614
+  },
+  {
+    "short_label": "Keyword",
+    "full_uri": "https://jpsearch.go.jp/term/type/Keyword",
+    "count": 460723
+  },
+  {
+    "short_label": "資料一般",
+    "full_uri": "https://jpsearch.go.jp/term/type/資料一般",
+    "count": 424685
+  },
+  {
+    "short_label": "新聞",
+    "full_uri": "https://jpsearch.go.jp/term/type/新聞",
+    "count": 353352
+  },
+  {
+    "short_label": "記録写真",
+    "full_uri": "https://jpsearch.go.jp/term/type/記録写真",
+    "count": 331718
+  },
+  {
+    "short_label": "録音資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/録音資料",
+    "count": 306761
+  },
+  {
+    "short_label": "NIJL閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#NIJL閲覧",
+    "count": 279791
+  },
+  {
+    "short_label": "地図資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/地図資料",
+    "count": 279660
+  },
+  {
+    "short_label": "IIIFmf",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#IIIFmf",
+    "count": 277428
+  },
+  {
+    "short_label": "芸術・美術",
+    "full_uri": "https://jpsearch.go.jp/term/type/芸術・美術",
+    "count": 244036
+  },
+  {
+    "short_label": "博物資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/博物資料",
+    "count": 229077
+  },
+  {
+    "short_label": "文章要素",
+    "full_uri": "https://jpsearch.go.jp/term/type/文章要素",
+    "count": 224069
+  },
+  {
+    "short_label": "写真",
+    "full_uri": "https://jpsearch.go.jp/term/type/写真",
+    "count": 221448
+  },
+  {
+    "short_label": "版画",
+    "full_uri": "https://jpsearch.go.jp/term/type/版画",
+    "count": 210754
+  },
+  {
+    "short_label": "出版物",
+    "full_uri": "https://jpsearch.go.jp/term/type/出版物",
+    "count": 197524
+  },
+  {
+    "short_label": "静止画資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/静止画資料",
+    "count": 192646
+  },
+  {
+    "short_label": "映像資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/映像資料",
+    "count": 179824
+  },
+  {
+    "short_label": "CreativeWork",
+    "full_uri": "http://schema.org/CreativeWork",
+    "count": 175147
+  },
+  {
+    "short_label": "科学写真",
+    "full_uri": "https://jpsearch.go.jp/term/type/科学写真",
+    "count": 174192
+  },
+  {
+    "short_label": "アニメーション",
+    "full_uri": "https://jpsearch.go.jp/term/type/アニメーション",
+    "count": 172160
+  },
+  {
+    "short_label": "資料・情報",
+    "full_uri": "https://jpsearch.go.jp/term/type/資料・情報",
+    "count": 171899
+  },
+  {
+    "short_label": "構成要素",
+    "full_uri": "https://jpsearch.go.jp/term/type/構成要素",
+    "count": 153175
+  },
+  {
+    "short_label": "公演",
+    "full_uri": "https://jpsearch.go.jp/term/type/公演",
+    "count": 141831
+  },
+  {
+    "short_label": "文書資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/文書資料",
+    "count": 131197
+  },
+  {
+    "short_label": "電子資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/電子資料",
+    "count": 120663
+  },
+  {
+    "short_label": "PDF",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/PDF",
+    "count": 114048
+  },
+  {
+    "short_label": "記述情報",
+    "full_uri": "https://jpsearch.go.jp/term/type/記述情報",
+    "count": 94879
+  },
+  {
+    "short_label": "ORG閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG閲覧",
+    "count": 84517
+  },
+  {
+    "short_label": "菌標本",
+    "full_uri": "https://jpsearch.go.jp/term/type/菌標本",
+    "count": 82094
+  },
+  {
+    "short_label": "考古",
+    "full_uri": "https://jpsearch.go.jp/term/type/考古",
+    "count": 79475
+  },
+  {
+    "short_label": "絵画",
+    "full_uri": "https://jpsearch.go.jp/term/type/絵画",
+    "count": 79313
+  },
+  {
+    "short_label": "法人文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/法人文書",
+    "count": 76384
+  },
+  {
+    "short_label": "展覧会",
+    "full_uri": "https://jpsearch.go.jp/term/type/展覧会",
+    "count": 67977
+  },
+  {
+    "short_label": "HTML",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/HTML",
+    "count": 61370
+  },
+  {
+    "short_label": "標本",
+    "full_uri": "https://jpsearch.go.jp/term/type/標本",
+    "count": 61287
+  },
+  {
+    "short_label": "ゲーム",
+    "full_uri": "https://jpsearch.go.jp/term/type/ゲーム",
+    "count": 54732
+  },
+  {
+    "short_label": "上演",
+    "full_uri": "https://jpsearch.go.jp/term/type/上演",
+    "count": 54637
+  },
+  {
+    "short_label": "司法文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/司法文書",
+    "count": 53039
+  },
+  {
+    "short_label": "Ukiyo-e.org",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Ukiyo-e.org",
+    "count": 52617
+  },
+  {
+    "short_label": "絵葉書",
+    "full_uri": "https://jpsearch.go.jp/term/type/絵葉書",
+    "count": 48473
+  },
+  {
+    "short_label": "和古書",
+    "full_uri": "https://jpsearch.go.jp/term/type/和古書",
+    "count": 43897
+  },
+  {
+    "short_label": "ORG_Site",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG_Site",
+    "count": 41386
+  },
+  {
+    "short_label": "ORG縮小",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG縮小",
+    "count": 37672
+  },
+  {
+    "short_label": "書跡",
+    "full_uri": "https://jpsearch.go.jp/term/type/書跡",
+    "count": 36752
+  },
+  {
+    "short_label": "収録作品",
+    "full_uri": "https://jpsearch.go.jp/term/type/収録作品",
+    "count": 34346
+  },
+  {
+    "short_label": "絵画等",
+    "full_uri": "https://jpsearch.go.jp/term/type/絵画等",
+    "count": 33107
+  },
+  {
+    "short_label": "硬貨",
+    "full_uri": "https://jpsearch.go.jp/term/type/硬貨",
+    "count": 31805
+  },
+  {
+    "short_label": "Place",
+    "full_uri": "https://jpsearch.go.jp/term/type/Place",
+    "count": 31446
+  },
+  {
+    "short_label": "寄贈寄託文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/寄贈寄託文書",
+    "count": 25853
+  },
+  {
+    "short_label": "Role",
+    "full_uri": "https://jpsearch.go.jp/term/type/Role",
+    "count": 25487
+  },
+  {
+    "short_label": "Person",
+    "full_uri": "https://jpsearch.go.jp/term/type/Person",
+    "count": 22560
+  },
+  {
+    "short_label": "建築",
+    "full_uri": "https://jpsearch.go.jp/term/type/建築",
+    "count": 20555
+  },
+  {
+    "short_label": "金工",
+    "full_uri": "https://jpsearch.go.jp/term/type/金工",
+    "count": 20535
+  },
+  {
+    "short_label": "MFA検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#MFA検索",
+    "count": 19826
+  },
+  {
+    "short_label": "ORG_img",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG_img",
+    "count": 19821
+  },
+  {
+    "short_label": "Excel",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/Excel",
+    "count": 19759
+  },
+  {
+    "short_label": "Time",
+    "full_uri": "https://jpsearch.go.jp/term/type/Time",
+    "count": 19245
+  },
+  {
+    "short_label": "データセット",
+    "full_uri": "https://jpsearch.go.jp/term/type/データセット",
+    "count": 18826
+  },
+  {
+    "short_label": "陶磁",
+    "full_uri": "https://jpsearch.go.jp/term/type/陶磁",
+    "count": 18483
+  },
+  {
+    "short_label": "楽譜",
+    "full_uri": "https://jpsearch.go.jp/term/type/楽譜",
+    "count": 18238
+  },
+  {
+    "short_label": "政府刊行物",
+    "full_uri": "https://jpsearch.go.jp/term/type/政府刊行物",
+    "count": 16390
+  },
+  {
+    "short_label": "工芸",
+    "full_uri": "https://jpsearch.go.jp/term/type/工芸",
+    "count": 16084
+  },
+  {
+    "short_label": "書写資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/書写資料",
+    "count": 15573
+  },
+  {
+    "short_label": "メディア芸術",
+    "full_uri": "https://jpsearch.go.jp/term/type/メディア芸術",
+    "count": 15453
+  },
+  {
+    "short_label": "端物印刷物",
+    "full_uri": "https://jpsearch.go.jp/term/type/端物印刷物",
+    "count": 14339
+  },
+  {
+    "short_label": "仮IIIFマニフェスト",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/仮IIIFマニフェスト",
+    "count": 13524
+  },
+  {
+    "short_label": "ORGsite",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORGsite",
+    "count": 12807
+  },
+  {
+    "short_label": "Movie",
+    "full_uri": "http://schema.org/Movie",
+    "count": 12560
+  },
+  {
+    "short_label": "染織",
+    "full_uri": "https://jpsearch.go.jp/term/type/染織",
+    "count": 12039
+  },
+  {
+    "short_label": "Concept",
+    "full_uri": "http://www.w3.org/2004/02/skos/core#Concept",
+    "count": 11797
+  },
+  {
+    "short_label": "彫刻",
+    "full_uri": "https://jpsearch.go.jp/term/type/彫刻",
+    "count": 10157
+  },
+  {
+    "short_label": "CSV",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/CSV",
+    "count": 9805
+  },
+  {
+    "short_label": "漆工",
+    "full_uri": "https://jpsearch.go.jp/term/type/漆工",
+    "count": 9625
+  },
+  {
+    "short_label": "ORGimg",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORGimg",
+    "count": 9084
+  },
+  {
+    "short_label": "レーザーディスク",
+    "full_uri": "https://jpsearch.go.jp/term/type/レーザーディスク",
+    "count": 8513
+  },
+  {
+    "short_label": "BM検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#BM検索",
+    "count": 8083
+  },
+  {
+    "short_label": "映画",
+    "full_uri": "https://jpsearch.go.jp/term/type/映画",
+    "count": 7976
+  },
+  {
+    "short_label": "民族資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/民族資料",
+    "count": 7861
+  },
+  {
+    "short_label": "書簡",
+    "full_uri": "https://jpsearch.go.jp/term/type/書簡",
+    "count": 7232
+  },
+  {
+    "short_label": "装飾・工芸",
+    "full_uri": "https://jpsearch.go.jp/term/type/装飾・工芸",
+    "count": 7202
+  },
+  {
+    "short_label": "個人・団体の文書資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/個人・団体の文書資料",
+    "count": 6920
+  },
+  {
+    "short_label": "ORG_IMG",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG_IMG",
+    "count": 6719
+  },
+  {
+    "short_label": "AnimationTVRegularSeries",
+    "full_uri": "https://mediaarts-db.artmuseums.go.jp/data/class#AnimationTVRegularSeries",
+    "count": 5635
+  },
+  {
+    "short_label": "刀剣",
+    "full_uri": "https://jpsearch.go.jp/term/type/刀剣",
+    "count": 4605
+  },
+  {
+    "short_label": "ORG画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG画像",
+    "count": 4499
+  },
+  {
+    "short_label": "MRAH.DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#MRAH.DB",
+    "count": 4464
+  },
+  {
+    "short_label": "史跡",
+    "full_uri": "https://jpsearch.go.jp/term/type/史跡",
+    "count": 4291
+  },
+  {
+    "short_label": "放送番組",
+    "full_uri": "https://jpsearch.go.jp/term/type/放送番組",
+    "count": 4038
+  },
+  {
+    "short_label": "素描",
+    "full_uri": "https://jpsearch.go.jp/term/type/素描",
+    "count": 3904
+  },
+  {
+    "short_label": "デザイン",
+    "full_uri": "https://jpsearch.go.jp/term/type/デザイン",
+    "count": 3179
+  },
+  {
+    "short_label": "画像要素",
+    "full_uri": "https://jpsearch.go.jp/term/type/画像要素",
+    "count": 3166
+  },
+  {
+    "short_label": "Collection",
+    "full_uri": "http://schema.org/Collection",
+    "count": 3082
+  },
+  {
+    "short_label": "ORG検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG検索",
+    "count": 2938
+  },
+  {
+    "short_label": "漢籍",
+    "full_uri": "https://jpsearch.go.jp/term/type/漢籍",
+    "count": 2863
+  },
+  {
+    "short_label": "史跡名勝天然記念物等",
+    "full_uri": "https://jpsearch.go.jp/term/type/史跡名勝天然記念物等",
+    "count": 2797
+  },
+  {
+    "short_label": "Report",
+    "full_uri": "http://schema.org/Report",
+    "count": 2649
+  },
+  {
+    "short_label": "ORGsearch",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORGsearch",
+    "count": 2642
+  },
+  {
+    "short_label": "AnimationMovieSeries",
+    "full_uri": "https://mediaarts-db.artmuseums.go.jp/data/class#AnimationMovieSeries",
+    "count": 2576
+  },
+  {
+    "short_label": "Image",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/Image",
+    "count": 2335
+  },
+  {
+    "short_label": "ポスター",
+    "full_uri": "https://jpsearch.go.jp/term/type/ポスター",
+    "count": 2103
+  },
+  {
+    "short_label": "建造物・建築",
+    "full_uri": "https://jpsearch.go.jp/term/type/建造物・建築",
+    "count": 2035
+  },
+  {
+    "short_label": "音楽",
+    "full_uri": "https://jpsearch.go.jp/term/type/音楽",
+    "count": 1966
+  },
+  {
+    "short_label": "1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/1",
+    "count": 1590
+  },
+  {
+    "short_label": "2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/2",
+    "count": 1551
+  },
+  {
+    "short_label": "PDF",
+    "full_uri": "file:///home/virtuoso/jps-jobrunner/PDF",
+    "count": 1476
+  },
+  {
+    "short_label": "水彩",
+    "full_uri": "https://jpsearch.go.jp/term/type/水彩",
+    "count": 1392
+  },
+  {
+    "short_label": "風俗・祭事",
+    "full_uri": "https://jpsearch.go.jp/term/type/風俗・祭事",
+    "count": 1374
+  },
+  {
+    "short_label": "3",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/3",
+    "count": 1037
+  },
+  {
+    "short_label": "Section",
+    "full_uri": "http://jla.or.jp/vocab/ndcvocab#Section",
+    "count": 1000
+  },
+  {
+    "short_label": "AchieveAction",
+    "full_uri": "http://schema.org/AchieveAction",
+    "count": 973
+  },
+  {
+    "short_label": "OskiCat",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#OskiCat",
+    "count": 712
+  },
+  {
+    "short_label": "zip",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/zip",
+    "count": 690
+  },
+  {
+    "short_label": "FamilyRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/FamilyRank",
+    "count": 687
+  },
+  {
+    "short_label": "xml",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/xml",
+    "count": 653
+  },
+  {
+    "short_label": "雑誌・新聞・継続資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/雑誌・新聞・継続資料",
+    "count": 645
+  },
+  {
+    "short_label": "機関・施設情報",
+    "full_uri": "https://jpsearch.go.jp/term/type/機関・施設情報",
+    "count": 619
+  },
+  {
+    "short_label": "ARC近代書籍",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ARC近代書籍",
+    "count": 616
+  },
+  {
+    "short_label": "GenusRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/GenusRank",
+    "count": 582
+  },
+  {
+    "short_label": "ORG_Img",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG_Img",
+    "count": 578
+  },
+  {
+    "short_label": "番付DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#番付DB",
+    "count": 555
+  },
+  {
+    "short_label": "古文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/古文書",
+    "count": 493
+  },
+  {
+    "short_label": "書跡・典籍",
+    "full_uri": "https://jpsearch.go.jp/term/type/書跡・典籍",
+    "count": 485
+  },
+  {
+    "short_label": "4",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/4",
+    "count": 473
+  },
+  {
+    "short_label": "拓本",
+    "full_uri": "https://jpsearch.go.jp/term/type/拓本",
+    "count": 424
+  },
+  {
+    "short_label": "古典籍DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#古典籍DB.",
+    "count": 417
+  },
+  {
+    "short_label": "Class",
+    "full_uri": "http://www.w3.org/2000/01/rdf-schema#Class",
+    "count": 377
+  },
+  {
+    "short_label": "視聴覚資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/視聴覚資料",
+    "count": 366
+  },
+  {
+    "short_label": "国文研(IIIFmf)",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国文研(IIIFmf)",
+    "count": 348
+  },
+  {
+    "short_label": "国文研(nijl)",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国文研(nijl)",
+    "count": 348
+  },
+  {
+    "short_label": "YoutubePage",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/YoutubePage",
+    "count": 334
+  },
+  {
+    "short_label": "石碑",
+    "full_uri": "https://jpsearch.go.jp/term/type/石碑",
+    "count": 320
+  },
+  {
+    "short_label": "天然記念物",
+    "full_uri": "https://jpsearch.go.jp/term/type/天然記念物",
+    "count": 314
+  },
+  {
+    "short_label": "Video",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Video",
+    "count": 310
+  },
+  {
+    "short_label": "ORGdetail",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORGdetail",
+    "count": 287
+  },
+  {
+    "short_label": "Variant",
+    "full_uri": "http://jla.or.jp/vocab/ndcvocab#Variant",
+    "count": 273
+  },
+  {
+    "short_label": "json",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/json",
+    "count": 268
+  },
+  {
+    "short_label": "rdf",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/rdf",
+    "count": 267
+  },
+  {
+    "short_label": "面",
+    "full_uri": "https://jpsearch.go.jp/term/type/面",
+    "count": 257
+  },
+  {
+    "short_label": "ARC近代DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ARC近代DB",
+    "count": 254
+  },
+  {
+    "short_label": "視覚障害者向け資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/視覚障害者向け資料",
+    "count": 253
+  },
+  {
+    "short_label": "考古資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/考古資料",
+    "count": 252
+  },
+  {
+    "short_label": "稀覯書",
+    "full_uri": "https://jpsearch.go.jp/term/type/稀覯書",
+    "count": 248
+  },
+  {
+    "short_label": "CalendarEra",
+    "full_uri": "https://jpsearch.go.jp/term/type/CalendarEra",
+    "count": 248
+  },
+  {
+    "short_label": "板木閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#板木閲覧",
+    "count": 244
+  },
+  {
+    "short_label": "建築・芸術",
+    "full_uri": "https://jpsearch.go.jp/term/type/建築・芸術",
+    "count": 242
+  },
+  {
+    "short_label": "Property",
+    "full_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+    "count": 233
+  },
+  {
+    "short_label": "古典籍DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#古典籍DB",
+    "count": 226
+  },
+  {
+    "short_label": "txt",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/txt",
+    "count": 222
+  },
+  {
+    "short_label": "金工・武器",
+    "full_uri": "https://jpsearch.go.jp/term/type/金工・武器",
+    "count": 210
+  },
+  {
+    "short_label": "Collection",
+    "full_uri": "http://www.w3.org/2004/02/skos/core#Collection",
+    "count": 207
+  },
+  {
+    "short_label": "詳細検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#詳細検索",
+    "count": 206
+  },
+  {
+    "short_label": "kmz",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/kmz",
+    "count": 201
+  },
+  {
+    "short_label": "5",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/5",
+    "count": 194
+  },
+  {
+    "short_label": "OrderRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OrderRank",
+    "count": 183
+  },
+  {
+    "short_label": "Alt._URL",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Alt._URL",
+    "count": 182
+  },
+  {
+    "short_label": "浮世絵DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#浮世絵DB.",
+    "count": 177
+  },
+  {
+    "short_label": "木工",
+    "full_uri": "https://jpsearch.go.jp/term/type/木工",
+    "count": 158
+  },
+  {
+    "short_label": "Flash画像有",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Flash画像有",
+    "count": 155
+  },
+  {
+    "short_label": "DVD・CD",
+    "full_uri": "https://jpsearch.go.jp/term/type/DVD・CD",
+    "count": 147
+  },
+  {
+    "short_label": "ReferencePolicy",
+    "full_uri": "http://purl.org/net/ns/policy#ReferencePolicy",
+    "count": 142
+  },
+  {
+    "short_label": "AboutPage",
+    "full_uri": "http://schema.org/AboutPage",
+    "count": 142
+  },
+  {
+    "short_label": "町並み保存",
+    "full_uri": "https://jpsearch.go.jp/term/type/町並み保存",
+    "count": 141
+  },
+  {
+    "short_label": "Organization",
+    "full_uri": "http://schema.org/Organization",
+    "count": 140
+  },
+  {
+    "short_label": "国会DC",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国会DC",
+    "count": 136
+  },
+  {
+    "short_label": "QuadMapFormat",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadMapFormat",
+    "count": 130
+  },
+  {
+    "short_label": "ウェブサイト",
+    "full_uri": "https://jpsearch.go.jp/term/type/ウェブサイト",
+    "count": 127
+  },
+  {
+    "short_label": "3D資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/3D資料",
+    "count": 118
+  },
+  {
+    "short_label": "解説",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説",
+    "count": 116
+  },
+  {
+    "short_label": "Country",
+    "full_uri": "https://jpsearch.go.jp/term/type/Country",
+    "count": 114
+  },
+  {
+    "short_label": "名勝",
+    "full_uri": "https://jpsearch.go.jp/term/type/名勝",
+    "count": 111
+  },
+  {
+    "short_label": "Periodical",
+    "full_uri": "http://schema.org/Periodical",
+    "count": 109
+  },
+  {
+    "short_label": "ビデオテープ",
+    "full_uri": "https://jpsearch.go.jp/term/type/ビデオテープ",
+    "count": 108
+  },
+  {
+    "short_label": "宝石",
+    "full_uri": "https://jpsearch.go.jp/term/type/宝石",
+    "count": 101
+  },
+  {
+    "short_label": "Division",
+    "full_uri": "http://jla.or.jp/vocab/ndcvocab#Division",
+    "count": 100
+  },
+  {
+    "short_label": "array-of-QuadMapFormat",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#array-of-QuadMapFormat",
+    "count": 98
+  },
+  {
+    "short_label": "浮世絵DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#浮世絵DB",
+    "count": 97
+  },
+  {
+    "short_label": "画帖閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#画帖閲覧",
+    "count": 90
+  },
+  {
+    "short_label": "epub",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/epub",
+    "count": 84
+  },
+  {
+    "short_label": "武器",
+    "full_uri": "https://jpsearch.go.jp/term/type/武器",
+    "count": 83
+  },
+  {
+    "short_label": "JASS演奏",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#JASS演奏",
+    "count": 81
+  },
+  {
+    "short_label": "HistoricalEra",
+    "full_uri": "https://jpsearch.go.jp/term/type/HistoricalEra",
+    "count": 72
+  },
+  {
+    "short_label": "XLS",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/XLS",
+    "count": 71
+  },
+  {
+    "short_label": "IndividualPolicyStatement",
+    "full_uri": "http://purl.org/net/ns/policy#IndividualPolicyStatement",
+    "count": 69
+  },
+  {
+    "short_label": "License",
+    "full_uri": "http://creativecommons.org/ns#License",
+    "count": 65
+  },
+  {
+    "short_label": "6",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/6",
+    "count": 62
+  },
+  {
+    "short_label": "竹工芸",
+    "full_uri": "https://jpsearch.go.jp/term/type/竹工芸",
+    "count": 58
+  },
+  {
+    "short_label": "MOVIE",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/MOVIE",
+    "count": 56
+  },
+  {
+    "short_label": "Audio",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/Audio",
+    "count": 56
+  },
+  {
+    "short_label": "インスタレーション",
+    "full_uri": "https://jpsearch.go.jp/term/type/インスタレーション",
+    "count": 54
+  },
+  {
+    "short_label": "演博検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#演博検索",
+    "count": 53
+  },
+  {
+    "short_label": "PDF有",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#PDF有",
+    "count": 53
+  },
+  {
+    "short_label": "ORG詳細",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG詳細",
+    "count": 51
+  },
+  {
+    "short_label": "会議録",
+    "full_uri": "https://jpsearch.go.jp/term/type/会議録",
+    "count": 49
+  },
+  {
+    "short_label": "屏風",
+    "full_uri": "https://jpsearch.go.jp/term/type/屏風",
+    "count": 49
+  },
+  {
+    "short_label": "SOUND",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SOUND",
+    "count": 47
+  },
+  {
+    "short_label": "AnimationTVSpecialSeries",
+    "full_uri": "https://mediaarts-db.artmuseums.go.jp/data/class#AnimationTVSpecialSeries",
+    "count": 45
+  },
+  {
+    "short_label": "doc",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/doc",
+    "count": 41
+  },
+  {
+    "short_label": "印仏",
+    "full_uri": "https://jpsearch.go.jp/term/type/印仏",
+    "count": 41
+  },
+  {
+    "short_label": "ClassRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/ClassRank",
+    "count": 38
+  },
+  {
+    "short_label": "マイクロ資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/マイクロ資料",
+    "count": 37
+  },
+  {
+    "short_label": "馬具",
+    "full_uri": "https://jpsearch.go.jp/term/type/馬具",
+    "count": 35
+  },
+  {
+    "short_label": "docx",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/docx",
+    "count": 34
+  },
+  {
+    "short_label": "SubOrderRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SubOrderRank",
+    "count": 30
+  },
+  {
+    "short_label": "古典籍Page",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#古典籍Page",
+    "count": 28
+  },
+  {
+    "short_label": "3DView",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/3DView",
+    "count": 26
+  },
+  {
+    "short_label": "ObjectProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+    "count": 24
+  },
+  {
+    "short_label": "オンライン資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/オンライン資料",
+    "count": 23
+  },
+  {
+    "short_label": "Century",
+    "full_uri": "https://jpsearch.go.jp/term/type/Century",
+    "count": 22
+  },
+  {
+    "short_label": "板木DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#板木DB",
+    "count": 22
+  },
+  {
+    "short_label": "asp",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/asp",
+    "count": 22
+  },
+  {
+    "short_label": "番付DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#番付DB.",
+    "count": 22
+  },
+  {
+    "short_label": "pptx",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/pptx",
+    "count": 22
+  },
+  {
+    "short_label": "7",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/7",
+    "count": 22
+  },
+  {
+    "short_label": "CreativeWorkSeries",
+    "full_uri": "http://schema.org/CreativeWorkSeries",
+    "count": 22
+  },
+  {
+    "short_label": "楽器",
+    "full_uri": "https://jpsearch.go.jp/term/type/楽器",
+    "count": 21
+  },
+  {
+    "short_label": "画集・画本",
+    "full_uri": "https://jpsearch.go.jp/term/type/画集・画本",
+    "count": 18
+  },
+  {
+    "short_label": "WebPage",
+    "full_uri": "http://schema.org/WebPage",
+    "count": 17
+  },
+  {
+    "short_label": "絵本番付",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵本番付",
+    "count": 16
+  },
+  {
+    "short_label": "RightsStatement",
+    "full_uri": "http://purl.org/dc/terms/RightsStatement",
+    "count": 16
+  },
+  {
+    "short_label": "AnnotationProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#AnnotationProperty",
+    "count": 15
+  },
+  {
+    "short_label": "Video",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/Video",
+    "count": 15
+  },
+  {
+    "short_label": "地図",
+    "full_uri": "https://jpsearch.go.jp/term/type/地図",
+    "count": 14
+  },
+  {
+    "short_label": "PhylumRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/PhylumRank",
+    "count": 14
+  },
+  {
+    "short_label": "SuperOrderRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SuperOrderRank",
+    "count": 14
+  },
+  {
+    "short_label": "Org閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Org閲覧",
+    "count": 13
+  },
+  {
+    "short_label": "Class",
+    "full_uri": "http://www.w3.org/2002/07/owl#Class",
+    "count": 13
+  },
+  {
+    "short_label": "php",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/php",
+    "count": 13
+  },
+  {
+    "short_label": "解説頁",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説頁",
+    "count": 12
+  },
+  {
+    "short_label": "翻刻解題",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#翻刻解題",
+    "count": 12
+  },
+  {
+    "short_label": "SubFamilyRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SubFamilyRank",
+    "count": 11
+  },
+  {
+    "short_label": "8",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/8",
+    "count": 11
+  },
+  {
+    "short_label": "DisambiguationEntity",
+    "full_uri": "https://jpsearch.go.jp/term/type/DisambiguationEntity",
+    "count": 11
+  },
+  {
+    "short_label": "コレクション",
+    "full_uri": "https://jpsearch.go.jp/term/type/コレクション",
+    "count": 11
+  },
+  {
+    "short_label": "MainClass",
+    "full_uri": "http://jla.or.jp/vocab/ndcvocab#MainClass",
+    "count": 10
+  },
+  {
+    "short_label": "動画資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/動画資料",
+    "count": 9
+  },
+  {
+    "short_label": "完成形1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#完成形1",
+    "count": 9
+  },
+  {
+    "short_label": "QuadMapColumn",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadMapColumn",
+    "count": 8
+  },
+  {
+    "short_label": "全体閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#全体閲覧",
+    "count": 8
+  },
+  {
+    "short_label": "QuadMapValue",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadMapValue",
+    "count": 8
+  },
+  {
+    "short_label": "array-of-QuadMapColumn",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#array-of-QuadMapColumn",
+    "count": 8
+  },
+  {
+    "short_label": "公文書",
+    "full_uri": "https://jpsearch.go.jp/term/type/公文書",
+    "count": 8
+  },
+  {
+    "short_label": "SuperFamilyRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SuperFamilyRank",
+    "count": 7
+  },
+  {
+    "short_label": "9",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/9",
+    "count": 7
+  },
+  {
+    "short_label": "完成形2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#完成形2",
+    "count": 7
+  },
+  {
+    "short_label": "be",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/be",
+    "count": 7
+  },
+  {
+    "short_label": "InfraClassRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/InfraClassRank",
+    "count": 6
+  },
+  {
+    "short_label": "Requirement",
+    "full_uri": "http://creativecommons.org/ns#Requirement",
+    "count": 6
+  },
+  {
+    "short_label": "演奏",
+    "full_uri": "https://jpsearch.go.jp/term/type/演奏",
+    "count": 6
+  },
+  {
+    "short_label": "翻刻縦書本文",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#翻刻縦書本文",
+    "count": 5
+  },
+  {
+    "short_label": "蛍光X線分析",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#蛍光X線分析",
+    "count": 5
+  },
+  {
+    "short_label": "kml",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/kml",
+    "count": 5
+  },
+  {
+    "short_label": "Datatype",
+    "full_uri": "http://www.w3.org/2000/01/rdf-schema#Datatype",
+    "count": 5
+  },
+  {
+    "short_label": "jtd",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/jtd",
+    "count": 5
+  },
+  {
+    "short_label": "パフォーマンス",
+    "full_uri": "https://jpsearch.go.jp/term/type/パフォーマンス",
+    "count": 5
+  },
+  {
+    "short_label": "同板表紙",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#同板表紙",
+    "count": 5
+  },
+  {
+    "short_label": "完成形",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#完成形",
+    "count": 5
+  },
+  {
+    "short_label": "工芸品",
+    "full_uri": "https://jpsearch.go.jp/term/type/工芸品",
+    "count": 5
+  },
+  {
+    "short_label": "翻刻",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#翻刻",
+    "count": 5
+  },
+  {
+    "short_label": "解説2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説2",
+    "count": 4
+  },
+  {
+    "short_label": "OntologyProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#OntologyProperty",
+    "count": 4
+  },
+  {
+    "short_label": "SubClassRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SubClassRank",
+    "count": 4
+  },
+  {
+    "short_label": "同板表示",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#同板表示",
+    "count": 4
+  },
+  {
+    "short_label": "SymmetricProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#SymmetricProperty",
+    "count": 4
+  },
+  {
+    "short_label": "建物",
+    "full_uri": "https://jpsearch.go.jp/term/type/建物",
+    "count": 4
+  },
+  {
+    "short_label": "Ontology",
+    "full_uri": "http://www.w3.org/2002/07/owl#Ontology",
+    "count": 4
+  },
+  {
+    "short_label": "Permission",
+    "full_uri": "http://creativecommons.org/ns#Permission",
+    "count": 4
+  },
+  {
+    "short_label": "解説1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説1",
+    "count": 4
+  },
+  {
+    "short_label": "役割番付",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#役割番付",
+    "count": 4
+  },
+  {
+    "short_label": "QuadMapFText",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadMapFText",
+    "count": 4
+  },
+  {
+    "short_label": "巻子閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#巻子閲覧",
+    "count": 4
+  },
+  {
+    "short_label": "PolicyCategory",
+    "full_uri": "http://purl.org/net/ns/policy#PolicyCategory",
+    "count": 4
+  },
+  {
+    "short_label": "巻子画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#巻子画像",
+    "count": 3
+  },
+  {
+    "short_label": "QuadStorage",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadStorage",
+    "count": 3
+  },
+  {
+    "short_label": "完成形4",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#完成形4",
+    "count": 3
+  },
+  {
+    "short_label": "do",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/do",
+    "count": 3
+  },
+  {
+    "short_label": "巻全体",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#巻全体",
+    "count": 3
+  },
+  {
+    "short_label": "10",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/10",
+    "count": 3
+  },
+  {
+    "short_label": "DivisionRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/DivisionRank",
+    "count": 3
+  },
+  {
+    "short_label": "完成形3",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#完成形3",
+    "count": 3
+  },
+  {
+    "short_label": "関連資料",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#関連資料",
+    "count": 3
+  },
+  {
+    "short_label": "md",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/md",
+    "count": 3
+  },
+  {
+    "short_label": "array-of-QuadMap",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#array-of-QuadMap",
+    "count": 3
+  },
+  {
+    "short_label": "ORG",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG",
+    "count": 3
+  },
+  {
+    "short_label": "完成図",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#完成図",
+    "count": 3
+  },
+  {
+    "short_label": "絵画DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵画DB",
+    "count": 3
+  },
+  {
+    "short_label": "TransitiveProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#TransitiveProperty",
+    "count": 3
+  },
+  {
+    "short_label": "ORGimage",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORGimage",
+    "count": 2
+  },
+  {
+    "short_label": "官公庁刊行物",
+    "full_uri": "https://jpsearch.go.jp/term/type/官公庁刊行物",
+    "count": 2
+  },
+  {
+    "short_label": "QuadMap",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadMap",
+    "count": 2
+  },
+  {
+    "short_label": "掛軸画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#掛軸画像",
+    "count": 2
+  },
+  {
+    "short_label": "KingdomRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/KingdomRank",
+    "count": 2
+  },
+  {
+    "short_label": "lzh",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/lzh",
+    "count": 2
+  },
+  {
+    "short_label": "ORG_site",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG_site",
+    "count": 2
+  },
+  {
+    "short_label": "ORG書誌",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG書誌",
+    "count": 2
+  },
+  {
+    "short_label": "Org縮小",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Org縮小",
+    "count": 2
+  },
+  {
+    "short_label": "array-of-QuadMapATable",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#array-of-QuadMapATable",
+    "count": 2
+  },
+  {
+    "short_label": "DatatypeProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+    "count": 2
+  },
+  {
+    "short_label": "書籍装丁DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#書籍装丁DB",
+    "count": 2
+  },
+  {
+    "short_label": "接続画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#接続画像",
+    "count": 2
+  },
+  {
+    "short_label": "xlsm",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/xlsm",
+    "count": 2
+  },
+  {
+    "short_label": "SubDivisionRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SubDivisionRank",
+    "count": 2
+  },
+  {
+    "short_label": "SubPhylumRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SubPhylumRank",
+    "count": 2
+  },
+  {
+    "short_label": "Prohibition",
+    "full_uri": "http://creativecommons.org/ns#Prohibition",
+    "count": 2
+  },
+  {
+    "short_label": "SuperClassRank",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/SuperClassRank",
+    "count": 2
+  },
+  {
+    "short_label": "絵本和漢誉",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵本和漢誉",
+    "count": 2
+  },
+  {
+    "short_label": "銅板表示",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#銅板表示",
+    "count": 2
+  },
+  {
+    "short_label": "書籍DB閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#書籍DB閲覧",
+    "count": 2
+  },
+  {
+    "short_label": "全文翻刻",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#全文翻刻",
+    "count": 2
+  },
+  {
+    "short_label": "Wikipedia",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Wikipedia",
+    "count": 2
+  },
+  {
+    "short_label": "書籍DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#書籍DB.",
+    "count": 2
+  },
+  {
+    "short_label": "浮世絵Portal",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#浮世絵Portal",
+    "count": 2
+  },
+  {
+    "short_label": "絵本番付1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵本番付1",
+    "count": 2
+  },
+  {
+    "short_label": "北斎漫画3",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#北斎漫画3",
+    "count": 2
+  },
+  {
+    "short_label": "狂言本挿絵",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#狂言本挿絵",
+    "count": 2
+  },
+  {
+    "short_label": "板本表示",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#板本表示",
+    "count": 2
+  },
+  {
+    "short_label": "movie",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#movie",
+    "count": 2
+  },
+  {
+    "short_label": "fbx",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/fbx",
+    "count": 2
+  },
+  {
+    "short_label": "array-of-string",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#array-of-string",
+    "count": 2
+  },
+  {
+    "short_label": "掲載頁閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#掲載頁閲覧",
+    "count": 2
+  },
+  {
+    "short_label": "11",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/11",
+    "count": 2
+  },
+  {
+    "short_label": "QuadMapATable",
+    "full_uri": "http://www.openlinksw.com/schemas/virtrdf#QuadMapATable",
+    "count": 2
+  },
+  {
+    "short_label": "日経記事",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#日経記事",
+    "count": 1
+  },
+  {
+    "short_label": "RSK_DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#RSK_DB",
+    "count": 1
+  },
+  {
+    "short_label": "本間美術館",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#本間美術館",
+    "count": 1
+  },
+  {
+    "short_label": "日本山海名産図会",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#日本山海名産図会",
+    "count": 1
+  },
+  {
+    "short_label": "UCB_LS",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#UCB_LS",
+    "count": 1
+  },
+  {
+    "short_label": "zoomify",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#zoomify",
+    "count": 1
+  },
+  {
+    "short_label": "個別閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#個別閲覧",
+    "count": 1
+  },
+  {
+    "short_label": "16",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/16",
+    "count": 1
+  },
+  {
+    "short_label": "jp",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/jp",
+    "count": 1
+  },
+  {
+    "short_label": "解説411-2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説411-2",
+    "count": 1
+  },
+  {
+    "short_label": "絵本漢楚軍談3",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵本漢楚軍談3",
+    "count": 1
+  },
+  {
+    "short_label": "釈迦御一代記",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#釈迦御一代記",
+    "count": 1
+  },
+  {
+    "short_label": "参照画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#参照画像",
+    "count": 1
+  },
+  {
+    "short_label": "日文研検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#日文研検索",
+    "count": 1
+  },
+  {
+    "short_label": "頁閲覧へ",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#頁閲覧へ",
+    "count": 1
+  },
+  {
+    "short_label": "頁毎詳細",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#頁毎詳細",
+    "count": 1
+  },
+  {
+    "short_label": "国文研書誌",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国文研書誌",
+    "count": 1
+  },
+  {
+    "short_label": "紹介",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#紹介",
+    "count": 1
+  },
+  {
+    "short_label": "_番付DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#_番付DB.",
+    "count": 1
+  },
+  {
+    "short_label": "DVD",
+    "full_uri": "https://jpsearch.go.jp/term/type/DVD",
+    "count": 1
+  },
+  {
+    "short_label": "List",
+    "full_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#List",
+    "count": 1
+  },
+  {
+    "short_label": "ConceptScheme",
+    "full_uri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+    "count": 1
+  },
+  {
+    "short_label": "ZIP",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/ZIP",
+    "count": 1
+  },
+  {
+    "short_label": "国土地理院本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国土地理院本",
+    "count": 1
+  },
+  {
+    "short_label": "Z0188-032(03)",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Z0188-032(03)",
+    "count": 1
+  },
+  {
+    "short_label": "ORG検索Site",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG検索Site",
+    "count": 1
+  },
+  {
+    "short_label": "BM解説",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#BM解説",
+    "count": 1
+  },
+  {
+    "short_label": "新画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#新画像",
+    "count": 1
+  },
+  {
+    "short_label": "同伴表紙",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#同伴表紙",
+    "count": 1
+  },
+  {
+    "short_label": "漫画十二NMS",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#漫画十二NMS",
+    "count": 1
+  },
+  {
+    "short_label": "稿本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#稿本",
+    "count": 1
+  },
+  {
+    "short_label": "奈文研",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#奈文研",
+    "count": 1
+  },
+  {
+    "short_label": "FunctionalProperty",
+    "full_uri": "http://www.w3.org/2002/07/owl#FunctionalProperty",
+    "count": 1
+  },
+  {
+    "short_label": "辻番付1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#辻番付1",
+    "count": 1
+  },
+  {
+    "short_label": "Related",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Related",
+    "count": 1
+  },
+  {
+    "short_label": "図録解説",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#図録解説",
+    "count": 1
+  },
+  {
+    "short_label": "詳細解説",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#詳細解説",
+    "count": 1
+  },
+  {
+    "short_label": "考証",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#考証",
+    "count": 1
+  },
+  {
+    "short_label": "写真DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#写真DB",
+    "count": 1
+  },
+  {
+    "short_label": "参考資料",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#参考資料",
+    "count": 1
+  },
+  {
+    "short_label": "漫画十二多色",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#漫画十二多色",
+    "count": 1
+  },
+  {
+    "short_label": "部首一覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#部首一覧",
+    "count": 1
+  },
+  {
+    "short_label": "通俗漢楚軍談1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#通俗漢楚軍談1",
+    "count": 1
+  },
+  {
+    "short_label": "参考",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#参考",
+    "count": 1
+  },
+  {
+    "short_label": "書籍DB",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#書籍DB",
+    "count": 1
+  },
+  {
+    "short_label": "MFA_Boston_",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#MFA_Boston_",
+    "count": 1
+  },
+  {
+    "short_label": "ARC近代",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ARC近代",
+    "count": 1
+  },
+  {
+    "short_label": "影印複製",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#影印複製",
+    "count": 1
+  },
+  {
+    "short_label": "作成中",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#作成中",
+    "count": 1
+  },
+  {
+    "short_label": "版画DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#版画DB.",
+    "count": 1
+  },
+  {
+    "short_label": "口絵",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#口絵",
+    "count": 1
+  },
+  {
+    "short_label": "明治初年後摺",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#明治初年後摺",
+    "count": 1
+  },
+  {
+    "short_label": "15",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/15",
+    "count": 1
+  },
+  {
+    "short_label": "解説3",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説3",
+    "count": 1
+  },
+  {
+    "short_label": "Q3304751",
+    "full_uri": "http://www.wikidata.org/entity/Q3304751",
+    "count": 1
+  },
+  {
+    "short_label": "Slide2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#Slide2",
+    "count": 1
+  },
+  {
+    "short_label": "全体図",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#全体図",
+    "count": 1
+  },
+  {
+    "short_label": "北斎漫画",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#北斎漫画",
+    "count": 1
+  },
+  {
+    "short_label": "論文",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#論文",
+    "count": 1
+  },
+  {
+    "short_label": "影印翻刻",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#影印翻刻",
+    "count": 1
+  },
+  {
+    "short_label": "刊行本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#刊行本",
+    "count": 1
+  },
+  {
+    "short_label": "図録閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#図録閲覧",
+    "count": 1
+  },
+  {
+    "short_label": "17",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/17",
+    "count": 1
+  },
+  {
+    "short_label": "北斎漫画1",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#北斎漫画1",
+    "count": 1
+  },
+  {
+    "short_label": "演博",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#演博",
+    "count": 1
+  },
+  {
+    "short_label": "DOI",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#DOI",
+    "count": 1
+  },
+  {
+    "short_label": "安永7.11絵本番付",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#安永7.11絵本番付",
+    "count": 1
+  },
+  {
+    "short_label": "各図詳細情報",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#各図詳細情報",
+    "count": 1
+  },
+  {
+    "short_label": "写本表示",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#写本表示",
+    "count": 1
+  },
+  {
+    "short_label": "番付検索",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#番付検索",
+    "count": 1
+  },
+  {
+    "short_label": "NDL書誌",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#NDL書誌",
+    "count": 1
+  },
+  {
+    "short_label": "geojson",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/geojson",
+    "count": 1
+  },
+  {
+    "short_label": "全巻翻刻",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#全巻翻刻",
+    "count": 1
+  },
+  {
+    "short_label": "国文研",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国文研",
+    "count": 1
+  },
+  {
+    "short_label": "関連冊子",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#関連冊子",
+    "count": 1
+  },
+  {
+    "short_label": "北斎漫画３",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#北斎漫画３",
+    "count": 1
+  },
+  {
+    "short_label": "辻番付2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#辻番付2",
+    "count": 1
+  },
+  {
+    "short_label": "辻番付",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#辻番付",
+    "count": 1
+  },
+  {
+    "short_label": "掲載書籍",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#掲載書籍",
+    "count": 1
+  },
+  {
+    "short_label": "図録頁",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#図録頁",
+    "count": 1
+  },
+  {
+    "short_label": "翻刻本文",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#翻刻本文",
+    "count": 1
+  },
+  {
+    "short_label": "12",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/12",
+    "count": 1
+  },
+  {
+    "short_label": "銅板表紙",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#銅板表紙",
+    "count": 1
+  },
+  {
+    "short_label": "スライド",
+    "full_uri": "https://jpsearch.go.jp/term/type/スライド",
+    "count": 1
+  },
+  {
+    "short_label": "複製閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#複製閲覧",
+    "count": 1
+  },
+  {
+    "short_label": "0",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/0",
+    "count": 1
+  },
+  {
+    "short_label": "https://jpsearch.go.jp/term/nctype/OAR_arc#http://www.arc.ritsumei.ac.jp/",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#http://www.arc.ritsumei.ac.jp/",
+    "count": 1
+  },
+  {
+    "short_label": "名所絵",
+    "full_uri": "http://ja.dbpedia.org/resource/名所絵",
+    "count": 1
+  },
+  {
+    "short_label": "修復前画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#修復前画像",
+    "count": 1
+  },
+  {
+    "short_label": "絵本番付2",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵本番付2",
+    "count": 1
+  },
+  {
+    "short_label": "訓蒙図彙",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#訓蒙図彙",
+    "count": 1
+  },
+  {
+    "short_label": "貼込頁",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#貼込頁",
+    "count": 1
+  },
+  {
+    "short_label": "絵本番付①",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#絵本番付①",
+    "count": 1
+  },
+  {
+    "short_label": "校合本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#校合本",
+    "count": 1
+  },
+  {
+    "short_label": "浮世DB.",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#浮世DB.",
+    "count": 1
+  },
+  {
+    "short_label": "国会本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#国会本",
+    "count": 1
+  },
+  {
+    "short_label": "JPsearch",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#JPsearch",
+    "count": 1
+  },
+  {
+    "short_label": "ORG_Search",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORG_Search",
+    "count": 1
+  },
+  {
+    "short_label": "関連図",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#関連図",
+    "count": 1
+  },
+  {
+    "short_label": "参考画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#参考画像",
+    "count": 1
+  },
+  {
+    "short_label": "未指定",
+    "full_uri": "https://jpsearch.go.jp/term/type/未指定",
+    "count": 1
+  },
+  {
+    "short_label": "旧ORG閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#旧ORG閲覧",
+    "count": 1
+  },
+  {
+    "short_label": "活字本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#活字本",
+    "count": 1
+  },
+  {
+    "short_label": "解題翻刻",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解題翻刻",
+    "count": 1
+  },
+  {
+    "short_label": "ARC浮世絵",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ARC浮世絵",
+    "count": 1
+  },
+  {
+    "short_label": "13",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/13",
+    "count": 1
+  },
+  {
+    "short_label": "ARC画像",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ARC画像",
+    "count": 1
+  },
+  {
+    "short_label": "PDF(J)",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#PDF(J)",
+    "count": 1
+  },
+  {
+    "short_label": "解説411",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#解説411",
+    "count": 1
+  },
+  {
+    "short_label": "建築物",
+    "full_uri": "https://jpsearch.go.jp/term/type/建築物",
+    "count": 1
+  },
+  {
+    "short_label": "tiff",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/tiff",
+    "count": 1
+  },
+  {
+    "short_label": "Service",
+    "full_uri": "http://www.w3.org/ns/sparql-service-description#Service",
+    "count": 1
+  },
+  {
+    "short_label": "博士論文",
+    "full_uri": "https://jpsearch.go.jp/term/type/博士論文",
+    "count": 1
+  },
+  {
+    "short_label": "AgentClass",
+    "full_uri": "http://purl.org/dc/terms/AgentClass",
+    "count": 1
+  },
+  {
+    "short_label": "広報リリース",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#広報リリース",
+    "count": 1
+  },
+  {
+    "short_label": "原品",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#原品",
+    "count": 1
+  },
+  {
+    "short_label": "浮世絵ポータル",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#浮世絵ポータル",
+    "count": 1
+  },
+  {
+    "short_label": "十二編色々な",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#十二編色々な",
+    "count": 1
+  },
+  {
+    "short_label": "立命館図書館",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#立命館図書館",
+    "count": 1
+  },
+  {
+    "short_label": "番付閲覧",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#番付閲覧",
+    "count": 1
+  },
+  {
+    "short_label": "pl",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/pl",
+    "count": 1
+  },
+  {
+    "short_label": "縮緬本",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#縮緬本",
+    "count": 1
+  },
+  {
+    "short_label": "14",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/14",
+    "count": 1
+  },
+  {
+    "short_label": "PDF(E)",
+    "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#PDF(E)",
+    "count": 1
+  },
+  {
+    "short_label": "Legislation",
+    "full_uri": "http://schema.org/Legislation",
+    "count": 1
+  }
+]
