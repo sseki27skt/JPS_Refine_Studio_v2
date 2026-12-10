@@ -52,6 +52,27 @@ export const api = {
   createWorkspace: (data: { id: string; name: string; description?: string; research_theme?: string; clone_from?: string | null }) =>
     fetchJson<WorkspaceMeta>('/workspaces', { method: 'POST', body: JSON.stringify(data) }),
   deleteWorkspace: (id: string) => fetchJson<{ message: string }>(`/workspaces/${id}`, { method: 'DELETE' }),
+  importWorkspacePackage: async (file: File, wsId?: string, name?: string): Promise<WorkspaceMeta> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    if (wsId && wsId.trim()) formData.append('ws_id', wsId.trim());
+    if (name && name.trim()) formData.append('name', name.trim());
+    const res = await fetch(`${BASE_URL}/workspaces/import`, {
+      method: 'POST',
+      body: formData
+    });
+    if (!res.ok) {
+      let errText = res.statusText;
+      try {
+        const errJson = await res.json();
+        errText = errJson.detail || JSON.stringify(errJson);
+      } catch {
+        // fallback
+      }
+      throw new Error(errText);
+    }
+    return res.json();
+  },
   getDashboardStats: (id: string) => fetchJson<DashboardStats>(`/workspaces/${id}/dashboard`),
   getSnapshots: (id: string) => fetchJson<any[]>(`/workspaces/${id}/snapshots`),
   createSnapshot: (id: string, name: string, description?: string) =>

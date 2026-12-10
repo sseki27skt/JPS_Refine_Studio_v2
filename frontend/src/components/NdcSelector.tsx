@@ -130,9 +130,9 @@ export const NdcSelector: React.FC<Props> = ({
   };
 
   const isPrimary = variant === 'primary';
-  const badgeBg = isPrimary ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-rose-50 text-rose-800 border-rose-200';
-  const badgeHover = isPrimary ? 'hover:bg-sky-100 hover:text-sky-900' : 'hover:bg-rose-100 hover:text-rose-900';
-  const accentBtn = isPrimary ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white';
+  const badgeBg = isPrimary ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-rose-50 text-rose-800 border-rose-200';
+  const badgeHover = isPrimary ? 'hover:bg-blue-100 hover:text-blue-900' : 'hover:bg-rose-100 hover:text-rose-900';
+  const accentBtn = isPrimary ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white';
 
   return (
     <div className="space-y-2">
@@ -140,7 +140,7 @@ export const NdcSelector: React.FC<Props> = ({
       <div className="flex items-center justify-between">
         <div>
           <label className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-            <span className={`w-2 h-2 rounded-full ${isPrimary ? 'bg-sky-500' : 'bg-rose-500'}`} />
+            <span className={`w-2 h-2 rounded-full ${isPrimary ? 'bg-blue-500' : 'bg-rose-500'}`} />
             {title}
             <span className="text-[11px] font-normal text-slate-400">
               ({selectedCodes.length} 件指定)
@@ -251,7 +251,7 @@ export const NdcSelector: React.FC<Props> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="コードまたは分類名で検索 (例: 音楽, 76, 哲学)..."
-                  className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-sky-500"
+                  className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-blue-500"
                   autoFocus
                 />
               </div>

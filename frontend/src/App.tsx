@@ -101,7 +101,7 @@ export const App: React.FC = () => {
     if (!activeWsId) {
       return (
         <div className="py-24 text-center max-w-lg mx-auto space-y-4">
-          <div className="w-16 h-16 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto">
             <Database className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-bold text-slate-800">プロジェクトが選択されていません</h2>
@@ -110,7 +110,7 @@ export const App: React.FC = () => {
           </p>
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700"
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700"
           >
             <Plus className="w-4 h-4 mr-2" />
             新規プロジェクトを作成
@@ -124,11 +124,11 @@ export const App: React.FC = () => {
         return <DashboardView key={`dash_${refreshNonce}`} workspace={activeWorkspace} onNavigate={setActiveTab} />;
       case 'step1_fetch':
         return <FetchView workspace={activeWorkspace} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
-      case 'step2_type':
+      case 'step2a_type':
         return <TypeFilterView key={`type_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
-      case 'step2a_about':
+      case 'step2b_about':
         return <AboutFilterView key={`about_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
-      case 'step2b_ngram':
+      case 'step2c_ngram':
         return <NgramFilterView key={`ngram_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
       case 'step3_llm':
         return <LlmFilterView key={`llm_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
@@ -187,7 +187,7 @@ export const App: React.FC = () => {
                   value={newWsId}
                   onChange={(e) => setNewWsId(e.target.value)}
                   placeholder="gagaku_scores_2026"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -201,7 +201,7 @@ export const App: React.FC = () => {
                   value={newWsName}
                   onChange={(e) => setNewWsName(e.target.value)}
                   placeholder="雅楽楽譜コレクション"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -214,7 +214,7 @@ export const App: React.FC = () => {
                   value={newWsTheme}
                   onChange={(e) => setNewWsTheme(e.target.value)}
                   placeholder="日本の伝統雅楽に関する楽譜・文献メタデータの構築"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -227,7 +227,7 @@ export const App: React.FC = () => {
                   value={newWsDesc}
                   onChange={(e) => setNewWsDesc(e.target.value)}
                   placeholder="メモやプロジェクト概要..."
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -238,7 +238,7 @@ export const App: React.FC = () => {
                 <select
                   value={cloneFrom}
                   onChange={(e) => setCloneFrom(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">新規に空で作成</option>
                   {workspaces.map(w => (
@@ -259,7 +259,7 @@ export const App: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg shadow-sm"
+                  className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm"
                 >
                   作成する
                 </button>

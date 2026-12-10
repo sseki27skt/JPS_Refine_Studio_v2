@@ -116,7 +116,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-sm text-slate-500 mb-1">
-            <span className="font-semibold text-indigo-600">Step 3</span>
+            <span className="font-semibold text-blue-600">Step 3</span>
             <span>•</span>
             <span>セマンティック推論</span>
           </div>
@@ -163,7 +163,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
 
           <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
             <div className="text-xs text-slate-500 font-medium">ルール通過レコード</div>
-            <div className="text-2xl font-bold text-indigo-600 mt-1">
+            <div className="text-2xl font-bold text-blue-600 mt-1">
               {stats.step2c_ngram_survivors.toLocaleString()}
             </div>
             <div className="text-xs text-slate-400 mt-1">Step 2-C 残存件数</div>
@@ -192,7 +192,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
       {/* 推論実行設定カード */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
         <div className="flex items-center space-x-2 border-b border-slate-100 pb-3">
-          <Settings className="w-5 h-5 text-indigo-600" />
+          <Settings className="w-5 h-5 text-blue-600" />
           <h2 className="text-lg font-bold text-slate-800">推論パラメーター設定</h2>
         </div>
 
@@ -206,7 +206,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
               value={domainDefinition}
               onChange={(e) => setDomainDefinition(e.target.value)}
               placeholder="例: 日本の伝統音楽である雅楽に関する楽譜、文献、音源、楽器、公演記録を採択し、西洋音楽や関係のない現代ポップス等は除外する。"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               disabled={isJobRunning}
             />
           </div>
@@ -250,7 +250,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
               <select
                 value={provider}
                 onChange={(e) => handleProviderChange(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               >
                 <option value="gemini">Google Gemini Direct</option>
@@ -267,7 +267,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
                 type="text"
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               />
             </div>
@@ -281,7 +281,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
                 placeholder={provider === 'gemini' ? 'GEMINI_API_KEY' : provider === 'openrouter' ? 'sk-or-...' : '任意'}
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               />
             </div>
@@ -297,7 +297,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
                 value={apiBase}
                 onChange={(e) => setApiBase(e.target.value)}
                 placeholder="https://openrouter.ai/api/v1 または http://localhost:1234/v1"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               />
             </div>
@@ -314,7 +314,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
                 max={20}
                 value={maxWorkers}
                 onChange={(e) => setMaxWorkers(Number(e.target.value))}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               />
             </div>
@@ -328,7 +328,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
                 min={0}
                 value={limit}
                 onChange={(e) => setLimit(Number(e.target.value))}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               />
             </div>
@@ -338,8 +338,8 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
         <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
           <div className="text-xs text-slate-500">
             {isJobRunning ? (
-              <span className="flex items-center text-indigo-600 font-semibold">
-                <span className="inline-block animate-spin rounded-full h-3 w-3 border-2 border-indigo-600 border-t-transparent mr-2" />
+              <span className="flex items-center text-blue-600 font-semibold">
+                <span className="inline-block animate-spin rounded-full h-3 w-3 border-2 border-blue-600 border-t-transparent mr-2" />
                 推論ジョブがバックグラウンドで実行中です。ブラウザを閉じても中断されません。
               </span>
             ) : (
@@ -350,7 +350,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
           <button
             onClick={handleStartLlm}
             disabled={isJobRunning || starting}
-            className="inline-flex items-center px-6 py-2.5 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center px-6 py-2.5 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors"
           >
             <Sparkles className="w-4 h-4 mr-2" />
             {starting ? '起動中...' : isJobRunning ? '推論実行中...' : 'LLM推論ジョブを開始'}

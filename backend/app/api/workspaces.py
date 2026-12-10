@@ -2,8 +2,11 @@
 """
 ワークスペース・スナップショット・ダッシュボード API
 """
-from typing import List, Dict, Any
-from fastapi import APIRouter, HTTPException
+import os
+import tempfile
+import zipfile
+from typing import List, Dict, Any, Optional
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 
 from ..schemas.workspace import (
     WorkspaceMeta, WorkspaceCreateRequest, DashboardStats,
@@ -35,6 +38,52 @@ def create_workspace(req: WorkspaceCreateRequest):
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"ワークスペース作成エラー: {e}")
+
+
+@router.post("/import", response_model=WorkspaceMeta)
+async def import_workspace_package(
+    file: UploadFile = File(...),
+    ws_id: Optional[str] = Form(None),
+    name: Optional[str] = Form(None)
+):
+    """ZIPパッケージ（軽量レシピまたは完全アーカイブ）からワークスペースを新規インポート"""
+    filename = file.filename or ""
+    if not filename.lower().endswith(".zip"):
+        raise HTTPException(status_code=400, detail="ZIP形式（.zip）のパッケージファイルを指定してください。")
+
+    tmp_path = None
+    max_bytes = 500 * 1024 * 1024  # 500MB 上限
+    total_written = 0
+    try:
+        fd, tmp_path = tempfile.mkstemp(suffix=".zip", prefix="jps_import_")
+        with os.fdopen(fd, "wb") as out_f:
+            while True:
+                chunk = await file.read(1024 * 1024)
+                if not chunk:
+                    break
+                total_written += len(chunk)
+                if total_written > max_bytes:
+                    raise HTTPException(status_code=413, detail="ZIPファイルサイズが上限（500MB）を超えています。")
+                out_f.write(chunk)
+
+        return workspace_service.import_workspace_package(
+            zip_path=tmp_path,
+            ws_id=ws_id,
+            name=name
+        )
+    except HTTPException:
+        raise
+    except (ValueError, zipfile.BadZipFile) as e:
+        raise HTTPException(status_code=400, detail=f"無効なパッケージファイルです: {e}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"パッケージインポートエラー: {e}")
+    finally:
+        await file.close()
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except Exception:
+                pass
 
 
 @router.get("/{ws_id}", response_model=WorkspaceMeta)

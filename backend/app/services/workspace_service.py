@@ -9,6 +9,7 @@ from typing import List, Dict, Any, Optional
 from ..config import PROJECT_ROOT, WORKSPACES_DIR, VIEWER_DIR
 from ..modules.workspace_manager import WorkspaceManager
 from ..modules.duckdb_manager import DuckDBManager
+from ..modules.logger import logger
 from ..schemas.workspace import WorkspaceMeta, DashboardStats, SnapshotMeta
 from .job_manager import job_manager
 
@@ -85,8 +86,8 @@ class WorkspaceService:
                     stats.step3_llm_evaluated = flow.get("step3_llm_evaluated", 0)
                     stats.step4_human_reviewed = flow.get("step4_human_reviewed", 0)
                     stats.step5_export_ready = flow.get("step5_export_ready", 0)
-            except Exception:
-                pass
+            except Exception as e:
+                logger.warning(f"[WorkspaceService] ダッシュボード集計エラー (ws={ws_id}): {e}", exc_info=True)
 
         # アクティブなジョブがあれば含める
         active_job = job_manager.get_active_job_for_workspace(ws_id)
@@ -120,6 +121,30 @@ class WorkspaceService:
 
     def restore_snapshot(self, ws_id: str, snap_id: str) -> Dict[str, Any]:
         return self.wm.restore_snapshot(ws_id, snap_id)
+
+    def import_workspace_package(
+        self,
+        zip_path: str,
+        ws_id: Optional[str] = None,
+        name: Optional[str] = None
+    ) -> WorkspaceMeta:
+        meta = self.wm.import_package(
+            package_zip_path=zip_path,
+            new_ws_id=ws_id.strip() if ws_id and ws_id.strip() else None,
+            new_name=name.strip() if name and name.strip() else None
+        )
+        return WorkspaceMeta(
+            id=meta.get("id", ""),
+            name=meta.get("name", ""),
+            description=meta.get("description", ""),
+            research_theme=meta.get("research_theme", ""),
+            created_at=meta.get("created_at", ""),
+            updated_at=meta.get("updated_at", ""),
+            disk_size_bytes=meta.get("disk_size_bytes", 0),
+            has_raw_metadata=meta.get("has_raw_metadata", False),
+            has_duckdb=meta.get("has_duckdb", False),
+            cloned_from=meta.get("cloned_from")
+        )
 
 
 workspace_service = WorkspaceService()

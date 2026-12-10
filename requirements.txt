@@ -7,6 +7,7 @@ fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
 sse-starlette>=2.1.0
 pydantic>=2.8.0
+python-multipart>=0.0.9
 
 # High-Performance Database & Data Analytics Engine
 duckdb>=1.0.0

@@ -676,12 +676,15 @@ class WorkspaceManager:
             ws_paths = self.get_workspace_paths(target_id)
             ws_dir = ws_paths["DIR_WORKSPACE"]
 
-            # ファイル展開
+            # ファイル展開（厳格な Zip Slip 防止）
+            abs_ws_dir = os.path.realpath(ws_dir)
             for member in zf.namelist():
                 if member in ("package_manifest.json", "workspace_meta.json"):
                     continue
-                # ディレクトリトラバーサル防止
-                if member.startswith("/") or ".." in member:
+                if member.startswith("/") or member.startswith("\\") or ".." in member.replace("\\", "/").split("/"):
+                    continue
+                dest_path = os.path.realpath(os.path.join(abs_ws_dir, member))
+                if not (dest_path == abs_ws_dir or dest_path.startswith(abs_ws_dir + os.sep)):
                     continue
                 zf.extract(member, ws_dir)
 

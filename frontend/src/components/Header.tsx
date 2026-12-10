@@ -22,13 +22,13 @@ export const Header: React.FC<Props> = ({
   return (
     <header className="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-xs">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-bold text-base shadow-sm">
+        <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-base shadow-sm">
           J
         </div>
         <div>
           <h1 className="font-bold text-slate-900 text-base leading-tight flex items-center gap-2">
             JPS Refine Studio
-            <span className="text-xs px-2 py-0.5 bg-sky-100 text-sky-800 rounded font-semibold">v2.0 SPA</span>
+            <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-semibold">v2.0 SPA</span>
           </h1>
           <p className="text-xs text-slate-500">文化資源メタデータ精緻化・構造化システム</p>
         </div>
@@ -53,7 +53,7 @@ export const Header: React.FC<Props> = ({
 
         <button
           onClick={onOpenCreateModal}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           新規

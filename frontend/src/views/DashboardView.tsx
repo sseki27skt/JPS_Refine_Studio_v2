@@ -45,7 +45,7 @@ export const DashboardView: React.FC<Props> = ({ workspace, onNavigate }) => {
   return (
     <div className="p-8 max-w-6xl mx-auto space-y-8">
       {/* ヒーローヘッダー */}
-      <div className="bg-gradient-to-r from-sky-900 to-indigo-900 rounded-2xl p-8 text-white shadow-md relative overflow-hidden">
+      <div className="bg-gradient-to-r from-slate-900 to-blue-950 rounded-2xl p-8 text-white shadow-md relative overflow-hidden">
         <div className="relative z-10 space-y-2">
           <div className="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold backdrop-blur-xs">
             プロジェクト: {workspace.name}
@@ -53,7 +53,7 @@ export const DashboardView: React.FC<Props> = ({ workspace, onNavigate }) => {
           <h2 className="text-3xl font-extrabold tracking-tight">
             メタデータ精緻化パイプライン進捗
           </h2>
-          <p className="text-sm text-sky-100 max-w-2xl leading-relaxed">
+          <p className="text-sm text-blue-100 max-w-2xl leading-relaxed">
             人文学文化資源メタデータの網羅的収集から多層ルール除外、LLM判定、専門家査読を経て高品質サブセットを構築します。
           </p>
         </div>
@@ -62,7 +62,7 @@ export const DashboardView: React.FC<Props> = ({ workspace, onNavigate }) => {
       {/* PRISMA フロー進捗カード群 */}
       <div className="space-y-4">
         <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-sky-600" />
+          <BarChart3 className="w-5 h-5 text-blue-600" />
           多段階削ぎ落としフロー (PRISMAフロー概況)
         </h3>
 
@@ -104,7 +104,7 @@ export const DashboardView: React.FC<Props> = ({ workspace, onNavigate }) => {
               </div>
             </div>
             <button
-              onClick={() => onNavigate('step2_type')}
+              onClick={() => onNavigate('step2a_type')}
               className="mt-4 w-full flex items-center justify-center gap-1.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors"
             >
               Step 2 ルール設定へ <ArrowRight className="w-3.5 h-3.5" />

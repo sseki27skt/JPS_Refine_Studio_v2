@@ -409,16 +409,16 @@ class DuckDBManager:
             titles = [row[0] for row in self.conn.execute("SELECT title FROM metadata_records WHERE title IS NOT NULL;").fetchall()]
 
         results = {}
-        cleaner_regex = re.compile(r'[\s\(\)（）\[\]【】\d]+')
+        splitter_regex = re.compile(r'[\s\(\)（）\[\]【】\d]+')
         for n in range(min_n, max_n + 1):
             counter = Counter()
             for title in titles:
-                # 記号・数字・空白の正規化
-                clean_t = cleaner_regex.sub('', title)
-                t_len = len(clean_t)
-                if t_len >= n:
-                    for i in range(t_len - n + 1):
-                        counter[clean_t[i:i+n]] += 1
+                # 記号・数字・空白を区切りとして分割し、生タイトルに実在する部分文字列のみを抽出
+                for seg in splitter_regex.split(title):
+                    seg_len = len(seg)
+                    if seg_len >= n:
+                        for i in range(seg_len - n + 1):
+                            counter[seg[i:i+n]] += 1
             results[n] = counter.most_common(top_k)
 
         return results
@@ -1064,20 +1064,25 @@ class DuckDBManager:
                 params.extend([rule_value, rule_value])
         elif rule_type == "about":
             rv = (rule_value or "").strip()
-            if len(rv) <= 1:
-                where_clauses.append("EXISTS (SELECT 1 FROM unnest(metadata_records.about_list) AS a(val) WHERE a.val = ?)")
-                params.append(rv)
-            else:
-                where_clauses.append("""
-                    EXISTS (
-                        SELECT 1 FROM unnest(metadata_records.about_list) AS a(val)
-                        WHERE a.val = ? OR a.val ILIKE ?
-                    )
-                """)
-                params.extend([rv, f"%{rv}%"])
+            if not rv:
+                return 0, 0, []
+            # 実ルール適用 (match_about_keyword) と 100% 同一の判定で一致語彙集合を抽出
+            distinct_rows = self.conn.execute(
+                "SELECT DISTINCT unnest(about_list) FROM metadata_records WHERE about_list IS NOT NULL;"
+            ).fetchall()
+            matched_kws = [str(r[0]) for r in distinct_rows if r[0] and match_about_keyword(str(r[0]), rv)]
+            if not matched_kws:
+                return 0, 0, []
+            where_clauses.append(
+                "EXISTS (SELECT 1 FROM unnest(metadata_records.about_list) AS a(val) WHERE list_contains(?::VARCHAR[], a.val))"
+            )
+            params.append(matched_kws)
         elif rule_type == "ngram":
-            where_clauses.append("title ILIKE ?")
-            params.append(f"%{rule_value}%")
+            if not rule_value:
+                return 0, 0, []
+            # 実ルール適用 (re.escape 部分一致・大文字小文字区別) と 100% 一致
+            where_clauses.append("contains(title, ?)")
+            params.append(rule_value)
         else:
             return 0, 0, []
 

@@ -118,9 +118,9 @@ class RuleService:
         if not ranking:
             return []
 
-        # 事前一括解決 (NDC & NDL典拠)
-        all_kws = [k for k, _ in ranking[:300]]
-        prefetch_about_keywords_batch(all_kws)
+        # 事前一括解決 (NDC & NDL典拠：キャッシュ済みを除外し未解決分のみ最大1000件バッチ解決)
+        all_kws = [k for k, _ in ranking]
+        prefetch_about_keywords_batch(all_kws, max_items=1000)
 
         ndc_items = []
         ndlc_items = []

@@ -110,12 +110,12 @@ export const RuleImpactDrawer: React.FC<Props> = ({
               onClick={() => handleTabChange(false)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 !warningOnly
-                  ? 'bg-sky-600 text-white'
+                  ? 'bg-blue-600 text-white'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               影響を受ける全レコード
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${!warningOnly ? 'bg-sky-700' : 'bg-slate-300 text-slate-700'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${!warningOnly ? 'bg-blue-700' : 'bg-slate-300 text-slate-700'}`}>
                 {data ? data.total_impact_count.toLocaleString() : '...'}
               </span>
             </button>
@@ -146,7 +146,7 @@ export const RuleImpactDrawer: React.FC<Props> = ({
               placeholder="影響レコード内を検索..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:border-sky-500 w-48 transition-all"
+              className="pl-8 pr-3 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-xs outline-none focus:border-blue-500 w-48 transition-all"
             />
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none" />
           </form>
@@ -196,7 +196,7 @@ export const RuleImpactDrawer: React.FC<Props> = ({
                       href={rec.id}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-bold text-sm text-sky-800 hover:text-sky-600 hover:underline flex items-center gap-1"
+                      className="font-bold text-sm text-blue-800 hover:text-blue-600 hover:underline flex items-center gap-1"
                     >
                       {rec.title}
                       <ExternalLink className="w-3 h-3 text-slate-400" />

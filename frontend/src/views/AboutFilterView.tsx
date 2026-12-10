@@ -167,7 +167,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-sm text-slate-500 mb-1">
-            <span className="font-semibold text-indigo-600">Step 2-B</span>
+            <span className="font-semibold text-blue-600">Step 2-B</span>
             <span>•</span>
             <span>ルールベース・フィルタリング</span>
           </div>
@@ -191,7 +191,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
             disabled={!hasChanges || saving}
             className={`inline-flex items-center px-4 py-2 border rounded-md shadow-sm text-sm font-medium ${
               hasChanges 
-                ? 'border-indigo-600 text-indigo-600 bg-white hover:bg-indigo-50' 
+                ? 'border-blue-600 text-blue-600 bg-white hover:bg-blue-50' 
                 : 'border-slate-300 text-slate-400 bg-slate-50 cursor-not-allowed'
             }`}
           >
@@ -201,7 +201,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
           <button
             onClick={handleApplyRules}
             disabled={applying}
-            className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
           >
             <Play className="w-4 h-4 mr-2" />
             {applying ? '適用開始...' : '全ルールを一括適用'}
@@ -222,7 +222,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
           onClick={() => setActiveTab('ndc')}
           className={`py-3 px-4 text-sm font-medium border-b-2 flex items-center space-x-2 ${
             activeTab === 'ndc'
-              ? 'border-indigo-600 text-indigo-600'
+              ? 'border-blue-600 text-blue-600'
               : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
           }`}
         >
@@ -237,7 +237,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
           onClick={() => setActiveTab('authority')}
           className={`py-3 px-4 text-sm font-medium border-b-2 flex items-center space-x-2 ${
             activeTab === 'authority'
-              ? 'border-indigo-600 text-indigo-600'
+              ? 'border-blue-600 text-blue-600'
               : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
           }`}
         >
@@ -252,7 +252,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
           onClick={() => setActiveTab('all')}
           className={`py-3 px-4 text-sm font-medium border-b-2 flex items-center space-x-2 ${
             activeTab === 'all'
-              ? 'border-indigo-600 text-indigo-600'
+              ? 'border-blue-600 text-blue-600'
               : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
           }`}
         >
@@ -267,7 +267,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
       {/* タブコンテンツ */}
       {loading ? (
         <div className="py-20 text-center text-slate-400 bg-white rounded-xl border border-slate-200">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-500 border-t-transparent mb-2"></div>
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-500 border-t-transparent mb-2"></div>
           <p>NDC階層および典拠データを分析中...</p>
         </div>
       ) : (
@@ -315,7 +315,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                             <button
                               type="button"
                               onClick={() => handleToggleCluster(cluster)}
-                              className="text-slate-400 hover:text-indigo-600 focus:outline-none"
+                              className="text-slate-400 hover:text-blue-600 focus:outline-none"
                             >
                               {isExcluded ? (
                                 <CheckSquare className="w-4 h-4 text-red-500" />
@@ -340,7 +340,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                             <button
                               type="button"
                               onClick={() => openImpactDrawer(cluster.keywords[0] || cluster.name, `${cluster.name} (代表: ${cluster.keywords[0] || ''})`)}
-                              className="p-1 text-slate-400 hover:text-indigo-600 rounded"
+                              className="p-1 text-slate-400 hover:text-blue-600 rounded"
                               title="代表キーワードの影響レコードを確認"
                             >
                               <Eye className="w-4 h-4" />
@@ -388,7 +388,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                                         }`}>
                                           <button type="button" onClick={() => handleToggle(kw, 'NG')} title="NG(除外)トグル">{kw}</button>
                                           <button type="button" onClick={() => handleToggle(kw, 'OK')} className="text-emerald-600 hover:underline font-bold" title="OK(採択)トグル">OK</button>
-                                          <button type="button" onClick={() => openImpactDrawer(kw)} className="text-slate-400 hover:text-indigo-600" title="影響確認"><Eye className="w-3 h-3" /></button>
+                                          <button type="button" onClick={() => openImpactDrawer(kw)} className="text-slate-400 hover:text-blue-600" title="影響確認"><Eye className="w-3 h-3" /></button>
                                         </span>
                                       );
                                     })}
@@ -419,7 +419,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                       onClick={() => setAuthorityFilter(f)}
                       className={`px-2.5 py-1 text-xs rounded-full font-medium ${
                         authorityFilter === f
-                          ? 'bg-indigo-600 text-white'
+                          ? 'bg-blue-600 text-white'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
@@ -464,7 +464,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                             <button
                               type="button"
                               onClick={() => handleToggleCluster(c)}
-                              className="text-slate-400 hover:text-indigo-600"
+                              className="text-slate-400 hover:text-blue-600"
                             >
                               {isExcluded ? (
                                 <CheckSquare className="w-5 h-5 text-red-500" />
@@ -523,7 +523,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                                     }`}>
                                       <button type="button" onClick={() => handleToggle(kw, 'NG')} title="NG(除外)トグル">{kw}</button>
                                       <button type="button" onClick={() => handleToggle(kw, 'OK')} className="text-emerald-600 hover:underline font-bold" title="OK(採択)トグル">OK</button>
-                                      <button type="button" onClick={() => openImpactDrawer(kw)} className="text-slate-400 hover:text-indigo-600" title="影響確認"><Eye className="w-3 h-3" /></button>
+                                      <button type="button" onClick={() => openImpactDrawer(kw)} className="text-slate-400 hover:text-blue-600" title="影響確認"><Eye className="w-3 h-3" /></button>
                                     </span>
                                   );
                                 })}
@@ -551,7 +551,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                     placeholder="キーワードまたはラベルを検索..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div className="text-xs text-slate-500">
@@ -589,7 +589,7 @@ export const AboutFilterView: React.FC<AboutFilterViewProps> = ({ workspaceId, o
                             <button
                               type="button"
                               onClick={() => handleToggleCluster(c)}
-                              className="text-slate-400 hover:text-indigo-600"
+                              className="text-slate-400 hover:text-blue-600"
                             >
                               {isExcluded ? (
                                 <CheckSquare className="w-5 h-5 text-red-500" />

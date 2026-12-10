@@ -57,6 +57,25 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
 
   const [isExpanding, setIsExpanding] = useState(false);
   const [isStartingFetch, setIsStartingFetch] = useState(false);
+  const [showLlmConfig, setShowLlmConfig] = useState(false);
+  const [llmProvider, setLlmProvider] = useState('gemini');
+  const [llmModel, setLlmModel] = useState('gemini-2.5-flash');
+  const [llmApiBase, setLlmApiBase] = useState('');
+  const [llmApiKey, setLlmApiKey] = useState('');
+
+  const handleLlmProviderChange = (nextProv: string) => {
+    setLlmProvider(nextProv);
+    if (nextProv === 'gemini') {
+      setLlmModel('gemini-2.5-flash');
+      setLlmApiBase('');
+    } else if (nextProv === 'openrouter') {
+      setLlmModel('google/gemini-2.0-flash-001');
+      setLlmApiBase('https://openrouter.ai/api/v1');
+    } else {
+      setLlmModel('local-model');
+      setLlmApiBase('http://localhost:1234/v1');
+    }
+  };
 
   const loadPresets = async () => {
     try {
@@ -236,7 +255,10 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
       const res = await api.expandQuery(workspace.id, {
         theme: theme.trim(),
         existing_keywords: existing,
-        provider: 'gemini'
+        provider: llmProvider,
+        api_base: llmApiBase.trim() || undefined,
+        api_key: llmApiKey.trim() || undefined,
+        model: llmModel.trim() || undefined
       });
       setKeywordsText(res.keywords.join(', '));
       setNdcCodes(res.ndc_codes || []);
@@ -292,7 +314,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
     <div className="p-8 max-w-5xl mx-auto space-y-8 animate-fadeIn">
       <div>
         <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-          <DownloadCloud className="w-7 h-7 text-sky-600" />
+          <DownloadCloud className="w-7 h-7 text-blue-600" />
           Step 1: LLMクエリ拡張 ＆ Japan Search メタデータ一括取得
         </h2>
         <p className="text-sm text-slate-500 mt-1">
@@ -308,7 +330,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
           <select
             value={selectedPresetId}
             onChange={(e) => handleApplyPreset(e.target.value)}
-            className="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-slate-50 outline-none focus:border-sky-500"
+            className="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-slate-50 outline-none focus:border-blue-500"
           >
             <option value="">-- プリセットから読み込み --</option>
             {presets.map(p => (
@@ -352,10 +374,67 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
 
       {/* テーマ入力 & LLM拡張パネル */}
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-sky-600" />
-          自然言語による研究テーマ設定 ＆ LLM語彙拡張
-        </h3>
+        <div className="flex items-center justify-between">
+          <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-blue-600" />
+            自然言語による研究テーマ設定 ＆ LLM語彙拡張
+          </h3>
+          <button
+            type="button"
+            onClick={() => setShowLlmConfig(v => !v)}
+            className="text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 bg-slate-50"
+          >
+            <Settings className="w-3.5 h-3.5" />
+            {showLlmConfig ? 'LLM接続設定を閉じる' : `LLM接続設定 (${llmProvider})`}
+          </button>
+        </div>
+
+        {showLlmConfig && (
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div className="space-y-1">
+              <label className="font-semibold text-slate-700 block">プロバイダ</label>
+              <select
+                value={llmProvider}
+                onChange={(e) => handleLlmProviderChange(e.target.value)}
+                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg"
+              >
+                <option value="gemini">Google Gemini Direct</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="local">Local LLM (OpenAI互換)</option>
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label className="font-semibold text-slate-700 block">モデル名</label>
+              <input
+                type="text"
+                value={llmModel}
+                onChange={(e) => setLlmModel(e.target.value)}
+                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="font-semibold text-slate-700 block">API キー（省略時は環境変数）</label>
+              <input
+                type="password"
+                value={llmApiKey}
+                onChange={(e) => setLlmApiKey(e.target.value)}
+                placeholder={llmProvider === 'gemini' ? 'GEMINI_API_KEY' : llmProvider === 'openrouter' ? 'sk-or-...' : '任意'}
+                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="font-semibold text-slate-700 block">API Base URL（OpenAI互換時）</label>
+              <input
+                type="text"
+                value={llmApiBase}
+                onChange={(e) => setLlmApiBase(e.target.value)}
+                disabled={llmProvider === 'gemini'}
+                placeholder="https://openrouter.ai/api/v1"
+                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono disabled:bg-slate-100 disabled:text-slate-400"
+              />
+            </div>
+          </div>
+        )}
 
         <div className="space-y-2">
           <label className="text-xs font-semibold text-slate-700">研究対象ドメイン・収集テーマ</label>
@@ -365,12 +444,12 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
               value={theme}
               onChange={(e) => setTheme(e.target.value)}
               placeholder="例: 日本伝統音楽における古典籍の楽譜資料"
-              className="flex-1 px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm outline-none focus:border-sky-500 font-medium"
+              className="flex-1 px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500 font-medium"
             />
             <button
               onClick={handleExpandQuery}
               disabled={isExpanding || !theme.trim()}
-              className="px-5 py-2 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white rounded-lg text-xs font-bold shadow-xs transition-all flex items-center gap-2 disabled:opacity-50"
+              className="px-5 py-2 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-700 hover:to-blue-700 text-white rounded-lg text-xs font-bold shadow-xs transition-all flex items-center gap-2 disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" />
               {isExpanding ? 'LLM語彙拡張中...' : 'LLMで検索語彙を自動拡張'}
@@ -393,7 +472,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
               rows={3}
               value={keywordsText}
               onChange={(e) => setKeywordsText(e.target.value)}
-              className="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono outline-none focus:border-sky-500"
+              className="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono outline-none focus:border-blue-500"
             />
             <p className="text-[11px] text-slate-400">タイトル・説明文・主題を横断全文検索します。</p>
           </div>
@@ -404,7 +483,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
               rows={3}
               value={domainDef}
               onChange={(e) => setDomainDef(e.target.value)}
-              className="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs outline-none focus:border-sky-500"
+              className="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs outline-none focus:border-blue-500"
             />
             <p className="text-[11px] text-slate-400">Step 3 のセマンティック推論時に依拠する定義文。</p>
           </div>
@@ -436,7 +515,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
               value={titleRegex}
               onChange={(e) => setTitleRegex(e.target.value)}
               placeholder="空欄でキーワードから自動構築"
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono outline-none focus:border-sky-500"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono outline-none focus:border-blue-500"
             />
           </div>
 
@@ -447,7 +526,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
               value={descRegex}
               onChange={(e) => setDescRegex(e.target.value)}
               placeholder="空欄でタイトル正規表現と同一"
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono outline-none focus:border-sky-500"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono outline-none focus:border-blue-500"
             />
           </div>
         </div>
@@ -478,7 +557,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                 onClick={() => setShowTypeManagerModal(true)}
                 className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
               >
-                <Layers className="w-3.5 h-3.5 text-sky-400" />
+                <Layers className="w-3.5 h-3.5 text-blue-400" />
                 カタログ・実例確認を開く
               </button>
               <button
@@ -527,7 +606,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                     <button
                       type="button"
                       onClick={() => item && loadTypeSamples(item)}
-                      className="text-slate-400 hover:text-sky-600 transition-colors ml-0.5"
+                      className="text-slate-400 hover:text-blue-600 transition-colors ml-0.5"
                       title="この種別の最新実例20件を確認"
                     >
                       <Eye className="w-3 h-3" />
@@ -552,7 +631,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
 
           {/* 選択中種別のインライン実例プレビュー */}
           {samplePreviewType && !showTypeManagerModal && (
-            <div className="p-4 bg-white border border-sky-200 rounded-xl shadow-xs space-y-3 animate-fadeIn">
+            <div className="p-4 bg-white border border-blue-200 rounded-xl shadow-xs space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
@@ -596,7 +675,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                               href={s.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] text-sky-600 hover:text-sky-800 font-semibold"
+                              className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-800 font-semibold"
                             >
                               開く
                               <ExternalLink className="w-3 h-3" />
@@ -624,7 +703,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                 type="checkbox"
                 checked={resume}
                 onChange={(e) => setResume(e.target.checked)}
-                className="rounded border-slate-300 text-sky-600"
+                className="rounded border-slate-300 text-blue-600"
               />
               既存の中断データ・URIリストから再開する（レジューム）
             </label>
@@ -635,7 +714,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
           <button
             onClick={handleStartFetch}
             disabled={isStartingFetch}
-            className="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold shadow-md transition-colors flex items-center gap-2 disabled:opacity-50"
+            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-md transition-colors flex items-center gap-2 disabled:opacity-50"
           >
             <Play className="w-4 h-4 fill-current" />
             {isStartingFetch ? 'ジョブ起動中...' : 'SPARQL全件取得ジョブを開始'}
@@ -651,7 +730,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div>
                 <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-sky-600" />
+                  <Layers className="w-5 h-5 text-blue-600" />
                   JPS データ種別 (rdf:type) 事前除外マネージャー
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -676,7 +755,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                   value={typeSearchKw}
                   onChange={(e) => setTypeSearchKw(e.target.value)}
                   placeholder="種別名で絞り込み (例: 標本、記事、写真、文書...)"
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs outline-none focus:border-sky-500"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -700,7 +779,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
             </div>
 
             {/* サマリーバー */}
-            <div className="px-5 py-2.5 bg-sky-50/60 border-b border-sky-100 text-xs text-sky-900 flex items-center justify-between">
+            <div className="px-5 py-2.5 bg-blue-50/60 border-b border-blue-100 text-xs text-blue-900 flex items-center justify-between">
               <span>
                 現在 <strong>{blacklistRdfTypes.length} 種別</strong> を除外設定中
                 （除外対象資料: 約 <strong>{totalDiscardEstimate.toLocaleString()} 件</strong>）
@@ -757,7 +836,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                                 href={s.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-0.5 text-[11px] text-sky-600 hover:text-sky-800 font-semibold"
+                                className="inline-flex items-center gap-0.5 text-[11px] text-blue-600 hover:text-blue-800 font-semibold"
                               >
                                 開く
                                 <ExternalLink className="w-2.5 h-2.5" />
@@ -814,7 +893,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
                       <button
                         type="button"
                         onClick={() => loadTypeSamples(item)}
-                        className="px-2 py-1 bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-600 text-slate-500 rounded text-[11px] font-medium shadow-2xs transition-colors shrink-0 flex items-center gap-1"
+                        className="px-2 py-1 bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 text-slate-500 rounded text-[11px] font-medium shadow-2xs transition-colors shrink-0 flex items-center gap-1"
                         title="この種別の代表資料20件を確認"
                       >
                         <Eye className="w-3 h-3" />

@@ -36,12 +36,12 @@ export const JobProgressBar: React.FC<Props> = ({ job, onJobStopped }) => {
 
   return (
     <div className={`border-b px-6 py-2.5 transition-colors shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 ${
-      isRunning ? 'bg-sky-50 border-sky-200' :
+      isRunning ? 'bg-blue-50 border-blue-200' :
       isCompleted ? 'bg-emerald-50 border-emerald-200' :
       isFailed ? 'bg-rose-50 border-rose-200' : 'bg-slate-100 border-slate-200'
     }`}>
       <div className="flex items-center gap-3">
-        {isRunning && <Loader2 className="w-5 h-5 text-sky-600 animate-spin flex-shrink-0" />}
+        {isRunning && <Loader2 className="w-5 h-5 text-blue-600 animate-spin flex-shrink-0" />}
         {isCompleted && <CheckCircle className="w-5 h-5 text-emerald-600 flex-shrink-0" />}
         {isFailed && <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0" />}
         {isStopped && <StopCircle className="w-5 h-5 text-slate-500 flex-shrink-0" />}
@@ -74,7 +74,7 @@ export const JobProgressBar: React.FC<Props> = ({ job, onJobStopped }) => {
         {isRunning && (
           <div className="w-48 bg-slate-200 rounded-full h-2.5 overflow-hidden border border-slate-300">
             <div
-              className="bg-sky-600 h-2.5 rounded-full transition-all duration-300"
+              className="bg-blue-600 h-2.5 rounded-full transition-all duration-300"
               style={{ width: `${Math.min(100, Math.max(5, job.percentage))}%` }}
             />
           </div>

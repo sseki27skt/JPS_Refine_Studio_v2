@@ -204,7 +204,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-sm text-slate-500 mb-1">
-            <span className="font-semibold text-indigo-600">Step 4</span>
+            <span className="font-semibold text-blue-600">Step 4</span>
             <span>•</span>
             <span>専門家査読</span>
           </div>
@@ -216,7 +216,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
 
         {/* ショートカット操作ガイド */}
         <div className="bg-slate-100 border border-slate-200 rounded-lg p-2.5 flex items-center space-x-4 text-xs text-slate-700">
-          <div className="flex items-center space-x-1 font-semibold text-indigo-700">
+          <div className="flex items-center space-x-1 font-semibold text-blue-700">
             <Keyboard className="w-4 h-4" />
             <span>爆速キー操作:</span>
           </div>
@@ -243,8 +243,8 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
             <span className="text-lg font-bold text-red-600">{metrics.reject_cnt.toLocaleString()}</span>
           </div>
           <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
-            <span className="text-2xs text-indigo-600 font-medium block">手動オーバーライド</span>
-            <span className="text-lg font-bold text-indigo-600">{metrics.override_cnt.toLocaleString()}</span>
+            <span className="text-2xs text-blue-600 font-medium block">手動オーバーライド</span>
+            <span className="text-lg font-bold text-blue-600">{metrics.override_cnt.toLocaleString()}</span>
           </div>
           <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <span className="text-2xs text-slate-400 font-medium block">LLM判定不能 (null)</span>
@@ -264,7 +264,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
               placeholder="タイトル、著者、分類等を検索..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -273,7 +273,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
             <select
               value={selectedProvider}
               onChange={(e) => { setSelectedProvider(e.target.value); setPage(1); }}
-              className="w-full py-1.5 px-3 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full py-1.5 px-3 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">全提供機関 (Provider)</option>
               {facets?.top_providers.map(p => (
@@ -289,7 +289,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
             <select
               value={filterStatus}
               onChange={(e) => { setFilterStatus(e.target.value); setPage(1); }}
-              className="w-full py-1.5 px-3 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full py-1.5 px-3 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="すべて">ステータス: すべて</option>
               <option value="合格">合格 (採択) のみ</option>
@@ -346,7 +346,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
           <div className="flex-1 overflow-y-auto" ref={tableContainerRef}>
             {loading ? (
               <div className="py-24 text-center text-slate-400">
-                <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-500 border-t-transparent mb-2"></div>
+                <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-500 border-t-transparent mb-2"></div>
                 <p>レコードを読み込み中...</p>
               </div>
             ) : records.length === 0 ? (
@@ -377,7 +377,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
                           setSelectedRecord(r);
                         }}
                         className={`cursor-pointer transition-colors ${
-                          isSelected ? 'bg-indigo-50/80 ring-1 ring-inset ring-indigo-500' : 'hover:bg-slate-50'
+                          isSelected ? 'bg-blue-50/80 ring-1 ring-inset ring-blue-500' : 'hover:bg-slate-50'
                         }`}
                       >
                         <td className="px-3 py-2 text-center text-xs text-slate-400 font-mono">
@@ -443,7 +443,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
                             {effectiveStatus}
                           </span>
                           {r.is_override && (
-                            <span className="block text-3xs text-indigo-600 mt-0.5">手動変更</span>
+                            <span className="block text-3xs text-blue-600 mt-0.5">手動変更</span>
                           )}
                         </td>
                         <td className="px-3 py-2 text-center text-slate-400">
@@ -514,7 +514,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
                   href={selectedRecord.id.startsWith('http') ? selectedRecord.id : `https://jpsearch.go.jp/item/${selectedRecord.id}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded"
+                  className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded"
                   title="ジャパンサーチ公式ページを開く"
                 >
                   <ExternalLink className="w-4 h-4" />

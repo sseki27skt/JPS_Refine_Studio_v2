@@ -31,6 +31,69 @@ class JobManager:
         self._subscribers: Dict[str, Set[Tuple[asyncio.AbstractEventLoop, asyncio.Queue]]] = defaultdict(set)
         self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="jps_worker")
         self._lock = threading.RLock()
+        self.load_persisted_jobs()
+
+    def load_persisted_jobs(self, workspaces_root: Optional[str] = None) -> int:
+        """
+        起動時に各ワークスペース配下の job_status_*.json から過去ジョブを復元。
+        サーバー再起動前に PENDING / RUNNING のまま終了していたジョブは安全に STOPPED へ回復。
+        """
+        root_dir = str(workspaces_root or WORKSPACES_DIR)
+        if not os.path.exists(root_dir):
+            return 0
+
+        loaded = 0
+        for ws_entry in os.listdir(root_dir):
+            data_dir = os.path.join(root_dir, ws_entry, "data")
+            if not os.path.isdir(data_dir):
+                continue
+            for fname in os.listdir(data_dir):
+                if not (fname.startswith("job_status_") and fname.endswith(".json")):
+                    continue
+                fpath = os.path.join(data_dir, fname)
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        raw = json.load(f)
+                    job_id = raw.get("job_id")
+                    if not job_id:
+                        continue
+                    raw_status = raw.get("status", "IDLE")
+                    try:
+                        status_enum = JobStatus(raw_status)
+                    except ValueError:
+                        status_enum = JobStatus.STOPPED
+
+                    recovered = False
+                    error_msg = raw.get("error_message")
+                    stage = raw.get("stage", "")
+                    if status_enum in (JobStatus.PENDING, JobStatus.RUNNING):
+                        status_enum = JobStatus.STOPPED
+                        stage = "サーバー再起動により中断"
+                        error_msg = "サーバー再起動により処理が中断されました。必要に応じて再開してください。"
+                        recovered = True
+
+                    job = JobProgress(
+                        job_id=job_id,
+                        workspace_id=ws_entry,
+                        type=raw.get("type", fname.replace("job_status_", "").replace(".json", "")),
+                        stage=stage,
+                        status=status_enum,
+                        current=int(raw.get("processed_count", 0) or 0),
+                        total=int(raw.get("total_target", 0) or 0),
+                        percentage=float(raw.get("percentage", 0.0) or 0.0),
+                        eta_seconds=raw.get("eta_seconds"),
+                        error_message=error_msg,
+                        started_at=raw.get("started_at"),
+                        updated_at=raw.get("updated_at")
+                    )
+                    with self._lock:
+                        self._jobs[job_id] = job
+                    if recovered:
+                        self._persist_job_status(job, workspaces_root=root_dir)
+                    loaded += 1
+                except Exception as e:
+                    logger.warning(f"[JobManager] 永続化ジョブ読込スキップ ({fpath}): {e}")
+        return loaded
 
     def get_job(self, job_id: str) -> Optional[JobProgress]:
         with self._lock:
@@ -230,10 +293,11 @@ class JobManager:
 
         self._executor.submit(_wrapper)
 
-    def _persist_job_status(self, job: JobProgress):
+    def _persist_job_status(self, job: JobProgress, workspaces_root: Optional[str] = None):
         """ワークスペース内へジョブ種別ごとに永続化（sparql_fetchのみfetch_job_status.jsonにも同期）"""
         try:
-            ws_dir = os.path.join(WORKSPACES_DIR, job.workspace_id, "data")
+            root_dir = str(workspaces_root or WORKSPACES_DIR)
+            ws_dir = os.path.join(root_dir, job.workspace_id, "data")
             os.makedirs(ws_dir, exist_ok=True)
             status_dict = {
                 "job_id": job.job_id,
