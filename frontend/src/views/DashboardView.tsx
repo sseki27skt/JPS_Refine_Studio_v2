@@ -121,14 +121,14 @@ export const DashboardView: React.FC<Props> = ({ workspace, onNavigate }) => {
                   <span className="font-bold font-mono text-slate-800">{s3.toLocaleString()} 件</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-amber-700 font-bold">Step 4 査読確定数:</span>
-                  <span className="font-black font-mono text-amber-700">{s4.toLocaleString()} 件</span>
+                  <span className="text-slate-600">Step 4 査読確定数:</span>
+                  <span className="font-bold font-mono text-slate-800">{s4.toLocaleString()} 件</span>
                 </div>
               </div>
             </div>
             <button
               onClick={() => onNavigate('step4_review')}
-              className="mt-4 w-full flex items-center justify-center gap-1.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg transition-colors shadow-xs"
+              className="mt-4 w-full flex items-center justify-center gap-1.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors"
             >
               Step 4 査読ポータルへ <ArrowRight className="w-3.5 h-3.5" />
             </button>

@@ -42,7 +42,7 @@ export const Sidebar: React.FC<Props> = ({ currentView, onNavigate }) => {
     { id: 'step2b_about' as ViewType, label: 'Step 2-B: 主題キーワード', sub: 'NDCツリー・NDL典拠', icon: Tag, group: '精緻化パイプライン' },
     { id: 'step2c_ngram' as ViewType, label: 'Step 2-C: タイトル語彙', sub: 'N-gram接尾辞クラスタ', icon: Hash, group: '精緻化パイプライン' },
     { id: 'step3_llm' as ViewType, label: 'Step 3: LLM適合判定', sub: '保留群のセマンティック分類', icon: BrainCircuit, group: '精緻化パイプライン' },
-    { id: 'step4_review' as ViewType, label: 'Step 4: 専門家査読', sub: '高速目視確認・合否確定', icon: CheckCheck, group: '精緻化パイプライン', highlight: true },
+    { id: 'step4_review' as ViewType, label: 'Step 4: 専門家査読', sub: '高速目視確認・合否確定', icon: CheckCheck, group: '精緻化パイプライン' },
     { id: 'step5_export' as ViewType, label: 'Step 5: 出力', sub: 'サブセットエクスポート', icon: FileSpreadsheet, group: '精緻化パイプライン' },
   ];
 
@@ -86,14 +86,12 @@ export const Sidebar: React.FC<Props> = ({ currentView, onNavigate }) => {
                   className={`w-full flex flex-col items-start px-3 py-2 rounded-lg text-left transition-colors ${
                     isActive
                       ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200'
-                      : item.highlight
-                      ? 'bg-amber-50/60 hover:bg-amber-100/70 text-slate-700 border border-amber-200/50'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 w-full">
                     <Icon className={`w-4 h-4 flex-shrink-0 ${
-                      isActive ? 'text-blue-600' : item.highlight ? 'text-amber-600' : 'text-slate-400'
+                      isActive ? 'text-blue-600' : 'text-slate-400'
                     }`} />
                     <span className="text-sm font-medium leading-none">{item.label}</span>
                   </div>
