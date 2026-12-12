@@ -10,19 +10,21 @@ import urllib.parse
 import requests
 try:
     from .logger import logger
+    from .gemini_client import DEFAULT_GEMINI_MODEL, call_gemini_json, resolve_gemini_api_key
 except (ImportError, ValueError):
     from logger import logger
+    from gemini_client import DEFAULT_GEMINI_MODEL, call_gemini_json, resolve_gemini_api_key
 from collections import Counter
 try:
-    from .ndc_utils import extract_ndc_number
+    from .ndc_utils import extract_ndc_number, extract_ndl_auth_info, extract_ndlc_code, classify_genre_or_category_value
 except (ImportError, ValueError):
     try:
-        from ndc_utils import extract_ndc_number
+        from ndc_utils import extract_ndc_number, extract_ndl_auth_info, extract_ndlc_code, classify_genre_or_category_value
     except ImportError:
         try:
-            from components.ndc_utils import extract_ndc_number
+            from components.ndc_utils import extract_ndc_number, extract_ndl_auth_info, extract_ndlc_code, classify_genre_or_category_value
         except ImportError:
-            from ..components.ndc_utils import extract_ndc_number
+            from ..components.ndc_utils import extract_ndc_number, extract_ndl_auth_info, extract_ndlc_code, classify_genre_or_category_value
 
 DEFAULT_LLM_URL = os.environ.get("LLM_API_BASE", "http://localhost:1234/v1")
 DEFAULT_MODEL = os.environ.get("LLM_MODEL", "local-model")
@@ -61,6 +63,130 @@ def extract_about_values(about_val) -> list:
             keywords.append(val_str)
             
     return keywords
+
+
+def _extract_raw_strings(val) -> list:
+    """JSON-LD フィールド値から生文字列 / @id を再帰的に抽出"""
+    if not val:
+        return []
+    if isinstance(val, str):
+        s = val.strip()
+        return [s] if s else []
+    if isinstance(val, dict):
+        # URI (@id) が公式分類の場合は必ず URI を優先保持する
+        raw_id = val.get("@id")
+        if isinstance(raw_id, str) and raw_id.strip().startswith("http"):
+            return [raw_id.strip()]
+        for k in ("rdfs:label", "schema:name", "@value", "@id"):
+            if k in val and val[k]:
+                return _extract_raw_strings(val[k])
+        return []
+    if isinstance(val, list):
+        out = []
+        for x in val:
+            out.extend(_extract_raw_strings(x))
+        return out
+    return []
+
+
+def extract_metadata_facets_from_item(item: dict) -> dict:
+    """
+    1件の JSON-LD メタデータから以下を一貫抽出します:
+      - source_db: URI 由来の提供データベース ID (例: 'nij11', 'bibnl', 'najda', 'THERS_da')
+      - collection_list: schema:isPartOf コレクション識別名一覧
+      - relation_type_list: jps:agential[*].jps:relationType 役割関係種別一覧
+      - category_list: schema:category の非NDC属性カテゴリ一覧 (例: '広告', '重要文化財')
+      - genre_list: schema:genre の非NDCジャンル語彙一覧 (例: '楽譜', '一般図書')
+      - extra_about_codes: schema:genre / schema:category から2段階厳密検証で抽出された NDC/NDLC/NDL典拠コード
+    """
+    if not isinstance(item, dict):
+        return {
+            "source_db": None,
+            "collection_list": [],
+            "relation_type_list": [],
+            "category_list": [],
+            "genre_list": [],
+            "extra_about_codes": [],
+        }
+
+    # 1. source_db (URI プレフィックス)
+    rec_id = str(item.get("@id", item.get("id", "")) or "").strip()
+    source_db = None
+    if "/data/" in rec_id:
+        slug = rec_id.split("/data/", 1)[-1]
+        if "-" in slug:
+            source_db = slug.split("-", 1)[0].strip() or None
+        elif "_" in slug:
+            source_db = slug.split("_", 1)[0].strip() or None
+        elif slug:
+            source_db = slug
+
+    # 2. collection_list (schema:isPartOf)
+    collections = []
+    seen_col = set()
+    for raw_c in _extract_raw_strings(item.get("schema:isPartOf")):
+        disp = urllib.parse.unquote(raw_c.split("/")[-1].strip()) if raw_c.startswith("http") else raw_c
+        if disp and disp not in seen_col:
+            seen_col.add(disp)
+            collections.append(disp)
+
+    # 3. relation_type_list (jps:agential[*].jps:relationType)
+    rel_types = []
+    seen_rel = set()
+    ag = item.get("jps:agential")
+    ag_list = ag if isinstance(ag, list) else ([ag] if isinstance(ag, dict) else [])
+    for a in ag_list:
+        if not isinstance(a, dict):
+            continue
+        for raw_r in _extract_raw_strings(a.get("jps:relationType")):
+            disp = urllib.parse.unquote(raw_r.split("/")[-1].strip()) if raw_r.startswith("http") else raw_r
+            if disp and disp not in seen_rel:
+                seen_rel.add(disp)
+                rel_types.append(disp)
+
+    # 4. schema:category & schema:genre の 2 段階厳密ルーティング
+    extra_about_codes = []
+    seen_extra = set()
+
+    def _add_extra(code: str):
+        if code and code not in seen_extra:
+            seen_extra.add(code)
+            extra_about_codes.append(code)
+
+    categories = []
+    seen_cat = set()
+    for raw_cat in _extract_raw_strings(item.get("schema:category")):
+        kind, val = classify_genre_or_category_value(raw_cat)
+        if not val:
+            continue
+        if kind in ("ndc", "ndlc", "ndlsh", "ndlna"):
+            _add_extra(val)
+        else:
+            if val not in seen_cat:
+                seen_cat.add(val)
+                categories.append(val)
+
+    genres = []
+    seen_genre = set()
+    for raw_g in _extract_raw_strings(item.get("schema:genre")):
+        kind, val = classify_genre_or_category_value(raw_g)
+        if not val:
+            continue
+        if kind in ("ndc", "ndlc", "ndlsh", "ndlna"):
+            _add_extra(val)
+        else:
+            if val not in seen_genre:
+                seen_genre.add(val)
+                genres.append(val)
+
+    return {
+        "source_db": source_db,
+        "collection_list": collections,
+        "relation_type_list": rel_types,
+        "category_list": categories,
+        "genre_list": genres,
+        "extra_about_codes": extra_about_codes,
+    }
 
 
 def extract_about_keywords_from_jsonl(input_jsonl_path: str) -> list:
@@ -130,33 +256,27 @@ def suggest_ng_keywords_with_llm(
 
     # --- 1. Google Gemini API ---
     if provider.lower() == "gemini":
-        gemini_key = api_key or os.environ.get("GEMINI_API_KEY", "")
+        gemini_key = resolve_gemini_api_key(api_key)
         if not gemini_key:
             logger.warning("[Gemini Suggest Warning] Gemini API Key is missing.")
             return []
 
-        target_model = model if model and model != "local-model" else "gemini-2.5-flash"
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:generateContent?key={gemini_key}"
-
-        payload = {
-            "contents": [{
-                "role": "user",
-                "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]
-            }],
-            "generationConfig": {
-                "temperature": 0.1,
-                "responseMimeType": "application/json"
-            }
-        }
-
         try:
-            res = requests.post(url, json=payload, timeout=20)
-            if res.status_code == 200:
-                resp_json = res.json()
-                text_content = resp_json["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = json.loads(text_content.strip())
-                if isinstance(parsed, list):
-                    return [k for k in parsed if k not in ng_set and k not in ok_set]
+            text_content, _ = call_gemini_json(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                api_key=gemini_key,
+                model=model or DEFAULT_GEMINI_MODEL,
+                json_schema={"type": "array", "items": {"type": "string"}},
+                temperature=0.1,
+                thinking_level="minimal",
+                max_output_tokens=2048,
+                timeout=60.0,
+                max_retries=2,
+            )
+            parsed = json.loads(text_content.strip())
+            if isinstance(parsed, list):
+                return [k for k in parsed if k not in ng_set and k not in ok_set]
         except Exception as e:
             logger.warning(f"[Gemini Suggest Warning] {e}")
             print(f"[Gemini Suggest Warning] {e}")
@@ -253,32 +373,26 @@ def suggest_related_keywords_by_base(
 
     # --- 1. Google Gemini API ---
     if provider.lower() == "gemini":
-        gemini_key = api_key or os.environ.get("GEMINI_API_KEY", "")
+        gemini_key = resolve_gemini_api_key(api_key)
         if not gemini_key:
             return [kw for kw in candidate_samples if base_keyword != kw][:8]
 
-        target_model = model if model and model != "local-model" else "gemini-2.5-flash"
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:generateContent?key={gemini_key}"
-
-        payload = {
-            "contents": [{
-                "role": "user",
-                "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]
-            }],
-            "generationConfig": {
-                "temperature": 0.1,
-                "responseMimeType": "application/json"
-            }
-        }
-
         try:
-            res = requests.post(url, json=payload, timeout=15)
-            if res.status_code == 200:
-                resp_json = res.json()
-                text_content = resp_json["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = json.loads(text_content.strip())
-                if isinstance(parsed, list):
-                    return [k for k in parsed if k != base_keyword]
+            text_content, _ = call_gemini_json(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                api_key=gemini_key,
+                model=model or DEFAULT_GEMINI_MODEL,
+                json_schema={"type": "array", "items": {"type": "string"}},
+                temperature=0.1,
+                thinking_level="minimal",
+                max_output_tokens=2048,
+                timeout=60.0,
+                max_retries=2,
+            )
+            parsed = json.loads(text_content.strip())
+            if isinstance(parsed, list):
+                return [k for k in parsed if k != base_keyword]
         except Exception as e:
             logger.warning(f"[Gemini Base Suggest Warning] {e}")
             print(f"[Gemini Base Suggest Warning] {e}")
@@ -330,44 +444,263 @@ def suggest_related_keywords_by_base(
 def match_about_keyword(keyword: str, rule_target: str) -> bool:
     """
     Aboutキーワードとルールの合致判定。
-    - NDCコードの場合: 階層的・前方一致（例: '76' は '768' や 'ndc9:768.1' にマッチするが '976' にはマッチしない）
-    - 一般語彙の場合: 完全一致、または階層区切り（'--', ':', '/'）の前方一致
+    - NDCコードルール: 相手もNDCコードの場合のみ階層的・前方一致（例: '76' は '768' や 'ndc9:768.1' にマッチするが '976' や NDLSH '00562095'、NDLC 'YM311' には絶対にマッチしない）
+    - NDL典拠ID (NDLSH/NDLNA) ルール: 同一の典拠IDのみ一致
+    - NDLCコードルール: 同一のNDLCコードのみ一致
+    - 一般語彙ルール: 完全一致、階層区切り（'--', ':', '/' 等）の一致、または3文字以上の部分一致（構造化コード相手は除外）
     """
     if not keyword or not rule_target:
         return False
-    
+
     k_clean = str(keyword).strip()
     r_clean = str(rule_target).strip()
-    
+
     if k_clean == r_clean:
         return True
-
 
     k_ndc = extract_ndc_number(k_clean)
     r_ndc = extract_ndc_number(r_clean)
 
-    if k_ndc and r_ndc:
+    # 1. ルール側が NDC コードの場合: 相手も NDC のときだけ桁数（階層）通りの厳密な前方一致判定を行う
+    #    ※ 末尾の '0' は削らない（'790' が '79' に化けて 791〜799 を巻き込む誤爆や、
+    #       '700' が '7' に化けて 768(雅楽) 等を巻き込む誤爆を防止する）
+    if r_ndc:
+        if not k_ndc:
+            return False
         if k_ndc == r_ndc:
             return True
-        # 親コードが子コードを包含 (例: rule '76' / '760' -> item '768')
         if len(r_ndc) <= len(k_ndc):
-            r_norm = r_ndc.rstrip('0') if r_ndc != '0' else r_ndc
-            if k_ndc.startswith(r_norm):
-                return True
+            if "." in r_ndc:
+                # 小数点付き細目（例: '768.2' -> '768.21', '768.22' に一致、'768.3' に不一致）
+                if k_ndc.startswith(r_ndc):
+                    return True
+            elif len(r_ndc) >= 3:
+                # 3桁「目」（例: '790' -> '790.1' 等のみに一致、'791'〜'799' には不一致）
+                if k_ndc.startswith(r_ndc + "."):
+                    return True
+            else:
+                # 1桁「類」または 2桁「綱」（例: '7' -> '7xx', '70' -> '70x', '79' -> '79x'）
+                if k_ndc.startswith(r_ndc):
+                    return True
         return False
 
-    # 階層区切り記号をもつキーワードのプレフィックス判定
+    # 2. ルール側が NDL 典拠 ID (NDLSH / NDLNA) の場合: 同一 ID のみ一致
+    r_auth = extract_ndl_auth_info(r_clean)
+    if r_auth:
+        k_auth = extract_ndl_auth_info(k_clean)
+        return bool(k_auth and k_auth[0] == r_auth[0])
+
+    # 3. ルール側が NDLC コードの場合: 同一 NDLC コードのみ一致
+    r_ndlc = extract_ndlc_code(r_clean)
+    if r_ndlc:
+        k_ndlc = extract_ndlc_code(k_clean)
+        return bool(k_ndlc and k_ndlc == r_ndlc)
+
+    # 4. ルール側が一般語彙で相手が構造化コード（NDC / NDL典拠 / NDLC）の場合は誤爆防止のため不一致
+    if k_ndc or extract_ndl_auth_info(k_clean) or extract_ndlc_code(k_clean):
+        return False
+
+    # 5. 階層区切り記号をもつ一般語彙のプレフィックス・要素一致判定
     for sep in ["--", " / ", " : ", "･", "・"]:
         if sep in k_clean:
             parts = k_clean.split(sep)
             if r_clean in parts or r_clean == parts[0]:
                 return True
 
-    # 部分一致フォールバック (ただしルール文字列が3文字以上の場合のみ安全に適用)
+    # 6. 一般語彙同士の部分一致フォールバック (ルール文字列が3文字以上の場合のみ)
     if len(r_clean) >= 3 and r_clean in k_clean:
         return True
 
     return False
+
+
+_CACHE_MISS = object()
+_HIERARCHY_SEPS = ("--", " / ", " : ", "･", "・")
+
+
+class AboutRuleMatcher:
+    """
+    match_about_keyword() と 100% 同一の判定結果を返す高速マッチャー。
+    - ルール群を体系別（NDC / NDL典拠 / NDLC / 一般語彙）に事前インデックス化
+    - キーワード単位の O(1) メモ化キャッシュにより、大規模データ（数十万件 × 数千ルール）を数秒で処理
+    - 複数ルールが一致した場合も入力ルール順の先頭一致を厳密に保持
+    """
+
+    def __init__(self, rule_targets):
+        self._has_rules = False
+        self._kw_cache = {}
+
+        # 各インデックスは key -> (priority_idx, original_rule_target) を保持
+        self._exact_map = {}
+        self._ndc_exact = {}
+        self._ndc_1digit = {}
+        self._ndc_2digit = {}
+        self._ndc_3digit = {}
+        self._ndc_decimal = {}  # int_part -> List[(idx, r_target, r_ndc)]
+        self._auth_map = {}
+        self._ndlc_map = {}
+        self._general_exact = {}
+        self._general_sub_rules = []  # List[(idx, r_target, r_clean)] (len >= 3)
+        self._general_sub_re = None
+
+        sub_patterns = []
+        for idx, raw_target in enumerate(rule_targets or []):
+            if not raw_target:
+                continue
+            r_clean = str(raw_target).strip()
+            if not r_clean:
+                continue
+            self._has_rules = True
+
+            if r_clean not in self._exact_map:
+                self._exact_map[r_clean] = (idx, raw_target)
+
+            r_ndc = extract_ndc_number(r_clean)
+            if r_ndc:
+                if r_ndc not in self._ndc_exact:
+                    self._ndc_exact[r_ndc] = (idx, raw_target)
+                if "." in r_ndc:
+                    int_part = r_ndc.split(".", 1)[0]
+                    self._ndc_decimal.setdefault(int_part, []).append((idx, raw_target, r_ndc))
+                elif len(r_ndc) >= 3:
+                    if r_ndc not in self._ndc_3digit:
+                        self._ndc_3digit[r_ndc] = (idx, raw_target)
+                elif len(r_ndc) == 2:
+                    if r_ndc not in self._ndc_2digit:
+                        self._ndc_2digit[r_ndc] = (idx, raw_target)
+                else:
+                    if r_ndc not in self._ndc_1digit:
+                        self._ndc_1digit[r_ndc] = (idx, raw_target)
+                continue
+
+            r_auth = extract_ndl_auth_info(r_clean)
+            if r_auth:
+                aid = r_auth[0]
+                if aid not in self._auth_map:
+                    self._auth_map[aid] = (idx, raw_target)
+                continue
+
+            r_ndlc = extract_ndlc_code(r_clean)
+            if r_ndlc:
+                if r_ndlc not in self._ndlc_map:
+                    self._ndlc_map[r_ndlc] = (idx, raw_target)
+                continue
+
+            # 一般語彙ルール
+            if r_clean not in self._general_exact:
+                self._general_exact[r_clean] = (idx, raw_target)
+            if len(r_clean) >= 3:
+                self._general_sub_rules.append((idx, raw_target, r_clean))
+                sub_patterns.append(r_clean)
+
+        if sub_patterns:
+            # 非該当キーワードを C レベル正規表現で一括スキップするためのプレフィルタ
+            uniq_pats = sorted(set(sub_patterns), key=len, reverse=True)
+            self._general_sub_re = re.compile("|".join(map(re.escape, uniq_pats)))
+
+    def _match_single(self, keyword: str):
+        if not self._has_rules or not keyword:
+            return None
+
+        k_clean = str(keyword).strip()
+        if not k_clean:
+            return None
+
+        best = self._exact_map.get(k_clean)
+
+        # 1. NDC キーワード
+        k_ndc = extract_ndc_number(k_clean)
+        if k_ndc:
+            cand = self._ndc_exact.get(k_ndc)
+            if cand and (best is None or cand[0] < best[0]):
+                best = cand
+
+            if self._ndc_1digit:
+                cand = self._ndc_1digit.get(k_ndc[0])
+                if cand and (best is None or cand[0] < best[0]):
+                    best = cand
+
+            if self._ndc_2digit and len(k_ndc) >= 2:
+                cand = self._ndc_2digit.get(k_ndc[:2])
+                if cand and (best is None or cand[0] < best[0]):
+                    best = cand
+
+            if "." in k_ndc:
+                k_int = k_ndc.split(".", 1)[0]
+                if self._ndc_3digit and len(k_int) >= 3:
+                    cand = self._ndc_3digit.get(k_int)
+                    if cand and (best is None or cand[0] < best[0]):
+                        best = cand
+                dec_list = self._ndc_decimal.get(k_int)
+                if dec_list:
+                    for idx, r_target, r_ndc in dec_list:
+                        if best is not None and idx >= best[0]:
+                            break
+                        if len(r_ndc) <= len(k_ndc) and k_ndc.startswith(r_ndc):
+                            best = (idx, r_target)
+                            break
+
+            return best[1] if best is not None else None
+
+        # 2. NDL 典拠 ID (NDLSH / NDLNA)
+        k_auth = extract_ndl_auth_info(k_clean)
+        if k_auth:
+            cand = self._auth_map.get(k_auth[0])
+            if cand and (best is None or cand[0] < best[0]):
+                best = cand
+            return best[1] if best is not None else None
+
+        # 3. NDLC コード
+        k_ndlc = extract_ndlc_code(k_clean)
+        if k_ndlc:
+            cand = self._ndlc_map.get(k_ndlc)
+            if cand and (best is None or cand[0] < best[0]):
+                best = cand
+            return best[1] if best is not None else None
+
+        # 4. 一般語彙: 階層区切り一致
+        if self._general_exact:
+            for sep in _HIERARCHY_SEPS:
+                if sep in k_clean:
+                    for part in k_clean.split(sep):
+                        cand = self._general_exact.get(part)
+                        if cand and (best is None or cand[0] < best[0]):
+                            best = cand
+
+        # 5. 一般語彙: 3文字以上の部分一致
+        if self._general_sub_re is not None and self._general_sub_re.search(k_clean):
+            for idx, r_target, r_clean in self._general_sub_rules:
+                if best is not None and idx >= best[0]:
+                    break
+                if r_clean in k_clean:
+                    best = (idx, r_target)
+                    break
+
+        return best[1] if best is not None else None
+
+    def match_keyword(self, keyword: str):
+        if not self._has_rules or not keyword:
+            return None
+        res = self._kw_cache.get(keyword, _CACHE_MISS)
+        if res is _CACHE_MISS:
+            res = self._match_single(keyword)
+            self._kw_cache[keyword] = res
+        return res
+
+    def match_list(self, kw_list):
+        if not self._has_rules or not kw_list:
+            return False, ""
+        cache = self._kw_cache
+        for kw in kw_list:
+            if not kw:
+                continue
+            res = cache.get(kw, _CACHE_MISS)
+            if res is _CACHE_MISS:
+                res = self._match_single(kw)
+                cache[kw] = res
+            if res is not None:
+                return True, res
+        return False, ""
 
 
 def run_about_filter(input_jsonl_path: str, rules_json_path: str, output_filtered_path: str, output_discarded_csv: str, progress_callback=None):
@@ -386,7 +719,8 @@ def run_about_filter(input_jsonl_path: str, rules_json_path: str, output_filtere
             except Exception:
                 about_rules = {}
 
-    ng_categories = set([cat for cat, status in about_rules.items() if status == "NG"])
+    ng_categories = [cat for cat, status in about_rules.items() if status == "NG"]
+    ng_matcher = AboutRuleMatcher(ng_categories)
 
     passed_count = 0
     discarded_records = []
@@ -412,16 +746,7 @@ def run_about_filter(input_jsonl_path: str, rules_json_path: str, output_filtere
             about_val = item.get("schema:about", [])
             extracted_kws = extract_about_values(about_val)
 
-            has_ng = False
-            matched_ng_cat = ""
-            for kw in extracted_kws:
-                for ng_cat in ng_categories:
-                    if match_about_keyword(kw, ng_cat):
-                        has_ng = True
-                        matched_ng_cat = ng_cat
-                        break
-                if has_ng:
-                    break
+            has_ng, matched_ng_cat = ng_matcher.match_list(extracted_kws)
 
             if has_ng:
                 label = item.get("rdfs:label", item.get("schema:name", "No Title"))
@@ -510,6 +835,9 @@ def split_dataset_by_rules(
     os.makedirs(os.path.dirname(output_confirmed_ok_jsonl), exist_ok=True)
     os.makedirs(os.path.dirname(output_discarded_csv), exist_ok=True)
 
+    ng_about_matcher = AboutRuleMatcher(ng_about)
+    ok_about_matcher = AboutRuleMatcher(ok_about)
+
     with open(input_jsonl_path, 'r', encoding='utf-8', errors='ignore') as in_f, \
          open(output_target_for_llm_jsonl, 'w', encoding='utf-8') as grey_f:
 
@@ -534,17 +862,8 @@ def split_dataset_by_rules(
             # =================================================================
             # 1. NG判定（最優先）
             # =================================================================
-            has_ng = False
-            matched_ng_reason = ""
-
-            for kw in extracted_about_kws:
-                for ng_cat in ng_about:
-                    if match_about_keyword(kw, ng_cat):
-                        has_ng = True
-                        matched_ng_reason = f"About NG: 「{ng_cat}」"
-                        break
-                if has_ng:
-                    break
+            has_ng, matched_ng_cat = ng_about_matcher.match_list(extracted_about_kws)
+            matched_ng_reason = f"About NG: 「{matched_ng_cat}」" if has_ng else ""
 
             if not has_ng:
                 for pat in ng_ngram:
@@ -565,17 +884,8 @@ def split_dataset_by_rules(
             # =================================================================
             # 2. OK判定 (NGなし ＆ OKあり -> LLMバイパス合格)
             # =================================================================
-            has_ok = False
-            matched_ok_reason = ""
-
-            for kw in extracted_about_kws:
-                for ok_cat in ok_about:
-                    if match_about_keyword(kw, ok_cat):
-                        has_ok = True
-                        matched_ok_reason = f"About OK: 「{ok_cat}」"
-                        break
-                if has_ok:
-                    break
+            has_ok, matched_ok_cat = ok_about_matcher.match_list(extracted_about_kws)
+            matched_ok_reason = f"About OK: 「{matched_ok_cat}」" if has_ok else ""
 
             if not has_ok:
                 for pat in ok_ngram:

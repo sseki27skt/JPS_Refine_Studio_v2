@@ -36,6 +36,9 @@ def test_about_preview_matches_apply_rules_exactly():
             {"@id": "id:2", "rdfs:label": "音楽総論", "schema:about": ["ndc9:760", "雅楽--歴史"]},
             {"@id": "id:3", "rdfs:label": "北欧文学", "schema:about": ["976", "雅楽譜"]},
             {"@id": "id:4", "rdfs:label": "古典書誌", "schema:about": ["日本古典楽譜"]},
+            {"@id": "id:5", "rdfs:label": "諸芸一般", "schema:about": ["ndc#790"]},
+            {"@id": "id:6", "rdfs:label": "囲碁入門", "schema:about": ["795"]},
+            {"@id": "id:7", "rdfs:label": "芸術総記", "schema:about": ["ndc#700"]},
         ]
         with open(raw_path, "w", encoding="utf-8") as f:
             for it in items:
@@ -44,12 +47,28 @@ def test_about_preview_matches_apply_rules_exactly():
         with DuckDBManager(db_path) as db:
             db.import_jsonl(raw_path)
 
-            # 1) NDC '76': 768.2 と ndc9:760 に一致し、976 には一致しないこと
+            # 1) NDC '76': 768.2 と ndc9:760 に一致し、976 や 790 には一致しないこと
             prev_cnt, _, prev_recs = db.query_impact_records("about", "76", "NG")
             apply_res = db.apply_rules_fast({"76": "NG"}, {})
             assert prev_cnt == 2, f"NDC '76' プレビュー件数不一致: {prev_cnt}"
             assert {r["id"] for r in prev_recs} == {"id:1", "id:2"}
             assert apply_res["ng"] == prev_cnt, f"NDC '76' 実適用不一致: {apply_res}"
+
+            # 1-b) NDC 'ndc#790': 790 のみに一致し、795(囲碁) を巻き込まないこと
+            prev_790, _, recs_790 = db.query_impact_records("about", "ndc#790", "NG")
+            apply_790 = db.apply_rules_fast({"ndc#790": "NG"}, {})
+            assert prev_790 == 1 and {r["id"] for r in recs_790} == {"id:5"}, f"NDC '790' 誤爆検出: {recs_790}"
+            assert apply_790["ng"] == 1
+
+            # 1-c) NDC 'ndc#700' および '70': 700 のみに一致し、768.2(雅楽) や 795 を巻き込まないこと
+            prev_700, _, recs_700 = db.query_impact_records("about", "ndc#700", "NG")
+            assert prev_700 == 1 and {r["id"] for r in recs_700} == {"id:7"}, f"NDC '700' 誤爆検出: {recs_700}"
+            prev_70, _, recs_70 = db.query_impact_records("about", "70", "NG")
+            assert prev_70 == 1 and {r["id"] for r in recs_70} == {"id:7"}, f"NDC '70' 誤爆検出: {recs_70}"
+
+            # 1-d) NDC '79': 790 と 795 の両方に一致すること
+            prev_79, _, recs_79 = db.query_impact_records("about", "79", "NG")
+            assert prev_79 == 2 and {r["id"] for r in recs_79} == {"id:5", "id:6"}
 
             # 2) 2文字語彙 '雅楽': 完全一致('雅楽')と階層区切り('雅楽--歴史')のみ一致し、'雅楽譜'に誤爆しないこと
             prev_cnt2, _, prev_recs2 = db.query_impact_records("about", "雅楽", "NG")
@@ -273,12 +292,92 @@ def test_dashboard_resilience_on_corrupted_duckdb():
     print("  ✓ 破損DB時でも500クラッシュせず警告ログ＋安全フォールバック応答を確認")
 
 
+def test_plan_a_strict_genre_routing_and_facet_rules():
+    """Test 6: schema:genre/category 2段階厳密ルーティング ＆ Step 2-D属性ルール整合性検証"""
+    print("=== [Test 6] schema:genre 2段階厳密抽出・属性ファセット除外整合性検証 ===")
+    from app.modules.ndc_utils import classify_genre_or_category_value
+
+    # 1) 2段階検証の単体テスト（公式名前空間＋書式検証）
+    assert classify_genre_or_category_value("http://jla.or.jp/data/ndc9#768.2") == ("ndc", "768.2")
+    assert classify_genre_or_category_value("http://id.ndl.go.jp/class/ndc10/768") == ("ndc", "768")
+    assert classify_genre_or_category_value("http://id.ndl.go.jp/class/ndlc/KD24") == ("ndlc", "KD24")
+    assert classify_genre_or_category_value("http://id.ndl.go.jp/auth/ndlsh/00560933") == ("ndlsh", "00560933")
+    # 半角カナ旧記号や裸の数字・語彙は標準分類へ混入させず 'other' として分離
+    assert classify_genre_or_category_value("http://id.ndl.go.jp/class/ndc9/ｳｱ1") == ("other", "http://id.ndl.go.jp/class/ndc9/ｳｱ1")
+    assert classify_genre_or_category_value("https://jpsearch.go.jp/term/keyword/広告") == ("other", "広告")
+    assert classify_genre_or_category_value("768") == ("other", "768")
+    assert classify_genre_or_category_value("KD24") == ("other", "KD24")
+
+    # 2) JSONLインポート -> 自動統合/分離 -> 軸横断残存集計 -> 実適用 -> 影響プレビュー
+    tmp_dir = tempfile.mkdtemp(prefix="jps_plan_a_")
+    try:
+        jsonl_path = os.path.join(tmp_dir, "raw.jsonl")
+        db_path = os.path.join(tmp_dir, "store.duckdb")
+        records = [
+            {
+                "@id": "https://jpsearch.go.jp/data/nij11-AD001",
+                "rdfs:label": "明治期新聞広告",
+                "schema:category": ["https://jpsearch.go.jp/term/keyword/広告"],
+                "jps:agential": [{"jps:relationType": "https://jpsearch.go.jp/term/role/制作.広告出稿"}],
+                "jps:sourceInfo": {"schema:provider": "国文学研究資料館"},
+            },
+            {
+                "@id": "https://jpsearch.go.jp/data/bibnl-SCORE001",
+                "rdfs:label": "雅楽笛譜",
+                "schema:genre": [
+                    "http://jla.or.jp/data/ndc9#768.2",
+                    "http://id.ndl.go.jp/class/ndc9/ｳｱ1",
+                    "https://jpsearch.go.jp/term/keyword/楽譜",
+                ],
+                "schema:isPartOf": ["https://jpsearch.go.jp/collection/gagaku_col"],
+                "jps:sourceInfo": {"schema:provider": "国立国会図書館"},
+            },
+        ]
+        with open(jsonl_path, "w", encoding="utf-8") as f:
+            for r in records:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+        with DuckDBManager(db_path) as db:
+            db.import_jsonl(jsonl_path)
+
+            # schema:genre の正規 NDC (768.2) のみ about_list へ統合され、ｳｱ1・楽譜は genre_list へ分離
+            row = db.conn.execute(
+                "SELECT about_list, genre_list FROM metadata_records WHERE id = 'https://jpsearch.go.jp/data/bibnl-SCORE001';"
+            ).fetchone()
+            assert "768.2" in (row[0] or []), f"768.2 が about_list に統合されていません: {row[0]}"
+            assert "http://id.ndl.go.jp/class/ndc9/ｳｱ1" not in (row[0] or [])
+            assert "http://id.ndl.go.jp/class/ndc9/ｳｱ1" in (row[1] or [])
+            assert "楽譜" in (row[1] or [])
+
+            # 軸横断の残存集計: category:広告 をNGにすると source_db:nij11 と relation_type:制作.広告出稿 が自動0件化
+            st = db.get_facet_stats_with_residual(ng_rules=["category:広告"], exclude_about_ng=False, exclude_ngram_ng=False)
+            assert st["summary"] == {"active_records": 2, "remaining_records": 1, "excluded_by_facets": 1}
+            nij = [x for x in st["facets"]["source_db"] if x["value"] == "nij11"][0]
+            assert nij["remaining_count"] == 0 and nij["covered_by"] == "category:広告"
+
+            # 実ルール適用 (facet_rules) と影響プレビューの一致
+            apply_res = db.apply_rules_fast(
+                about_rules={},
+                ngram_rules={},
+                facet_rules={"category:広告": "NG", "collection:gagaku_col": "OK"},
+            )
+            assert apply_res["ng"] == 1 and apply_res["ok"] == 1
+            tot_imp, _, imp_recs = db.query_impact_records("facet", "category:広告")
+            assert tot_imp == 1 and imp_recs[0]["id"] == "https://jpsearch.go.jp/data/nij11-AD001"
+            prisma = db.get_prisma_flow_stats()
+            assert prisma["rule_ng"] == 1 and prisma["rule_ok"] == 1
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    print("  ✓ 2段階厳密ルーティング・軸横断自動除外・Facet実適用・PRISMA整合性を確認")
+
+
 if __name__ == "__main__":
     test_about_preview_matches_apply_rules_exactly()
     test_ngram_extract_preview_apply_exact_consistency()
     test_job_manager_restart_recovery()
     test_zip_import_export_and_security()
     test_dashboard_resilience_on_corrupted_duckdb()
+    test_plan_a_strict_genre_routing_and_facet_rules()
     print("\n==========================================")
     print("全 境界条件・整合性・異常系・セキュリティテスト完全合格！")
     print("==========================================")

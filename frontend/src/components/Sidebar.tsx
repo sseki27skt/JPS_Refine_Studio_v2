@@ -10,6 +10,7 @@ import {
   Layers,
   Tag,
   Hash,
+  SlidersHorizontal,
   BrainCircuit,
   CheckCheck,
   FileSpreadsheet
@@ -22,6 +23,7 @@ export type ViewType =
   | 'step2a_type'
   | 'step2b_about'
   | 'step2c_ngram'
+  | 'step2d_facet'
   | 'step3_llm'
   | 'step4_review'
   | 'step5_export';
@@ -41,6 +43,7 @@ export const Sidebar: React.FC<Props> = ({ currentView, onNavigate }) => {
     { id: 'step2a_type' as ViewType, label: 'Step 2-A: データ種別', sub: 'rdf:type 除外', icon: Layers, group: '精緻化パイプライン' },
     { id: 'step2b_about' as ViewType, label: 'Step 2-B: 主題キーワード', sub: 'NDCツリー・NDL典拠', icon: Tag, group: '精緻化パイプライン' },
     { id: 'step2c_ngram' as ViewType, label: 'Step 2-C: タイトル語彙', sub: 'N-gram接尾辞クラスタ', icon: Hash, group: '精緻化パイプライン' },
+    { id: 'step2d_facet' as ViewType, label: 'Step 2-D: 属性・コレクション', sub: 'カテゴリ・提供元DB・関係種別', icon: SlidersHorizontal, group: '精緻化パイプライン' },
     { id: 'step3_llm' as ViewType, label: 'Step 3: LLM適合判定', sub: '保留群のセマンティック分類', icon: BrainCircuit, group: '精緻化パイプライン' },
     { id: 'step4_review' as ViewType, label: 'Step 4: 専門家査読', sub: '高速目視確認・合否確定', icon: CheckCheck, group: '精緻化パイプライン' },
     { id: 'step5_export' as ViewType, label: 'Step 5: 出力', sub: 'サブセットエクスポート', icon: FileSpreadsheet, group: '精緻化パイプライン' },

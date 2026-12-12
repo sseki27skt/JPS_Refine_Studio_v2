@@ -584,13 +584,25 @@ export const ReviewView: React.FC<ReviewViewProps> = ({ workspaceId }) => {
 
                 <div>
                   <span className="text-slate-400 font-medium block">主題・分類 (About / NDC):</span>
-                  <div className="flex flex-wrap gap-1 mt-1 max-h-32 overflow-y-auto">
+                  <div className="flex flex-wrap gap-1 mt-1 max-h-40 overflow-y-auto">
                     {selectedRecord.about_list && selectedRecord.about_list.length > 0 ? (
-                      selectedRecord.about_list.map(a => (
-                        <span key={a} className="px-1.5 py-0.5 bg-blue-50 text-blue-700 rounded text-2xs">
-                          {a}
-                        </span>
-                      ))
+                      selectedRecord.about_list.map(a => {
+                        const lbl = selectedRecord.about_labels?.[a];
+                        return (
+                          <span
+                            key={a}
+                            title={lbl ? `${a} [${lbl}]` : a}
+                            className="inline-flex flex-wrap items-center gap-1 px-1.5 py-0.5 bg-blue-50 text-blue-800 rounded text-2xs max-w-full"
+                          >
+                            <span className="font-mono font-semibold">{a}</span>
+                            {lbl && (
+                              <span className="text-slate-600 font-sans break-words whitespace-normal">
+                                {lbl}
+                              </span>
+                            )}
+                          </span>
+                        );
+                      })
                     ) : (
                       <span className="text-slate-400">（なし）</span>
                     )}

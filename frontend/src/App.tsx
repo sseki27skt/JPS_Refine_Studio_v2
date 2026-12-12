@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useWorkspace } from './hooks/useWorkspace';
 import { useJobStatus } from './hooks/useJobStatus';
 import { api } from './api/client';
+import { JobProgress } from './types/api';
 import { Header } from './components/Header';
 import { Sidebar, ViewType } from './components/Sidebar';
 import { JobProgressBar } from './components/JobProgressBar';
@@ -11,6 +12,7 @@ import { FetchView } from './views/FetchView';
 import { TypeFilterView } from './views/TypeFilterView';
 import { AboutFilterView } from './views/AboutFilterView';
 import { NgramFilterView } from './views/NgramFilterView';
+import { FacetFilterView } from './views/FacetFilterView';
 import { LlmFilterView } from './views/LlmFilterView';
 import { ReviewView } from './views/ReviewView';
 import { ExportView } from './views/ExportView';
@@ -27,31 +29,53 @@ export const App: React.FC = () => {
   } = useWorkspace();
 
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
+  const [recentJobs, setRecentJobs] = useState<JobProgress[]>([]);
   const [refreshNonce, setRefreshNonce] = useState(0);
 
-  // ワークスペース切替・リロード時に実行中ジョブを自動復元
+  const loadWorkspaceJobs = async (wsId: string, selectLatestIfIdle: boolean = false) => {
+    try {
+      const jobs = await api.getJobs(wsId);
+      setRecentJobs(jobs || []);
+      const running = (jobs || []).find(j => j.status === 'RUNNING' || j.status === 'PENDING');
+      if (running) {
+        setActiveJobId(running.job_id);
+      } else if (selectLatestIfIdle) {
+        // リロード・切替直後は直近の完了/失敗ジョブも表示して状況を一目で把握できるようにする
+        const latest = (jobs || [])[0];
+        setActiveJobId(latest ? latest.job_id : null);
+      }
+    } catch {
+      setRecentJobs([]);
+      if (selectLatestIfIdle) setActiveJobId(null);
+    }
+  };
+
+  // ワークスペース切替・リロード時に実行中／直近ジョブを自動復元
   useEffect(() => {
     if (!activeWsId) {
       setActiveJobId(null);
+      setRecentJobs([]);
       return;
     }
-    let cancelled = false;
-    api.getJobs(activeWsId)
-      .then((jobs) => {
-        if (cancelled) return;
-        const running = jobs.find(j => j.status === 'RUNNING' || j.status === 'PENDING');
-        setActiveJobId(running ? running.job_id : null);
-      })
-      .catch(() => {
-        if (!cancelled) setActiveJobId(null);
-      });
-    return () => { cancelled = true; };
+    loadWorkspaceJobs(activeWsId, true);
   }, [activeWsId]);
 
-  const { job } = useJobStatus(activeJobId, () => {
-    setRefreshNonce(n => n + 1);
-    refreshWorkspaces();
+  const { job } = useJobStatus(activeJobId, (finishedJob) => {
+    if (finishedJob.status === 'COMPLETED') {
+      setRefreshNonce(n => n + 1);
+      refreshWorkspaces();
+    }
+    if (activeWsId) {
+      loadWorkspaceJobs(activeWsId, false);
+    }
   });
+
+  const handleJobStarted = (jobId: string) => {
+    setActiveJobId(jobId);
+    if (activeWsId) {
+      loadWorkspaceJobs(activeWsId, false);
+    }
+  };
 
   const [activeTab, setActiveTab] = useState<ViewType>('dashboard');
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -123,15 +147,17 @@ export const App: React.FC = () => {
       case 'dashboard':
         return <DashboardView key={`dash_${refreshNonce}`} workspace={activeWorkspace} onNavigate={setActiveTab} />;
       case 'step1_fetch':
-        return <FetchView workspace={activeWorkspace} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
+        return <FetchView workspace={activeWorkspace} onJobStarted={handleJobStarted} />;
       case 'step2a_type':
-        return <TypeFilterView key={`type_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
+        return <TypeFilterView key={`type_${refreshNonce}`} workspaceId={activeWsId} activeJob={job} onJobStarted={handleJobStarted} />;
       case 'step2b_about':
-        return <AboutFilterView key={`about_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
+        return <AboutFilterView key={`about_${refreshNonce}`} workspaceId={activeWsId} activeJob={job} onJobStarted={handleJobStarted} />;
       case 'step2c_ngram':
-        return <NgramFilterView key={`ngram_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
+        return <NgramFilterView key={`ngram_${refreshNonce}`} workspaceId={activeWsId} activeJob={job} onJobStarted={handleJobStarted} />;
+      case 'step2d_facet':
+        return <FacetFilterView key={`facet_${refreshNonce}`} workspaceId={activeWsId} activeJob={job} onJobStarted={handleJobStarted} />;
       case 'step3_llm':
-        return <LlmFilterView key={`llm_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={(jobId) => setActiveJobId(jobId)} />;
+        return <LlmFilterView key={`llm_${refreshNonce}`} workspaceId={activeWsId} onJobStarted={handleJobStarted} />;
       case 'step4_review':
         return <ReviewView key={`review_${refreshNonce}`} workspaceId={activeWsId} />;
       case 'step5_export':
@@ -144,7 +170,14 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col text-slate-900 font-sans antialiased">
       {/* グローバルジョブ常駐バー */}
-      <JobProgressBar job={job} />
+      <JobProgressBar
+        job={job}
+        recentJobs={recentJobs}
+        onDismiss={() => setActiveJobId(null)}
+        onJobStopped={() => {
+          if (activeWsId) loadWorkspaceJobs(activeWsId, false);
+        }}
+      />
 
       {/* ヘッダー */}
       <Header

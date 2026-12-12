@@ -285,6 +285,7 @@ class WorkspaceManager:
             "PATH_TYPE_FILTERED": os.path.join(ws_data_dir, "type_filtered.jsonl"),
             "PATH_ABOUT_RULES": os.path.join(ws_rules_dir, "about_rules.json"),
             "PATH_NGRAM_RULES": os.path.join(ws_rules_dir, "ngram_rules.json"),
+            "PATH_FACET_RULES": os.path.join(ws_rules_dir, "facet_rules.json"),
             "PATH_ABOUT_FILTERED": os.path.join(ws_data_dir, "about_filtered.jsonl"),
             "PATH_NGRAM_FILTERED": os.path.join(ws_data_dir, "ngram_filtered.jsonl"),
             "PATH_TARGET_FOR_LLM": os.path.join(ws_data_dir, "target_for_llm.jsonl"),
@@ -365,26 +366,26 @@ class WorkspaceManager:
                             "grey": int(m_row[3])
                         }
 
-                    # Parquet へのダンプ
+                    # Parquet へのダンプ（存在するカラムのみ動的選択で旧スキーマ互換）
+                    existing_cols = {
+                        r[1] for r in con.execute("PRAGMA table_info('metadata_records');").fetchall()
+                    }
+                    snap_cols = [
+                        c for c in [
+                            "id", "type_status", "type_reason",
+                            "facet_status", "facet_reason",
+                            "about_status", "about_reason",
+                            "ngram_status", "ngram_reason",
+                            "llm_status", "llm_reason",
+                            "final_decision", "human_decision", "review_reasons",
+                            "llm_evaluated", "adopted_stage", "drop_stage", "primary_reason",
+                        ] if c in existing_cols
+                    ]
+                    col_sql = ",\n                                ".join(snap_cols)
                     con.execute(f"""
                         COPY (
-                            SELECT 
-                                id,
-                                type_status,
-                                type_reason,
-                                about_status,
-                                about_reason,
-                                ngram_status,
-                                ngram_reason,
-                                llm_status,
-                                llm_reason,
-                                final_decision,
-                                human_decision,
-                                review_reasons,
-                                llm_evaluated,
-                                adopted_stage,
-                                drop_stage,
-                                primary_reason
+                            SELECT
+                                {col_sql}
                             FROM metadata_records
                         ) TO '{parquet_path}' (FORMAT 'PARQUET', COMPRESSION 'ZSTD');
                     """)
@@ -468,24 +469,28 @@ class WorkspaceManager:
             con = None
             try:
                 con = duckdb.connect(duckdb_path)
+                table_cols = {
+                    r[1] for r in con.execute("PRAGMA table_info('metadata_records');").fetchall()
+                }
+                pq_cols = {
+                    r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{parquet_path}');").fetchall()
+                }
+                restore_cols = [
+                    c for c in [
+                        "type_status", "type_reason",
+                        "facet_status", "facet_reason",
+                        "about_status", "about_reason",
+                        "ngram_status", "ngram_reason",
+                        "llm_status", "llm_reason",
+                        "final_decision", "human_decision", "review_reasons",
+                        "llm_evaluated", "adopted_stage", "drop_stage", "primary_reason",
+                    ] if c in table_cols and c in pq_cols
+                ]
+                set_sql = ",\n                        ".join(f"{c} = s.{c}" for c in restore_cols)
                 con.execute(f"""
                     UPDATE metadata_records AS m
                     SET
-                        type_status = s.type_status,
-                        type_reason = s.type_reason,
-                        about_status = s.about_status,
-                        about_reason = s.about_reason,
-                        ngram_status = s.ngram_status,
-                        ngram_reason = s.ngram_reason,
-                        llm_status = s.llm_status,
-                        llm_reason = s.llm_reason,
-                        final_decision = s.final_decision,
-                        human_decision = s.human_decision,
-                        review_reasons = s.review_reasons,
-                        llm_evaluated = s.llm_evaluated,
-                        adopted_stage = s.adopted_stage,
-                        drop_stage = s.drop_stage,
-                        primary_reason = s.primary_reason
+                        {set_sql}
                     FROM read_parquet('{parquet_path}') AS s
                     WHERE m.id = s.id;
                 """)

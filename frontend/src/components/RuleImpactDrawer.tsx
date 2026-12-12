@@ -11,7 +11,7 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   workspaceId: string;
-  ruleType: 'type' | 'about' | 'ngram';
+  ruleType: 'type' | 'about' | 'ngram' | 'facet';
   ruleValue: string;
   ruleLabel?: string;
   onApplyRule?: (action: 'OK' | 'NG') => void;
@@ -62,6 +62,17 @@ export const RuleImpactDrawer: React.FC<Props> = ({
     }
   }, [isOpen, ruleType, ruleValue, workspaceId]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.isComposing) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleTabChange = (wOnly: boolean) => {
@@ -85,7 +96,7 @@ export const RuleImpactDrawer: React.FC<Props> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700 uppercase">
-                {ruleType.toUpperCase()} ルール影響検証
+                {ruleType === 'facet' ? '属性・コレクション' : ruleType.toUpperCase()} ルール影響検証
               </span>
               <h2 className="text-lg font-bold text-slate-900 truncate max-w-md">
                 「{ruleLabel || ruleValue}」
@@ -97,6 +108,8 @@ export const RuleImpactDrawer: React.FC<Props> = ({
           </div>
           <button
             onClick={onClose}
+            title="閉じる (ESC)"
+            aria-label="閉じる (ESC)"
             className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -222,15 +235,27 @@ export const RuleImpactDrawer: React.FC<Props> = ({
                     </span>
                   )}
                   {rec.about_list && rec.about_list.length > 0 && (
-                    <div className="flex items-center gap-1 flex-wrap">
-                      <span className="text-slate-400">About:</span>
-                      {rec.about_list.slice(0, 4).map((a, idx) => (
-                        <span key={idx} className="bg-slate-200/70 text-slate-700 px-1.5 py-0.2 rounded text-[10px]">
-                          {a}
-                        </span>
-                      ))}
-                      {rec.about_list.length > 4 && (
-                        <span className="text-[10px] text-slate-400">+{rec.about_list.length - 4}</span>
+                    <div className="flex items-start gap-1 flex-wrap">
+                      <span className="text-slate-400 pt-0.5">About:</span>
+                      {rec.about_list.slice(0, 6).map((a, idx) => {
+                        const lbl = rec.about_labels?.[a];
+                        return (
+                          <span
+                            key={idx}
+                            title={lbl ? `${a} [${lbl}]` : a}
+                            className="inline-flex flex-wrap items-center gap-1 bg-slate-200/70 text-slate-700 px-1.5 py-0.5 rounded text-[10px] max-w-full"
+                          >
+                            <span className="font-mono font-semibold">{a}</span>
+                            {lbl && (
+                              <span className="text-slate-600 font-sans break-words whitespace-normal">
+                                {lbl}
+                              </span>
+                            )}
+                          </span>
+                        );
+                      })}
+                      {rec.about_list.length > 6 && (
+                        <span className="text-[10px] text-slate-400 pt-0.5">+{rec.about_list.length - 6}</span>
                       )}
                     </div>
                   )}

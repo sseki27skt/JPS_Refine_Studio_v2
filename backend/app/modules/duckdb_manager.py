@@ -14,12 +14,15 @@ import threading
 from collections import defaultdict, Counter
 from typing import List, Tuple, Dict, Any, Optional
 import duckdb
+import pyarrow as pa
 
 try:
-    from .rule_filter import extract_about_values, match_about_keyword
+    from .rule_filter import extract_about_values, match_about_keyword, AboutRuleMatcher, extract_metadata_facets_from_item
+    from .ndc_utils import extract_ndc_number, extract_ndl_auth_info, extract_ndlc_code
     from .logger import logger
 except (ImportError, ValueError):
-    from rule_filter import extract_about_values, match_about_keyword
+    from rule_filter import extract_about_values, match_about_keyword, AboutRuleMatcher, extract_metadata_facets_from_item
+    from ndc_utils import extract_ndc_number, extract_ndl_auth_info, extract_ndlc_code
     from logger import logger
 
 
@@ -120,7 +123,14 @@ class DuckDBManager:
                 ngram_reason VARCHAR DEFAULT NULL,
                 adopted_stage VARCHAR DEFAULT NULL,
                 drop_stage VARCHAR DEFAULT NULL,
-                primary_reason VARCHAR DEFAULT NULL
+                primary_reason VARCHAR DEFAULT NULL,
+                source_db VARCHAR DEFAULT NULL,
+                collection_list VARCHAR[] DEFAULT NULL,
+                relation_type_list VARCHAR[] DEFAULT NULL,
+                category_list VARCHAR[] DEFAULT NULL,
+                genre_list VARCHAR[] DEFAULT NULL,
+                facet_status VARCHAR DEFAULT NULL,
+                facet_reason VARCHAR DEFAULT NULL
             );
         """)
         # 既存DBファイルに対するスキーママイグレーション
@@ -135,7 +145,14 @@ class DuckDBManager:
             "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS ngram_reason VARCHAR DEFAULT NULL;",
             "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS adopted_stage VARCHAR DEFAULT NULL;",
             "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS drop_stage VARCHAR DEFAULT NULL;",
-            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS primary_reason VARCHAR DEFAULT NULL;"
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS primary_reason VARCHAR DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS source_db VARCHAR DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS collection_list VARCHAR[] DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS relation_type_list VARCHAR[] DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS category_list VARCHAR[] DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS genre_list VARCHAR[] DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS facet_status VARCHAR DEFAULT NULL;",
+            "ALTER TABLE metadata_records ADD COLUMN IF NOT EXISTS facet_reason VARCHAR DEFAULT NULL;"
         ]
         for query in migration_queries:
             try:
@@ -149,6 +166,7 @@ class DuckDBManager:
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_records_drop ON metadata_records(drop_stage);")
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_records_adopted ON metadata_records(adopted_stage);")
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_records_provider ON metadata_records(provider);")
+        self.conn.execute("CREATE INDEX IF NOT EXISTS idx_records_source_db ON metadata_records(source_db);")
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_records_year ON metadata_records(published_year);")
 
     def clear(self):
@@ -190,6 +208,15 @@ class DuckDBManager:
 
                     about_val = item.get("schema:about", [])
                     about_kws = extract_about_values(about_val)
+
+                    # 案A: schema:genre / schema:category の 2 段階厳密ルーティング ＆ メタデータファセット抽出
+                    facets = extract_metadata_facets_from_item(item)
+                    if facets["extra_about_codes"]:
+                        seen_ak = set(about_kws)
+                        for code in facets["extra_about_codes"]:
+                            if code not in seen_ak:
+                                seen_ak.add(code)
+                                about_kws.append(code)
 
                     type_val = item.get("rdf:type", item.get("@type", []))
                     type_list = type_val if isinstance(type_val, list) else [str(type_val)]
@@ -242,15 +269,21 @@ class DuckDBManager:
                         published_year,
                         has_image,
                         creator or None,
-                        json.dumps(item, ensure_ascii=False)
+                        json.dumps(item, ensure_ascii=False),
+                        facets["source_db"],
+                        facets["collection_list"],
+                        facets["relation_type_list"],
+                        facets["category_list"],
+                        facets["genre_list"]
                     ))
 
                     if len(records_to_insert) >= batch_size:
                         self.conn.executemany("""
                             INSERT OR REPLACE INTO metadata_records (
                                 id, title, description, about_list, type_list,
-                                provider, published_year, has_image, creator, raw_json
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                                provider, published_year, has_image, creator, raw_json,
+                                source_db, collection_list, relation_type_list, category_list, genre_list
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                         """, records_to_insert)
                         total_inserted += len(records_to_insert)
                         records_to_insert = []
@@ -261,14 +294,104 @@ class DuckDBManager:
                 self.conn.executemany("""
                     INSERT OR REPLACE INTO metadata_records (
                         id, title, description, about_list, type_list,
-                        provider, published_year, has_image, creator, raw_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                        provider, published_year, has_image, creator, raw_json,
+                        source_db, collection_list, relation_type_list, category_list, genre_list
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """, records_to_insert)
                 total_inserted += len(records_to_insert)
                 if progress_callback:
                     progress_callback(total_inserted)
 
             return total_inserted
+
+    def backfill_metadata_facets(self, force: bool = False) -> Dict[str, int]:
+        """
+        既存 DuckDB レコードの raw_json から、案A の属性ファセット列
+        (source_db, collection_list, relation_type_list, category_list, genre_list) および
+        schema:genre / schema:category 内の標準分類コード (NDC/NDLC/NDL典拠) を一括バックフィルします。
+        """
+        with self._lock:
+            total = self.get_record_count()
+            if total == 0:
+                return {"total": 0, "updated": 0, "added_about_records": 0}
+
+            if not force:
+                missing_cnt = self.conn.execute(
+                    "SELECT COUNT(*) FROM metadata_records WHERE category_list IS NULL;"
+                ).fetchone()[0]
+                if missing_cnt == 0:
+                    return {"total": total, "updated": 0, "added_about_records": 0}
+
+            rows = self.conn.execute(
+                "SELECT id, about_list, raw_json FROM metadata_records;"
+            ).fetchall()
+
+        ids = []
+        about_lists = []
+        source_dbs = []
+        collection_lists = []
+        relation_type_lists = []
+        category_lists = []
+        genre_lists = []
+        added_about_records = 0
+
+        for rec_id, cur_about, raw_json_str in rows:
+            try:
+                item = json.loads(raw_json_str) if raw_json_str else {}
+            except Exception:
+                item = {}
+            if not item.get("@id"):
+                item["@id"] = rec_id
+
+            facets = extract_metadata_facets_from_item(item)
+            new_about = list(cur_about) if cur_about else []
+            if facets["extra_about_codes"]:
+                seen_ak = set(new_about)
+                added = False
+                for code in facets["extra_about_codes"]:
+                    if code not in seen_ak:
+                        seen_ak.add(code)
+                        new_about.append(code)
+                        added = True
+                if added:
+                    added_about_records += 1
+
+            ids.append(rec_id)
+            about_lists.append(new_about)
+            source_dbs.append(facets["source_db"])
+            collection_lists.append(facets["collection_list"])
+            relation_type_lists.append(facets["relation_type_list"])
+            category_lists.append(facets["category_list"])
+            genre_lists.append(facets["genre_list"])
+
+        if ids:
+            upd_table = pa.table({
+                "id": pa.array(ids, type=pa.string()),
+                "about_list": pa.array(about_lists, type=pa.list_(pa.string())),
+                "source_db": pa.array(source_dbs, type=pa.string()),
+                "collection_list": pa.array(collection_lists, type=pa.list_(pa.string())),
+                "relation_type_list": pa.array(relation_type_lists, type=pa.list_(pa.string())),
+                "category_list": pa.array(category_lists, type=pa.list_(pa.string())),
+                "genre_list": pa.array(genre_lists, type=pa.list_(pa.string())),
+            })
+            with self._lock:
+                self.conn.register("_tmp_facet_backfill", upd_table)
+                try:
+                    self.conn.execute("""
+                        UPDATE metadata_records
+                        SET about_list = u.about_list,
+                            source_db = u.source_db,
+                            collection_list = u.collection_list,
+                            relation_type_list = u.relation_type_list,
+                            category_list = u.category_list,
+                            genre_list = u.genre_list
+                        FROM _tmp_facet_backfill u
+                        WHERE metadata_records.id = u.id;
+                    """)
+                finally:
+                    self.conn.unregister("_tmp_facet_backfill")
+
+        return {"total": total, "updated": len(ids), "added_about_records": added_about_records}
 
     def get_record_count(self) -> int:
         """総レコード数を取得"""
@@ -308,6 +431,160 @@ class DuckDBManager:
 
         res = self.conn.execute(query, params).fetchall()
         return [(str(row[0]), int(row[1])) for row in res if row[0]]
+
+    def get_about_keyword_counts_with_residual(
+        self,
+        limit: int = 3000,
+        exclude_ng_types: bool = True,
+        exclude_ng_ngrams: bool = False,
+        ng_terms: Optional[List[str]] = None
+    ) -> Dict[str, Any]:
+        """
+        About キーワードを以下の通り高速集計（1パス・約0.4秒 / 19万件）:
+        1. 表記ゆれ統合（例: '763.2', 'ndc#763.2', 'ndc8#763.2' -> '763.2'、NDL典拠・NDLCも正規化）
+        2. 資料単位の重複排除による正確な資料件数（Document Frequency）
+        3. 現 NG ルール集合 (ng_terms) を AboutRuleMatcher で評価し、残存件数 (remaining_count) と
+           自動除外元ルール (covered_by: 規則直接包含 または 同一資料群による残存0件) を付与
+        """
+        where_clauses = ["1=1"]
+        if exclude_ng_types:
+            where_clauses.append("(type_status IS NULL OR type_status != 'NG')")
+            where_clauses.append("(facet_status IS NULL OR facet_status != 'NG')")
+        if exclude_ng_ngrams:
+            where_clauses.append("(ngram_status IS NULL OR ngram_status != 'NG')")
+        where_sql = " AND ".join(where_clauses)
+
+        with self._lock:
+            rows = self.conn.execute(
+                f"SELECT about_list FROM metadata_records WHERE {where_sql};"
+            ).fetchall()
+
+        canon_cache: Dict[str, str] = {}
+        aliases_map: Dict[str, set] = defaultdict(set)
+
+        def canonicalize(kw: str) -> str:
+            c = canon_cache.get(kw)
+            if c is not None:
+                return c
+            s = kw.strip()
+            if not s:
+                canon_cache[kw] = ""
+                return ""
+            ndc = extract_ndc_number(s)
+            if ndc:
+                canon_cache[kw] = ndc
+                return ndc
+            auth = extract_ndl_auth_info(s)
+            if auth:
+                canon_cache[kw] = auth[0]
+                return auth[0]
+            ndlc = extract_ndlc_code(s)
+            if ndlc:
+                canon_cache[kw] = ndlc
+                return ndlc
+            canon_cache[kw] = s
+            return s
+
+        clean_ng = [str(t).strip() for t in (ng_terms or []) if t and str(t).strip()]
+        ng_canonical_set = {canonicalize(t) for t in clean_ng if canonicalize(t)}
+        ng_matcher = AboutRuleMatcher(clean_ng) if clean_ng else None
+
+        rem_counter: Counter = Counter()
+        excl_counter: Counter = Counter()
+        excl_killer: Dict[str, str] = {}
+
+        active_records = len(rows)
+        remaining_records = 0
+
+        for (alist,) in rows:
+            if not alist:
+                remaining_records += 1
+                continue
+
+            ck_set = set()
+            for raw_k in alist:
+                if not raw_k:
+                    continue
+                s = str(raw_k).strip()
+                if not s:
+                    continue
+                ck = canonicalize(s)
+                if ck:
+                    ck_set.add(ck)
+                    if s != ck:
+                        aliases_map[ck].add(s)
+
+            if not ck_set:
+                remaining_records += 1
+                continue
+
+            hit = False
+            killer = ""
+            if ng_matcher is not None:
+                hit, killer = ng_matcher.match_list(alist)
+
+            if hit:
+                for ck in ck_set:
+                    excl_counter[ck] += 1
+                    if ck not in excl_killer:
+                        excl_killer[ck] = killer
+            else:
+                remaining_records += 1
+                for ck in ck_set:
+                    rem_counter[ck] += 1
+
+        # 候補集合: 残存上位 limit + 全体上位 (limit // 2) + 直接登録済みNG語（正規化後）
+        cand_keys = set(k for k, _ in rem_counter.most_common(limit))
+        if clean_ng:
+            tot_c = rem_counter + excl_counter
+            cand_keys.update(k for k, _ in tot_c.most_common(max(1500, limit // 2)))
+            for ng_c in ng_canonical_set:
+                if rem_counter.get(ng_c, 0) + excl_counter.get(ng_c, 0) > 0:
+                    cand_keys.add(ng_c)
+
+        # 旧表記（ndc#763.2 等）のルールが登録されている場合も aliases に必ず含める
+        for raw_ng in clean_ng:
+            ck = canonicalize(raw_ng)
+            if ck and raw_ng != ck:
+                aliases_map[ck].add(raw_ng)
+
+        items = []
+        for ck in cand_keys:
+            rem_cnt = rem_counter.get(ck, 0)
+            tot_cnt = rem_cnt + excl_counter.get(ck, 0)
+            if tot_cnt == 0:
+                continue
+
+            covered_by = None
+            if ck not in ng_canonical_set and ng_matcher is not None:
+                # 1. ルール自体に直接包含されている場合（例: '764' -> '764.62', 'ゲーム' -> 'ネットワークゲーム'）
+                direct_cov = ng_matcher.match_keyword(ck)
+                if direct_cov:
+                    covered_by = canonicalize(direct_cov) or direct_cov
+                # 2. 他ルールとの共起により残存資料が 0 件になっている場合（例: 絵画除外 -> '長沢芦雪' 残存0件）
+                elif rem_cnt == 0:
+                    raw_k = excl_killer.get(ck)
+                    if raw_k:
+                        covered_by = canonicalize(raw_k) or raw_k
+
+            al = sorted(aliases_map.get(ck, set()))
+            items.append({
+                "word": ck,
+                "count": tot_cnt,
+                "remaining_count": rem_cnt,
+                "covered_by": covered_by,
+                "aliases": ([ck] + al) if al else []
+            })
+
+        items.sort(key=lambda x: (x["remaining_count"], x["count"]), reverse=True)
+        return {
+            "items": items,
+            "summary": {
+                "active_records": active_records,
+                "remaining_records": remaining_records,
+                "excluded_by_about": active_records - remaining_records,
+            }
+        }
 
     def get_records_by_about_keyword(self, keyword: str, limit: int = 20, exclude_ng_types: bool = True) -> List[Dict[str, Any]]:
         """
@@ -400,6 +677,7 @@ class DuckDBManager:
                     SELECT title FROM metadata_records
                     WHERE title IS NOT NULL
                       AND (type_status IS NULL OR type_status != 'NG')
+                      AND (facet_status IS NULL OR facet_status != 'NG')
                       AND (about_status IS NULL OR about_status != 'NG');
                 """).fetchall()
             ]
@@ -423,16 +701,446 @@ class DuckDBManager:
 
         return results
 
+    def extract_ngrams_with_residual(
+        self,
+        min_n: int = 2,
+        max_n: int = 9,
+        top_k: int = 200,
+        exclude_ng: bool = True,
+        ng_terms: Optional[List[str]] = None,
+        filter_noise: bool = True,
+        dedupe_subphrases: bool = True
+    ) -> Dict[str, Any]:
+        """
+        現在有効な NG N-gram ルール (ng_terms) を反映した残存資料件数（Document Frequency）・
+        自動除外元・ノイズ断片除去・最長代表フレーズ集約を1パスで高速集計。
+        """
+        if exclude_ng:
+            titles = [
+                row[0] for row in self.conn.execute("""
+                    SELECT title FROM metadata_records
+                    WHERE title IS NOT NULL
+                      AND (type_status IS NULL OR type_status != 'NG')
+                      AND (facet_status IS NULL OR facet_status != 'NG')
+                      AND (about_status IS NULL OR about_status != 'NG');
+                """).fetchall()
+            ]
+            if not titles:
+                titles = [row[0] for row in self.conn.execute("SELECT title FROM metadata_records WHERE title IS NOT NULL;").fetchall()]
+        else:
+            titles = [row[0] for row in self.conn.execute("SELECT title FROM metadata_records WHERE title IS NOT NULL;").fetchall()]
+
+        clean_ng = sorted({t for t in (ng_terms or []) if t}, key=len, reverse=True)
+        ng_set = set(clean_ng)
+        ng_shortest_first = sorted(clean_ng, key=len)
+        ng_re = re.compile("|".join(map(re.escape, clean_ng))) if clean_ng else None
+
+        # カタカナ長音符「ー」は語中文字として保持し、記号・括弧・句読点・数字で分割
+        if filter_noise:
+            splitter_regex = re.compile(
+                r'[\s\(\)（）\[\]【】「」『』〈〉《》〔〕｛｝\{\}・．。、,.:：;；/／\\\-―—‐~〜～!?！？&＆+＋=＝*＊_＿\'\"`´^|｜\d]+'
+            )
+        else:
+            splitter_regex = re.compile(r'[\s\(\)（）\[\]【】\d]+')
+
+        ascii_word_re = re.compile(r'^[A-Za-z]+$')
+        en_stopwords = {
+            'an', 'in', 'on', 'of', 'to', 'by', 'at', 'or', 'is', 'it', 'as', 'no', 're',
+            'de', 'la', 'le', 'et', 'du', 'the', 'and', 'for', 'with', 'from', 'vol', 'nos'
+        }
+        hira_only_re = re.compile(r'^[ぁ-ん]+$')
+        hira_stop_fragments = {
+            'ため', 'のた', 'めの', 'のため', 'ための', 'のための', 'ける', 'しく', 'さしく', 'やさし',
+            'につい', 'ついて', 'について', 'による', 'におけ', 'おける', 'における', 'として',
+            'からの', 'までの', 'から', 'まで', 'より', 'ので', 'のに', 'こと', 'もの', 'など',
+            'する', 'した', 'される', 'られた', 'ている', 'ていた', 'ある', 'いる', 'なる', 'ない', 'たい', 'よう',
+            'および', 'ならびに', 'ながら', 'つつ', 'れば', 'なら', 'にて', 'とは', 'では', 'には', 'にも', 'への', 'との'
+        }
+        edge_particle_re = re.compile(
+            r'^(?:[のをにはがでともへや][^\u3041-\u3096].*|.*[^\u3041-\u3096][のをにはがでともへや])$'
+        )
+
+        def _is_noise_token(w: str) -> bool:
+            if not filter_noise or w in ng_set:
+                return False
+            if ascii_word_re.match(w):
+                return w.lower() in en_stopwords
+            if hira_only_re.match(w):
+                return w in hira_stop_fragments
+            if edge_particle_re.match(w):
+                return True
+            return False
+
+        n_range = list(range(min_n, max_n + 1))
+        rem_counters = {n: Counter() for n in n_range}
+        excl_counters = {n: Counter() for n in n_range}
+        excl_killer: Dict[str, str] = {}
+
+        total_active = len(titles)
+        remaining_active = 0
+
+        for title in titles:
+            m = ng_re.search(title) if ng_re else None
+            seen_in_title = set()
+            if m:
+                killer = m.group(0)
+                for seg in splitter_regex.split(title):
+                    if not seg:
+                        continue
+                    seg_len = len(seg)
+                    if filter_noise and ascii_word_re.match(seg):
+                        if min_n <= seg_len <= max_n and seg not in seen_in_title:
+                            seen_in_title.add(seg)
+                            excl_counters[seg_len][seg] += 1
+                            if seg not in excl_killer:
+                                excl_killer[seg] = killer
+                        continue
+                    upper_n = min(max_n, seg_len)
+                    for n in range(min_n, upper_n + 1):
+                        ec = excl_counters[n]
+                        for i in range(seg_len - n + 1):
+                            w = seg[i:i + n]
+                            if w not in seen_in_title:
+                                seen_in_title.add(w)
+                                ec[w] += 1
+                                if w not in excl_killer:
+                                    excl_killer[w] = killer
+            else:
+                remaining_active += 1
+                for seg in splitter_regex.split(title):
+                    if not seg:
+                        continue
+                    seg_len = len(seg)
+                    if filter_noise and ascii_word_re.match(seg):
+                        if min_n <= seg_len <= max_n and seg not in seen_in_title:
+                            seen_in_title.add(seg)
+                            rem_counters[seg_len][seg] += 1
+                        continue
+                    upper_n = min(max_n, seg_len)
+                    for n in range(min_n, upper_n + 1):
+                        rc = rem_counters[n]
+                        for i in range(seg_len - n + 1):
+                            w = seg[i:i + n]
+                            if w not in seen_in_title:
+                                seen_in_title.add(w)
+                                rc[w] += 1
+
+        # 1. 各文字長の候補プールを抽出（ノイズ断片除去＋登録済みNG語保護）
+        raw_pool: Dict[str, Dict[str, Any]] = {}
+        pool_k = max(top_k * 2, 350)
+        for n in n_range:
+            rc = rem_counters[n]
+            ec = excl_counters[n]
+
+            candidate_words = set()
+            kept_rem = 0
+            for w, _ in rc.most_common(pool_k * 2):
+                if not _is_noise_token(w):
+                    candidate_words.add(w)
+                    kept_rem += 1
+                    if kept_rem >= pool_k:
+                        break
+
+            if clean_ng:
+                tot_c = rc + ec
+                kept_tot = 0
+                for w, _ in tot_c.most_common(pool_k * 2):
+                    if not _is_noise_token(w):
+                        candidate_words.add(w)
+                        kept_tot += 1
+                        if kept_tot >= top_k:
+                            break
+                for t in clean_ng:
+                    if len(t) == n:
+                        candidate_words.add(t)
+
+            for w in candidate_words:
+                rem_cnt = rc.get(w, 0)
+                tot_cnt = rem_cnt + ec.get(w, 0)
+                if tot_cnt == 0 and w not in ng_set:
+                    continue
+
+                covered_by = None
+                if rem_cnt == 0 and w not in ng_set and clean_ng:
+                    for ng in ng_shortest_first:
+                        if len(ng) < len(w) and ng in w:
+                            covered_by = ng
+                            break
+                    if not covered_by:
+                        covered_by = excl_killer.get(w) or clean_ng[0]
+
+                raw_pool[w] = {
+                    "word": w,
+                    "length": n,
+                    "count": tot_cnt,
+                    "remaining_count": rem_cnt,
+                    "covered_by": covered_by,
+                }
+
+        # 2. 最長代表フレーズ集約 (Maximal Repeat Collapse)
+        #    残存資料の 90% 以上がより長い語 W に含まれる短い断片 w は W へ集約
+        collapsed_to: Dict[str, str] = {}
+        collapsed_children_cnt: Counter = Counter()
+        if dedupe_subphrases:
+            active_pool_words = [
+                w for w, info in raw_pool.items()
+                if info["remaining_count"] > 0 and w not in ng_set
+            ]
+            # 長い順・残存件数順
+            active_pool_words.sort(key=lambda x: (-len(x), -raw_pool[x]["remaining_count"]))
+            for w in active_pool_words:
+                wlen = len(w)
+                wrem = raw_pool[w]["remaining_count"]
+                threshold = wrem * 0.90
+                for W in active_pool_words:
+                    if len(W) <= wlen:
+                        break
+                    if raw_pool[W]["remaining_count"] >= threshold and w in W:
+                        collapsed_to[w] = W
+                        collapsed_children_cnt[W] += 1
+                        break
+
+        rankings: Dict[int, List[Dict[str, Any]]] = {}
+        maximal_candidates: List[Dict[str, Any]] = []
+        for n in n_range:
+            n_items = []
+            for w, info in raw_pool.items():
+                if info["length"] != n:
+                    continue
+                if dedupe_subphrases and w in collapsed_to:
+                    continue
+                item_out = {
+                    "word": info["word"],
+                    "length": n,
+                    "count": info["count"],
+                    "remaining_count": info["remaining_count"],
+                    "covered_by": info["covered_by"],
+                }
+                if collapsed_children_cnt.get(w, 0) > 0:
+                    item_out["collapsed_count"] = collapsed_children_cnt[w]
+                n_items.append(item_out)
+
+            n_items.sort(key=lambda x: (x["remaining_count"], x["count"]), reverse=True)
+            # 登録済みNG語・自動除外語を残しつつ上位 top_k + 除外分を返却
+            kept_active = []
+            kept_zero = []
+            for it in n_items:
+                if it["remaining_count"] > 0:
+                    if len(kept_active) < top_k:
+                        kept_active.append(it)
+                else:
+                    if it["word"] in ng_set or len(kept_zero) < top_k:
+                        kept_zero.append(it)
+            final_n_items = kept_active + kept_zero
+            rankings[n] = final_n_items
+            maximal_candidates.extend(final_n_items)
+
+        maximal_candidates.sort(key=lambda x: (x["remaining_count"], x["count"], x.get("length", 0)), reverse=True)
+        # 代表フレーズ統合リスト（残存上位 top_k + 除外済み上位）
+        max_active = [it for it in maximal_candidates if it["remaining_count"] > 0][:top_k]
+        max_zero = [it for it in maximal_candidates if it["remaining_count"] == 0]
+        max_zero_kept = [it for it in max_zero if it["word"] in ng_set] + [
+            it for it in max_zero if it["word"] not in ng_set
+        ][:top_k]
+        maximal_phrases = max_active + max_zero_kept
+
+        return {
+            "rankings": rankings,
+            "maximal_phrases": maximal_phrases,
+            "summary": {
+                "active_titles": total_active,
+                "remaining_titles": remaining_active,
+                "excluded_by_ngrams": total_active - remaining_active,
+                "collapsed_fragments": len(collapsed_to),
+            }
+        }
+
+    def get_facet_stats_with_residual(
+        self,
+        ng_rules: Optional[List[str]] = None,
+        exclude_ng_types: bool = True,
+        exclude_about_ng: bool = True,
+        exclude_ngram_ng: bool = True,
+        top_k: int = 300
+    ) -> Dict[str, Any]:
+        """
+        案A の 6 つの属性・コレクション軸（category / genre / source_db / provider / collection / relation_type）について、
+        ユニーク資料件数・軸横断の残存件数・自動除外元 (covered_by) を 1 パスで高速集計します。
+        ルールキー形式: '{axis}:{value}' (例: 'category:広告', 'source_db:nij11', 'collection:itokeisuke')
+        """
+        # 未バックフィルの場合は自動補完
+        self.backfill_metadata_facets(force=False)
+
+        where_clauses = ["1=1"]
+        if exclude_ng_types:
+            where_clauses.append("(type_status IS NULL OR type_status != 'NG')")
+        if exclude_about_ng:
+            where_clauses.append("(about_status IS NULL OR about_status != 'NG')")
+        if exclude_ngram_ng:
+            where_clauses.append("(ngram_status IS NULL OR ngram_status != 'NG')")
+        where_sql = " AND ".join(where_clauses)
+
+        with self._lock:
+            rows = self.conn.execute(f"""
+                SELECT provider, source_db, collection_list, relation_type_list, category_list, genre_list
+                FROM metadata_records
+                WHERE {where_sql};
+            """).fetchall()
+
+        axes = ("category", "genre", "source_db", "provider", "collection", "relation_type")
+        ng_by_axis: Dict[str, set] = {ax: set() for ax in axes}
+        ng_keys_set = set()
+        for raw_key in (ng_rules or []):
+            if not raw_key or ":" not in str(raw_key):
+                continue
+            ax, val = str(raw_key).split(":", 1)
+            ax = ax.strip()
+            val = val.strip()
+            if ax in ng_by_axis and val:
+                ng_by_axis[ax].add(val)
+                ng_keys_set.add(f"{ax}:{val}")
+
+        rem_counters: Dict[str, Counter] = {ax: Counter() for ax in axes}
+        excl_counters: Dict[str, Counter] = {ax: Counter() for ax in axes}
+        excl_killer: Dict[str, str] = {}  # '{ax}:{val}' -> '{killer_ax}:{killer_val}'
+        db_provider_map: Dict[str, Counter] = defaultdict(Counter)
+
+        active_records = len(rows)
+        remaining_records = 0
+
+        for provider, source_db, col_list, rel_list, cat_list, genre_list in rows:
+            if source_db and provider:
+                db_provider_map[source_db][provider] += 1
+
+            vals_by_axis = {
+                "category": set(cat_list) if cat_list else set(),
+                "genre": set(genre_list) if genre_list else set(),
+                "source_db": {source_db} if source_db else set(),
+                "provider": {provider} if provider else set(),
+                "collection": set(col_list) if col_list else set(),
+                "relation_type": set(rel_list) if rel_list else set(),
+            }
+
+            # 軸の優先順（意味が最も明確な順）に NG 一致を検査
+            killer_key = ""
+            for ax in axes:
+                ng_set_ax = ng_by_axis[ax]
+                if not ng_set_ax:
+                    continue
+                hit_vals = vals_by_axis[ax].intersection(ng_set_ax)
+                if hit_vals:
+                    killer_key = f"{ax}:{sorted(hit_vals)[0]}"
+                    break
+
+            if killer_key:
+                for ax in axes:
+                    ec = excl_counters[ax]
+                    for v in vals_by_axis[ax]:
+                        ec[v] += 1
+                        fk = f"{ax}:{v}"
+                        if fk not in excl_killer:
+                            excl_killer[fk] = killer_key
+            else:
+                remaining_records += 1
+                for ax in axes:
+                    rc = rem_counters[ax]
+                    for v in vals_by_axis[ax]:
+                        rc[v] += 1
+
+        facets_out: Dict[str, List[Dict[str, Any]]] = {}
+        for ax in axes:
+            rc = rem_counters[ax]
+            ec = excl_counters[ax]
+            cand_vals = set(v for v, _ in rc.most_common(top_k))
+            if ng_keys_set:
+                tot_c = rc + ec
+                cand_vals.update(v for v, _ in tot_c.most_common(top_k))
+                cand_vals.update(ng_by_axis[ax])
+
+            items = []
+            for v in cand_vals:
+                rem_cnt = rc.get(v, 0)
+                tot_cnt = rem_cnt + ec.get(v, 0)
+                rule_key = f"{ax}:{v}"
+                if tot_cnt == 0 and rule_key not in ng_keys_set:
+                    continue
+                covered_by = None
+                if rem_cnt == 0 and rule_key not in ng_keys_set and ng_keys_set:
+                    covered_by = excl_killer.get(rule_key)
+
+                sub_label = None
+                if ax == "source_db" and v in db_provider_map:
+                    top_prov = db_provider_map[v].most_common(1)
+                    if top_prov:
+                        sub_label = top_prov[0][0]
+
+                items.append({
+                    "rule_key": rule_key,
+                    "axis": ax,
+                    "value": v,
+                    "sub_label": sub_label,
+                    "count": tot_cnt,
+                    "remaining_count": rem_cnt,
+                    "covered_by": covered_by,
+                })
+
+            items.sort(key=lambda x: (x["remaining_count"], x["count"]), reverse=True)
+            facets_out[ax] = items
+
+        return {
+            "facets": facets_out,
+            "summary": {
+                "active_records": active_records,
+                "remaining_records": remaining_records,
+                "excluded_by_facets": active_records - remaining_records,
+            }
+        }
+
     def apply_rules_fast(
         self,
         about_rules: Dict[str, str],
-        ngram_rules: Dict[str, str]
+        ngram_rules: Dict[str, str],
+        facet_rules: Optional[Dict[str, str]] = None
     ) -> Dict[str, int]:
         """
-        Aboutルール ＆ N-gramルールを完全な互換性を持って高速適用
+        属性ファセットルール ＆ Aboutルール ＆ N-gramルールを完全な互換性を持って高速適用
         """
-        ng_about_rules = [(k.strip(), "NG") for k, status in about_rules.items() if status in ("NG", "除外") and k.strip()]
-        ok_about_rules = [(k.strip(), "OK") for k, status in about_rules.items() if status in ("OK", "合格") and k.strip()]
+        facet_axes = ("category", "genre", "source_db", "provider", "collection", "relation_type")
+        facet_axis_labels = {
+            "category": "カテゴリ",
+            "genre": "ジャンル",
+            "source_db": "提供元DB",
+            "provider": "提供機関",
+            "collection": "コレクション",
+            "relation_type": "関係種別",
+        }
+        ng_facet_by_axis: Dict[str, set] = {ax: set() for ax in facet_axes}
+        ok_facet_by_axis: Dict[str, set] = {ax: set() for ax in facet_axes}
+        has_ng_facet = False
+        has_ok_facet = False
+        for k, status in (facet_rules or {}).items():
+            if not k or ":" not in str(k):
+                continue
+            ax, val = str(k).split(":", 1)
+            ax = ax.strip()
+            val = val.strip()
+            if ax not in ng_facet_by_axis or not val:
+                continue
+            if status in ("NG", "除外"):
+                ng_facet_by_axis[ax].add(val)
+                has_ng_facet = True
+            elif status in ("OK", "合格"):
+                ok_facet_by_axis[ax].add(val)
+                has_ok_facet = True
+
+        if has_ng_facet or has_ok_facet:
+            self.backfill_metadata_facets(force=False)
+
+        ng_about_targets = [k.strip() for k, status in about_rules.items() if status in ("NG", "除外") and k.strip()]
+        ok_about_targets = [k.strip() for k, status in about_rules.items() if status in ("OK", "合格") and k.strip()]
+
+        ng_about_matcher = AboutRuleMatcher(ng_about_targets)
+        ok_about_matcher = AboutRuleMatcher(ok_about_targets)
 
         ng_ngrams = [pat for pat, status in ngram_rules.items() if status in ("NG", "除外") and pat]
         ok_ngrams = [pat for pat, status in ngram_rules.items() if status in ("OK", "合格") and pat]
@@ -441,31 +1149,41 @@ class DuckDBManager:
         re_ng_ngram = re.compile("|".join(map(re.escape, sorted(ng_ngrams, key=len, reverse=True)))) if ng_ngrams else None
         re_ok_ngram = re.compile("|".join(map(re.escape, sorted(ok_ngrams, key=len, reverse=True)))) if ok_ngrams else None
 
-        # DuckDBから全件の id, title, about_list, type_status, drop_stage, primary_reason を一括フェッチ
-        records = self.conn.execute("""
-            SELECT id, title, about_list, type_status, drop_stage, primary_reason 
-            FROM metadata_records;
-        """).fetchall()
+        # DuckDBから全件の必要列を一括フェッチ
+        with self._lock:
+            records = self.conn.execute("""
+                SELECT id, title, about_list, type_status, drop_stage, primary_reason,
+                       provider, source_db, collection_list, relation_type_list, category_list, genre_list
+                FROM metadata_records;
+            """).fetchall()
 
         updates = []
         ok_count = 0
         ng_count = 0
         grey_count = 0
 
-        # ルール判定キャッシュ（同一番号・同一キーワードの重複評価をO(1)化）
-        match_cache = {}
-
-        def check_about_match(kw_list, rules_list):
-            for kw in kw_list:
-                for r_target, _ in rules_list:
-                    cache_key = (kw, r_target)
-                    matched = match_cache.get(cache_key)
-                    if matched is None:
-                        matched = match_about_keyword(kw, r_target)
-                        match_cache[cache_key] = matched
-                    if matched:
-                        return True, r_target
-            return False, ""
+        def _match_facet(rules_by_axis, prov, sdb, cols, rels, cats, gens):
+            if rules_by_axis["category"] and cats:
+                for v in cats:
+                    if v in rules_by_axis["category"]:
+                        return "category", v
+            if rules_by_axis["genre"] and gens:
+                for v in gens:
+                    if v in rules_by_axis["genre"]:
+                        return "genre", v
+            if rules_by_axis["source_db"] and sdb and sdb in rules_by_axis["source_db"]:
+                return "source_db", sdb
+            if rules_by_axis["provider"] and prov and prov in rules_by_axis["provider"]:
+                return "provider", prov
+            if rules_by_axis["collection"] and cols:
+                for v in cols:
+                    if v in rules_by_axis["collection"]:
+                        return "collection", v
+            if rules_by_axis["relation_type"] and rels:
+                for v in rels:
+                    if v in rules_by_axis["relation_type"]:
+                        return "relation_type", v
+            return None, ""
 
         for row in records:
             item_id = row[0]
@@ -474,11 +1192,18 @@ class DuckDBManager:
             type_status = row[3]
             existing_drop_stage = row[4]
             existing_primary_reason = row[5]
+            prov = row[6]
+            sdb = row[7]
+            cols_l = row[8]
+            rels_l = row[9]
+            cats_l = row[10]
+            gens_l = row[11]
 
             # 既に Type除外されているレコードは、除外状態と来歴を保護
             if type_status == 'NG':
                 updates.append((
                     item_id, "NG", existing_primary_reason or "Type除外",
+                    None, None,
                     None, None,
                     None, None,
                     None, existing_drop_stage or "TYPE", existing_primary_reason or "Type除外"
@@ -491,21 +1216,34 @@ class DuckDBManager:
             # =================================================================
             has_ng = False
             matched_reason = ""
+            facet_status, facet_reason = None, None
             about_status, about_reason = None, None
             ngram_status, ngram_reason = None, None
             drop_stage = None
             adopted_stage = None
 
-            # A. About NG 判定 (match_about_keyword 互換 + キャッシュ)
-            is_about_ng, matched_r = check_about_match(about_list, ng_about_rules)
-            if is_about_ng:
-                has_ng = True
-                matched_reason = f"About NG: 「{matched_r}」"
-                about_status = "NG"
-                about_reason = matched_r
-                drop_stage = "RULE_ABOUT"
+            # A. 属性・コレクション Facet NG 判定
+            if has_ng_facet:
+                f_ax, f_val = _match_facet(ng_facet_by_axis, prov, sdb, cols_l, rels_l, cats_l, gens_l)
+                if f_ax:
+                    has_ng = True
+                    ax_lbl = facet_axis_labels.get(f_ax, f_ax)
+                    matched_reason = f"属性 NG ({ax_lbl}): 「{f_val}」"
+                    facet_status = "NG"
+                    facet_reason = f"{f_ax}:{f_val}"
+                    drop_stage = "RULE_FACET"
 
-            # B. タイトル N-gram NG 判定（高速正規表現オートマトン）
+            # B. About NG 判定 (体系別インデックス＋キーワード単位O(1)キャッシュ)
+            if not has_ng:
+                is_about_ng, matched_r = ng_about_matcher.match_list(about_list)
+                if is_about_ng:
+                    has_ng = True
+                    matched_reason = f"About NG: 「{matched_r}」"
+                    about_status = "NG"
+                    about_reason = matched_r
+                    drop_stage = "RULE_ABOUT"
+
+            # C. タイトル N-gram NG 判定（高速正規表現オートマトン）
             if not has_ng and re_ng_ngram:
                 m = re_ng_ngram.search(title)
                 if m:
@@ -517,9 +1255,10 @@ class DuckDBManager:
 
             if has_ng:
                 updates.append((
-                    item_id, "NG", matched_reason, 
-                    about_status, about_reason, 
-                    ngram_status, ngram_reason, 
+                    item_id, "NG", matched_reason,
+                    facet_status, facet_reason,
+                    about_status, about_reason,
+                    ngram_status, ngram_reason,
                     None, drop_stage, matched_reason
                 ))
                 ng_count += 1
@@ -531,13 +1270,24 @@ class DuckDBManager:
             has_ok = False
             matched_ok_reason = ""
 
-            is_about_ok, matched_ok_r = check_about_match(about_list, ok_about_rules)
-            if is_about_ok:
-                has_ok = True
-                matched_ok_reason = f"About OK: 「{matched_ok_r}」"
-                about_status = "OK"
-                about_reason = matched_ok_r
-                adopted_stage = "RULE_ABOUT"
+            if has_ok_facet:
+                f_ax, f_val = _match_facet(ok_facet_by_axis, prov, sdb, cols_l, rels_l, cats_l, gens_l)
+                if f_ax:
+                    has_ok = True
+                    ax_lbl = facet_axis_labels.get(f_ax, f_ax)
+                    matched_ok_reason = f"属性 OK ({ax_lbl}): 「{f_val}」"
+                    facet_status = "OK"
+                    facet_reason = f"{f_ax}:{f_val}"
+                    adopted_stage = "RULE_FACET"
+
+            if not has_ok:
+                is_about_ok, matched_ok_r = ok_about_matcher.match_list(about_list)
+                if is_about_ok:
+                    has_ok = True
+                    matched_ok_reason = f"About OK: 「{matched_ok_r}」"
+                    about_status = "OK"
+                    about_reason = matched_ok_r
+                    adopted_stage = "RULE_ABOUT"
 
             if not has_ok and re_ok_ngram:
                 m = re_ok_ngram.search(title)
@@ -552,6 +1302,7 @@ class DuckDBManager:
                 full_ok_reason = f"[ルール合格] {matched_ok_reason}"
                 updates.append((
                     item_id, "OK", full_ok_reason,
+                    facet_status, facet_reason,
                     about_status, about_reason,
                     ngram_status, ngram_reason,
                     adopted_stage, None, full_ok_reason
@@ -562,48 +1313,56 @@ class DuckDBManager:
                     item_id, "GREY", "判定保留 (LLMセマンティック対象)",
                     None, None,
                     None, None,
+                    None, None,
                     None, None, "判定保留 (LLMセマンティック対象)"
                 ))
                 grey_count += 1
 
-        # 一括バルク更新 (一時テーブル経由で高速UPDATE)
-        self.conn.execute("""
-            CREATE TEMP TABLE temp_updates (
-                id VARCHAR PRIMARY KEY, 
-                decision VARCHAR, 
-                reason VARCHAR,
-                about_status VARCHAR,
-                about_reason VARCHAR,
-                ngram_status VARCHAR,
-                ngram_reason VARCHAR,
-                adopted_stage VARCHAR,
-                drop_stage VARCHAR,
-                primary_reason VARCHAR
-            );
-        """)
-        self.conn.executemany("INSERT INTO temp_updates VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);", updates)
-        self.conn.execute("""
-            UPDATE metadata_records
-            SET final_decision = u.decision,
-                matched_reason = u.reason,
-                about_status = u.about_status,
-                about_reason = u.about_reason,
-                ngram_status = u.ngram_status,
-                ngram_reason = u.ngram_reason,
-                adopted_stage = CASE WHEN human_decision = '合格' THEN 'HUMAN' ELSE u.adopted_stage END,
-                drop_stage = CASE WHEN human_decision = '除外' THEN 'HUMAN' ELSE u.drop_stage END,
-                primary_reason = CASE
-                    WHEN human_decision = '合格' THEN '[査読合格] 専門家による手動承認'
-                    WHEN human_decision = '除外' THEN '[査読除外] 専門家による手動除外'
-                    ELSE u.primary_reason
-                END,
-                llm_evaluated = CASE WHEN u.decision = 'GREY' THEN FALSE ELSE llm_evaluated END,
-                llm_status = CASE WHEN u.decision = 'GREY' THEN NULL ELSE llm_status END,
-                llm_target = CASE WHEN u.decision = 'GREY' THEN NULL ELSE llm_target END
-            FROM temp_updates u
-            WHERE metadata_records.id = u.id;
-        """)
-        self.conn.execute("DROP TABLE temp_updates;")
+        # 一括バルク更新 (PyArrow ゼロコピー登録経由で高速UPDATE)
+        if updates:
+            cols = list(zip(*updates))
+            upd_table = pa.table({
+                "id": pa.array(cols[0], type=pa.string()),
+                "decision": pa.array(cols[1], type=pa.string()),
+                "reason": pa.array(cols[2], type=pa.string()),
+                "facet_status": pa.array(cols[3], type=pa.string()),
+                "facet_reason": pa.array(cols[4], type=pa.string()),
+                "about_status": pa.array(cols[5], type=pa.string()),
+                "about_reason": pa.array(cols[6], type=pa.string()),
+                "ngram_status": pa.array(cols[7], type=pa.string()),
+                "ngram_reason": pa.array(cols[8], type=pa.string()),
+                "adopted_stage": pa.array(cols[9], type=pa.string()),
+                "drop_stage": pa.array(cols[10], type=pa.string()),
+                "primary_reason": pa.array(cols[11], type=pa.string()),
+            })
+            with self._lock:
+                self.conn.register("_tmp_rule_updates", upd_table)
+                try:
+                    self.conn.execute("""
+                        UPDATE metadata_records
+                        SET final_decision = u.decision,
+                            matched_reason = u.reason,
+                            facet_status = u.facet_status,
+                            facet_reason = u.facet_reason,
+                            about_status = u.about_status,
+                            about_reason = u.about_reason,
+                            ngram_status = u.ngram_status,
+                            ngram_reason = u.ngram_reason,
+                            adopted_stage = CASE WHEN human_decision = '合格' THEN 'HUMAN' ELSE u.adopted_stage END,
+                            drop_stage = CASE WHEN human_decision = '除外' THEN 'HUMAN' ELSE u.drop_stage END,
+                            primary_reason = CASE
+                                WHEN human_decision = '合格' THEN '[査読合格] 専門家による手動承認'
+                                WHEN human_decision = '除外' THEN '[査読除外] 専門家による手動除外'
+                                ELSE u.primary_reason
+                            END,
+                            llm_evaluated = CASE WHEN u.decision = 'GREY' THEN FALSE ELSE llm_evaluated END,
+                            llm_status = CASE WHEN u.decision = 'GREY' THEN NULL ELSE llm_status END,
+                            llm_target = CASE WHEN u.decision = 'GREY' THEN NULL ELSE llm_target END
+                        FROM _tmp_rule_updates u
+                        WHERE metadata_records.id = u.id;
+                    """)
+                finally:
+                    self.conn.unregister("_tmp_rule_updates")
 
         return {
             "ok": ok_count,
@@ -692,48 +1451,50 @@ class DuckDBManager:
         if not updates:
             return 0
 
-        self.conn.execute("""
-            CREATE TEMP TABLE temp_llm_sync (
-                id VARCHAR PRIMARY KEY,
-                llm_target BOOLEAN,
-                llm_reason VARCHAR,
-                external_info VARCHAR
-            );
-        """)
-        self.conn.executemany("INSERT INTO temp_llm_sync VALUES (?, ?, ?, ?);", updates)
-        self.conn.execute("""
-            UPDATE metadata_records
-            SET llm_target = t.llm_target,
-                llm_reason = t.llm_reason,
-                external_info = t.external_info,
-                llm_evaluated = true,
-                llm_status = CASE 
-                    WHEN t.llm_target = true THEN 'PASS'
-                    WHEN t.llm_target = false THEN 'FAIL'
-                    ELSE 'UNKNOWN'
-                END,
-                adopted_stage = CASE WHEN t.llm_target = true THEN 'LLM' ELSE adopted_stage END,
-                drop_stage = CASE WHEN t.llm_target = false AND (type_status IS NULL OR type_status != 'NG') THEN 'LLM' ELSE drop_stage END,
-                primary_reason = CASE
-                    WHEN t.llm_target = true THEN '[LLM判定] ' || coalesce(t.llm_reason, '')
-                    WHEN t.llm_target = false AND (type_status IS NULL OR type_status != 'NG') THEN '[LLM除外] ' || coalesce(t.llm_reason, '')
-                    ELSE primary_reason
-                END,
-                final_decision = CASE
-                    WHEN t.llm_target = true THEN 'OK'
-                    WHEN t.llm_target = false THEN 'NG'
-                    ELSE final_decision
-                END,
-                matched_reason = CASE
-                    WHEN t.llm_target = true THEN 'LLM判定適合: ' || coalesce(t.llm_reason, '')
-                    WHEN t.llm_target = false THEN 'LLM判定除外: ' || coalesce(t.llm_reason, '')
-                    WHEN t.llm_target IS NULL THEN 'LLM判定不能 (null): ' || coalesce(t.llm_reason, '')
-                    ELSE matched_reason
-                END
-            FROM temp_llm_sync t
-            WHERE metadata_records.id = t.id;
-        """)
-        self.conn.execute("DROP TABLE temp_llm_sync;")
+        cols = list(zip(*updates))
+        llm_table = pa.table({
+            "id": pa.array(cols[0], type=pa.string()),
+            "llm_target": pa.array(cols[1], type=pa.bool_()),
+            "llm_reason": pa.array(cols[2], type=pa.string()),
+            "external_info": pa.array(cols[3], type=pa.string()),
+        })
+        with self._lock:
+            self.conn.register("_tmp_llm_sync", llm_table)
+            try:
+                self.conn.execute("""
+                    UPDATE metadata_records
+                    SET llm_target = t.llm_target,
+                        llm_reason = t.llm_reason,
+                        external_info = t.external_info,
+                        llm_evaluated = true,
+                        llm_status = CASE 
+                            WHEN t.llm_target = true THEN 'PASS'
+                            WHEN t.llm_target = false THEN 'FAIL'
+                            ELSE 'UNKNOWN'
+                        END,
+                        adopted_stage = CASE WHEN t.llm_target = true THEN 'LLM' ELSE adopted_stage END,
+                        drop_stage = CASE WHEN t.llm_target = false AND (type_status IS NULL OR type_status != 'NG') THEN 'LLM' ELSE drop_stage END,
+                        primary_reason = CASE
+                            WHEN t.llm_target = true THEN '[LLM判定] ' || coalesce(t.llm_reason, '')
+                            WHEN t.llm_target = false AND (type_status IS NULL OR type_status != 'NG') THEN '[LLM除外] ' || coalesce(t.llm_reason, '')
+                            ELSE primary_reason
+                        END,
+                        final_decision = CASE
+                            WHEN t.llm_target = true THEN 'OK'
+                            WHEN t.llm_target = false THEN 'NG'
+                            ELSE final_decision
+                        END,
+                        matched_reason = CASE
+                            WHEN t.llm_target = true THEN 'LLM判定適合: ' || coalesce(t.llm_reason, '')
+                            WHEN t.llm_target = false THEN 'LLM判定除外: ' || coalesce(t.llm_reason, '')
+                            WHEN t.llm_target IS NULL THEN 'LLM判定不能 (null): ' || coalesce(t.llm_reason, '')
+                            ELSE matched_reason
+                        END
+                    FROM _tmp_llm_sync t
+                    WHERE metadata_records.id = t.id;
+                """)
+            finally:
+                self.conn.unregister("_tmp_llm_sync")
         return len(updates)
 
     def get_review_metrics(self) -> Dict[str, int]:
@@ -921,6 +1682,8 @@ class DuckDBManager:
                 primary_reason,
                 type_status,
                 type_reason,
+                facet_status,
+                facet_reason,
                 about_status,
                 about_reason,
                 ngram_status,
@@ -947,7 +1710,7 @@ class DuckDBManager:
         records = []
         for r in rows:
             (uid, title, desc, ab_list, t_list, prov, p_year, h_img, creat, fin_dec, cur_status, h_dec,
-             matched_r, prim_r, t_stat, t_rsn, ab_stat, ab_rsn, ng_stat, ng_rsn,
+             matched_r, prim_r, t_stat, t_rsn, f_stat, f_rsn, ab_stat, ab_rsn, ng_stat, ng_rsn,
              llm_stat, llm_tgt, llm_r, ext_info, raw_j) = r
 
             auto_status = "合格" if fin_dec == "OK" else "除外"
@@ -973,6 +1736,8 @@ class DuckDBManager:
                 "reasons": prim_r or matched_r or "全ルール通過",
                 "type_status": t_stat,
                 "type_reason": t_rsn,
+                "facet_status": f_stat,
+                "facet_reason": f_rsn,
                 "about_status": ab_stat,
                 "about_reason": ab_rsn,
                 "ngram_status": ng_stat,
@@ -1066,11 +1831,12 @@ class DuckDBManager:
             rv = (rule_value or "").strip()
             if not rv:
                 return 0, 0, []
-            # 実ルール適用 (match_about_keyword) と 100% 同一の判定で一致語彙集合を抽出
+            # 実ルール適用 (match_about_keyword / AboutRuleMatcher) と 100% 同一の判定で一致語彙集合を抽出
             distinct_rows = self.conn.execute(
                 "SELECT DISTINCT unnest(about_list) FROM metadata_records WHERE about_list IS NOT NULL;"
             ).fetchall()
-            matched_kws = [str(r[0]) for r in distinct_rows if r[0] and match_about_keyword(str(r[0]), rv)]
+            single_matcher = AboutRuleMatcher([rv])
+            matched_kws = [str(r[0]) for r in distinct_rows if r[0] and single_matcher.match_keyword(str(r[0])) is not None]
             if not matched_kws:
                 return 0, 0, []
             where_clauses.append(
@@ -1083,6 +1849,34 @@ class DuckDBManager:
             # 実ルール適用 (re.escape 部分一致・大文字小文字区別) と 100% 一致
             where_clauses.append("contains(title, ?)")
             params.append(rule_value)
+        elif rule_type == "facet":
+            rv = (rule_value or "").strip()
+            if not rv or ":" not in rv:
+                return 0, 0, []
+            ax, val = rv.split(":", 1)
+            ax, val = ax.strip(), val.strip()
+            if not val:
+                return 0, 0, []
+            if ax == "source_db":
+                where_clauses.append("source_db = ?")
+                params.append(val)
+            elif ax == "provider":
+                where_clauses.append("provider = ?")
+                params.append(val)
+            elif ax == "category":
+                where_clauses.append("list_contains(category_list, ?)")
+                params.append(val)
+            elif ax == "genre":
+                where_clauses.append("list_contains(genre_list, ?)")
+                params.append(val)
+            elif ax == "collection":
+                where_clauses.append("list_contains(collection_list, ?)")
+                params.append(val)
+            elif ax == "relation_type":
+                where_clauses.append("list_contains(relation_type_list, ?)")
+                params.append(val)
+            else:
+                return 0, 0, []
         else:
             return 0, 0, []
 
@@ -1132,7 +1926,7 @@ class DuckDBManager:
                 final_decision,
                 coalesce(human_decision, CASE WHEN final_decision = 'OK' THEN '合格' ELSE '除外' END) AS cur_status,
                 human_decision, matched_reason, primary_reason,
-                type_status, about_status, ngram_status,
+                type_status, facet_status, facet_reason, about_status, ngram_status,
                 llm_status, llm_target, llm_reason, external_info, raw_json
             FROM metadata_records
             WHERE {where_sql}
@@ -1145,7 +1939,7 @@ class DuckDBManager:
         records = []
         for r in rows:
             (uid, title, desc, ab_list, t_list, prov, p_year, h_img, creat, fin_dec, cur_status, h_dec,
-             matched_r, prim_r, t_stat, ab_stat, ng_stat, llm_stat, llm_tgt, llm_r, ext_info, raw_j) = r
+             matched_r, prim_r, t_stat, f_stat, f_rsn, ab_stat, ng_stat, llm_stat, llm_tgt, llm_r, ext_info, raw_j) = r
 
             auto_status = "合格" if fin_dec == "OK" else "除外"
             is_override = (h_dec is not None and h_dec != auto_status)
@@ -1170,6 +1964,8 @@ class DuckDBManager:
                 "matched_reason": matched_r or "",
                 "primary_reason": prim_r or "",
                 "type_status": t_stat,
+                "facet_status": f_stat,
+                "facet_reason": f_rsn,
                 "about_status": ab_stat,
                 "ngram_status": ng_stat,
                 "llm_status": llm_stat,
@@ -1211,6 +2007,7 @@ class DuckDBManager:
                         WHEN adopted_stage = 'HUMAN' THEN
                             CASE
                                 WHEN llm_target = true THEN 'LLM'
+                                WHEN facet_status = 'OK' THEN 'RULE_FACET'
                                 WHEN about_status = 'OK' THEN 'RULE_ABOUT'
                                 WHEN ngram_status = 'OK' THEN 'RULE_NGRAM'
                                 ELSE NULL
@@ -1221,6 +2018,7 @@ class DuckDBManager:
                         WHEN drop_stage = 'HUMAN' THEN
                             CASE
                                 WHEN type_status = 'NG' THEN 'TYPE'
+                                WHEN facet_status = 'NG' THEN 'RULE_FACET'
                                 WHEN about_status = 'NG' THEN 'RULE_ABOUT'
                                 WHEN ngram_status = 'NG' THEN 'RULE_NGRAM'
                                 WHEN llm_target = false THEN 'LLM'
@@ -1320,19 +2118,21 @@ class DuckDBManager:
         Type (rdf:type) のNGルールに基づいて除外判定を適用し、来歴を記録（空リスト指定時は全Type除外を解除）
         """
         if not ng_types:
-            total_c = self.get_record_count()
-            self.conn.execute("""
-                UPDATE metadata_records
-                SET type_status = 'PASS',
-                    type_reason = NULL,
-                    drop_stage = CASE WHEN drop_stage = 'TYPE' THEN NULL ELSE drop_stage END,
-                    primary_reason = CASE WHEN drop_stage = 'TYPE' THEN NULL ELSE primary_reason END,
-                    final_decision = CASE WHEN drop_stage = 'TYPE' THEN 'GREY' ELSE final_decision END,
-                    matched_reason = CASE WHEN drop_stage = 'TYPE' THEN NULL ELSE matched_reason END;
-            """)
+            with self._lock:
+                total_c = self.get_record_count()
+                self.conn.execute("""
+                    UPDATE metadata_records
+                    SET type_status = 'PASS',
+                        type_reason = NULL,
+                        drop_stage = CASE WHEN drop_stage = 'TYPE' THEN NULL ELSE drop_stage END,
+                        primary_reason = CASE WHEN drop_stage = 'TYPE' THEN NULL ELSE primary_reason END,
+                        final_decision = CASE WHEN drop_stage = 'TYPE' THEN 'GREY' ELSE final_decision END,
+                        matched_reason = CASE WHEN drop_stage = 'TYPE' THEN NULL ELSE matched_reason END;
+                """)
             return {"total": total_c, "passed": total_c, "discarded": 0}
 
-        records = self.conn.execute("SELECT id, type_list FROM metadata_records;").fetchall()
+        with self._lock:
+            records = self.conn.execute("SELECT id, type_list FROM metadata_records;").fetchall()
         ng_set = set(ng_types)
         updates = []
         disc_cnt = 0
@@ -1357,45 +2157,48 @@ class DuckDBManager:
             else:
                 updates.append((uid, "PASS", None, None, None, None))
 
-        self.conn.execute("""
-            CREATE TEMP TABLE temp_type_updates (
-                id VARCHAR PRIMARY KEY,
-                t_status VARCHAR,
-                m_reason VARCHAR,
-                t_reason VARCHAR,
-                d_stage VARCHAR,
-                p_reason VARCHAR
-            );
-        """)
-        self.conn.executemany("INSERT INTO temp_type_updates VALUES (?, ?, ?, ?, ?, ?);", updates)
-        self.conn.execute("""
-            UPDATE metadata_records
-            SET type_status = u.t_status,
-                type_reason = u.t_reason,
-                drop_stage = CASE
-                    WHEN u.t_status = 'NG' THEN u.d_stage
-                    WHEN drop_stage = 'TYPE' THEN NULL
-                    ELSE drop_stage
-                END,
-                primary_reason = CASE
-                    WHEN u.t_status = 'NG' THEN u.p_reason
-                    WHEN drop_stage = 'TYPE' THEN NULL
-                    ELSE primary_reason
-                END,
-                final_decision = CASE
-                    WHEN u.t_status = 'NG' THEN 'NG'
-                    WHEN drop_stage = 'TYPE' THEN 'GREY'
-                    ELSE final_decision
-                END,
-                matched_reason = CASE
-                    WHEN u.t_status = 'NG' THEN u.m_reason
-                    WHEN drop_stage = 'TYPE' THEN NULL
-                    ELSE matched_reason
-                END
-            FROM temp_type_updates u
-            WHERE metadata_records.id = u.id;
-        """)
-        self.conn.execute("DROP TABLE temp_type_updates;")
+        if updates:
+            cols = list(zip(*updates))
+            type_table = pa.table({
+                "id": pa.array(cols[0], type=pa.string()),
+                "t_status": pa.array(cols[1], type=pa.string()),
+                "m_reason": pa.array(cols[2], type=pa.string()),
+                "t_reason": pa.array(cols[3], type=pa.string()),
+                "d_stage": pa.array(cols[4], type=pa.string()),
+                "p_reason": pa.array(cols[5], type=pa.string()),
+            })
+            with self._lock:
+                self.conn.register("_tmp_type_updates", type_table)
+                try:
+                    self.conn.execute("""
+                        UPDATE metadata_records
+                        SET type_status = u.t_status,
+                            type_reason = u.t_reason,
+                            drop_stage = CASE
+                                WHEN u.t_status = 'NG' THEN u.d_stage
+                                WHEN drop_stage = 'TYPE' THEN NULL
+                                ELSE drop_stage
+                            END,
+                            primary_reason = CASE
+                                WHEN u.t_status = 'NG' THEN u.p_reason
+                                WHEN drop_stage = 'TYPE' THEN NULL
+                                ELSE primary_reason
+                            END,
+                            final_decision = CASE
+                                WHEN u.t_status = 'NG' THEN 'NG'
+                                WHEN drop_stage = 'TYPE' THEN 'GREY'
+                                ELSE final_decision
+                            END,
+                            matched_reason = CASE
+                                WHEN u.t_status = 'NG' THEN u.m_reason
+                                WHEN drop_stage = 'TYPE' THEN NULL
+                                ELSE matched_reason
+                            END
+                        FROM _tmp_type_updates u
+                        WHERE metadata_records.id = u.id;
+                    """)
+                finally:
+                    self.conn.unregister("_tmp_type_updates")
 
         total = len(records)
         return {"total": total, "passed": total - disc_cnt, "discarded": disc_cnt}
@@ -1468,6 +2271,48 @@ class DuckDBManager:
 
         stats.extend(sorted(type_map.values(), key=lambda x: x["count"], reverse=True))
         return stats
+
+    def get_type_unique_summary(self, ng_types: Optional[List[str]] = None) -> Dict[str, int]:
+        """
+        複数 rdf:type を持つ資料の二重計上を排した、ユニーク資料件数ベースの Type 除外サマリーを高速算出。
+        """
+        with self._lock:
+            total_records = self.get_record_count()
+            if total_records == 0:
+                return {"total_records": 0, "excluded_records": 0, "remaining_records": 0}
+
+            ng_set = {str(t).strip() for t in (ng_types or []) if t and str(t).strip()}
+            if not ng_set:
+                return {"total_records": total_records, "excluded_records": 0, "remaining_records": total_records}
+
+            include_empty = "（未定義 / 種別なし）" in ng_set
+            ng_non_empty = [t for t in ng_set if t != "（未定義 / 種別なし）"]
+
+            conds = []
+            params = []
+            if include_empty:
+                conds.append("(type_list IS NULL OR len(type_list) = 0)")
+            if ng_non_empty:
+                conds.append("""
+                    EXISTS (
+                        SELECT 1 FROM unnest(metadata_records.type_list) AS t(val)
+                        WHERE list_contains(?::VARCHAR[], t.val)
+                           OR list_contains(?::VARCHAR[], split_part(split_part(t.val, '/', -1), '#', -1))
+                    )
+                """)
+                params.extend([ng_non_empty, ng_non_empty])
+
+            where_sql = " OR ".join(conds)
+            excluded = self.conn.execute(
+                f"SELECT COUNT(*) FROM metadata_records WHERE {where_sql};",
+                params
+            ).fetchone()[0]
+
+        return {
+            "total_records": int(total_records),
+            "excluded_records": int(excluded),
+            "remaining_records": int(max(0, total_records - excluded)),
+        }
 
     def query_records_by_type(
         self,
@@ -1687,6 +2532,8 @@ class DuckDBManager:
                 coalesce(review_reasons, primary_reason, matched_reason, '未判定') AS decision_reason,
                 type_status,
                 type_reason,
+                facet_status,
+                facet_reason,
                 about_status,
                 about_reason,
                 ngram_status,
@@ -1738,18 +2585,18 @@ class DuckDBManager:
         type_disc = type_disc_row[0] if type_disc_row else 0
         type_passed = total - type_disc
 
-        # Rule (About/Ngram) 判定数
+        # Rule (Facet/About/Ngram) 判定数
         rule_ok_row = self.conn.execute("""
             SELECT COUNT(*) FROM metadata_records 
             WHERE (type_status IS NULL OR type_status != 'NG') 
-              AND (adopted_stage IN ('RULE_ABOUT', 'RULE_NGRAM') OR matched_reason LIKE '[ルール合格]%');
+              AND (adopted_stage IN ('RULE_FACET', 'RULE_ABOUT', 'RULE_NGRAM') OR matched_reason LIKE '[ルール合格]%');
         """).fetchone()
         rule_ok = rule_ok_row[0] if rule_ok_row else 0
 
         rule_ng_row = self.conn.execute("""
             SELECT COUNT(*) FROM metadata_records 
             WHERE (type_status IS NULL OR type_status != 'NG') 
-              AND drop_stage IN ('RULE_ABOUT', 'RULE_NGRAM');
+              AND drop_stage IN ('RULE_FACET', 'RULE_ABOUT', 'RULE_NGRAM');
         """).fetchone()
         rule_ng = rule_ng_row[0] if rule_ng_row else 0
 
@@ -1789,7 +2636,7 @@ class DuckDBManager:
         """).fetchone()
         final_adopted = final_ad_row[0] if final_ad_row else 0
 
-        # Step 2-B / 2-C 個別通過推定
+        # Step 2-B / 2-C / 2-D 個別通過推定
         about_disc_row = self.conn.execute("""
             SELECT COUNT(*) FROM metadata_records 
             WHERE (type_status IS NULL OR type_status != 'NG') 
@@ -1805,7 +2652,16 @@ class DuckDBManager:
               AND (ngram_status = 'NG' OR drop_stage = 'RULE_NGRAM');
         """).fetchone()
         ngram_disc = ngram_disc_row[0] if ngram_disc_row else 0
-        step2c_survivors = max(0, step2b_survivors - ngram_disc)
+
+        facet_disc_row = self.conn.execute("""
+            SELECT COUNT(*) FROM metadata_records 
+            WHERE (type_status IS NULL OR type_status != 'NG') 
+              AND (about_status IS NULL OR about_status != 'NG')
+              AND (ngram_status IS NULL OR ngram_status != 'NG')
+              AND (facet_status = 'NG' OR drop_stage = 'RULE_FACET');
+        """).fetchone()
+        facet_disc = facet_disc_row[0] if facet_disc_row else 0
+        step2c_survivors = max(0, step2b_survivors - ngram_disc - facet_disc)
 
         # 除外理由上位ランキング
         top_drop_rows = self.conn.execute("""
@@ -1874,7 +2730,7 @@ class DuckDBManager:
         if stage == 'type':
             where_clause = "type_status IS NULL OR type_status != 'NG'"
         elif stage == 'rule_ok':
-            where_clause = "(type_status IS NULL OR type_status != 'NG') AND (adopted_stage IN ('RULE_ABOUT', 'RULE_NGRAM') OR matched_reason LIKE '[ルール合格]%')"
+            where_clause = "(type_status IS NULL OR type_status != 'NG') AND (adopted_stage IN ('RULE_FACET', 'RULE_ABOUT', 'RULE_NGRAM') OR matched_reason LIKE '[ルール合格]%')"
         elif stage == 'rule_grey':
             where_clause = "(type_status IS NULL OR type_status != 'NG') AND final_decision = 'GREY'"
         elif stage in ('verified', 'final_adopted'):

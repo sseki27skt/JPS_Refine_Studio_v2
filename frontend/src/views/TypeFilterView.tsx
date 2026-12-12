@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TypeStatsItem } from '../types/api';
+import { TypeStatsItem, JobProgress } from '../types/api';
 import { api } from '../api/client';
 import { RuleImpactDrawer } from '../components/RuleImpactDrawer';
 import { 
@@ -11,12 +11,15 @@ import {
   CheckSquare, 
   Square, 
   AlertCircle,
+  CheckCircle2,
   HelpCircle,
-  Layers
+  Layers,
+  Loader2
 } from 'lucide-react';
 
 interface TypeFilterViewProps {
   workspaceId: string;
+  activeJob?: JobProgress | null;
   onJobStarted?: (jobId: string) => void;
 }
 
@@ -24,15 +27,20 @@ const getTypeKey = (item: TypeStatsItem): string => {
   return item.type_uri || item.full_uri || item.short_label || '';
 };
 
-export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJobStarted }) => {
+export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, activeJob, onJobStarted }) => {
   const [stats, setStats] = useState<TypeStatsItem[]>([]);
+  const [summary, setSummary] = useState<{ total_records: number; excluded_records: number; remaining_records: number } | null>(null);
   const [excludedTypes, setExcludedTypes] = useState<string[]>([]);
   const [originalExcluded, setOriginalExcluded] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [applying, setApplying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [displayMode, setDisplayMode] = useState<'all' | 'undecided' | 'excluded_only'>('all');
+
+  const isJobRunning = !!activeJob && (activeJob.status === 'RUNNING' || activeJob.status === 'PENDING');
 
   // インパクトドロワー用
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -45,6 +53,7 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
       setError(null);
       const res = await api.getTypeRules(workspaceId);
       setStats(res.stats || []);
+      setSummary(res.summary || null);
       setExcludedTypes(res.rules?.NG || []);
       setOriginalExcluded(res.rules?.NG || []);
     } catch (err: any) {
@@ -57,6 +66,24 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
   useEffect(() => {
     loadData();
   }, [workspaceId]);
+
+  // 除外種別の変更時にユニーク資料件数ベースの正確なサマリーをリアルタイム再計算（二重計上防止）
+  useEffect(() => {
+    if (loading) return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await api.getTypeSummary(workspaceId, excludedTypes);
+        if (!cancelled) setSummary(res);
+      } catch {
+        // フォールバックはそのまま維持
+      }
+    }, 150);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [excludedTypes, loading, workspaceId]);
 
   const hasChanges = JSON.stringify(excludedTypes.slice().sort()) !== JSON.stringify(originalExcluded.slice().sort());
 
@@ -83,8 +110,10 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
     try {
       setSaving(true);
       setError(null);
+      setNotice(null);
       await api.saveTypeRules(workspaceId, excludedTypes, []);
       setOriginalExcluded(excludedTypes);
+      setNotice(`Type除外ルール（${excludedTypes.length}種別）を保存しました。データベースへ反映するには「全ルールを一括適用」を実行してください。`);
     } catch (err: any) {
       setError(err.message || 'ルールの保存に失敗しました');
     } finally {
@@ -94,12 +123,13 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
 
   const handleApplyRules = async () => {
     try {
+      setApplying(true);
+      setError(null);
+      setNotice(null);
       if (hasChanges) {
         await api.saveTypeRules(workspaceId, excludedTypes, []);
         setOriginalExcluded(excludedTypes);
       }
-      setApplying(true);
-      setError(null);
       const res = await api.applyRules(workspaceId);
       if (res?.job_id && onJobStarted) {
         onJobStarted(res.job_id);
@@ -119,6 +149,9 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
   };
 
   const filteredStats = stats.filter(s => {
+    const isEx = isItemExcluded(s);
+    if (displayMode === 'undecided' && isEx) return false;
+    if (displayMode === 'excluded_only' && !isEx) return false;
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
     const key = getTypeKey(s).toLowerCase();
@@ -126,10 +159,13 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
     return label.includes(q) || key.includes(q);
   });
 
-  const totalRecords = stats.reduce((acc, curr) => acc + curr.count, 0);
-  const totalExcludedCount = stats
-    .filter(s => isItemExcluded(s))
-    .reduce((acc, curr) => acc + curr.count, 0);
+  const totalRecords = summary ? summary.total_records : stats.reduce((acc, curr) => acc + curr.count, 0);
+  const totalExcludedCount = summary
+    ? summary.excluded_records
+    : stats.filter(s => isItemExcluded(s)).reduce((acc, curr) => acc + curr.count, 0);
+  const remainingRecords = summary
+    ? summary.remaining_records
+    : Math.max(0, totalRecords - totalExcludedCount);
 
   return (
     <div className="space-y-6">
@@ -162,14 +198,29 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
           </button>
           <button
             onClick={handleApplyRules}
-            disabled={applying}
+            disabled={applying || isJobRunning}
             className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
           >
-            <Play className="w-4 h-4 mr-2" />
-            {applying ? '適用開始...' : '全ルールを一括適用'}
+            {applying || isJobRunning ? (
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+            ) : (
+              <Play className="w-4 h-4 mr-2" />
+            )}
+            {applying
+              ? '適用開始...'
+              : isJobRunning
+              ? `適用実行中 (${Math.round(activeJob?.percentage || 0)}%)`
+              : '全ルールを一括適用'}
           </button>
         </div>
       </div>
+
+      {notice && (
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center space-x-2 text-emerald-800 text-sm">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-600" />
+          <span>{notice}</span>
+        </div>
+      )}
 
       {error && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-center space-x-2 text-red-700 text-sm">
@@ -211,10 +262,10 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
             <div className="text-xs text-slate-500 font-medium">除外後の推定残存比率</div>
             <div className="text-xl font-bold text-slate-800">
               {totalRecords > 0 
-                ? `${Math.round(((totalRecords - totalExcludedCount) / totalRecords) * 100)}%` 
+                ? `${Math.round((remainingRecords / totalRecords) * 100)}%` 
                 : '0%'}
               <span className="text-xs text-slate-400 ml-2 font-normal">
-                ({(totalRecords - totalExcludedCount).toLocaleString()} / {totalRecords.toLocaleString()} 件)
+                ({remainingRecords.toLocaleString()} / {totalRecords.toLocaleString()} 件)
               </span>
             </div>
           </div>
@@ -225,15 +276,38 @@ export const TypeFilterView: React.FC<TypeFilterViewProps> = ({ workspaceId, onJ
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         {/* テーブルツールバー */}
         <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="種別ラベルまたはURIを検索..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+          <div className="flex items-center flex-wrap gap-3">
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="種別ラベルまたはURIを検索..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div className="inline-flex items-center rounded-lg border border-slate-300 bg-white overflow-hidden text-xs">
+              {([
+                { id: 'all', label: `すべて (${stats.length})` },
+                { id: 'undecided', label: `未検討のみ (${stats.filter(s => !isItemExcluded(s)).length})` },
+                { id: 'excluded_only', label: `除外済みのみ (${stats.filter(s => isItemExcluded(s)).length})` },
+              ] as const).map((opt, idx) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setDisplayMode(opt.id)}
+                  className={`px-2.5 py-1.5 font-medium transition-colors ${idx > 0 ? 'border-l border-slate-200' : ''} ${
+                    displayMode === opt.id
+                      ? 'bg-slate-800 text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="flex items-center space-x-2 text-xs text-slate-500">
             <span>表示件数: {filteredStats.length} / {stats.length} 件</span>

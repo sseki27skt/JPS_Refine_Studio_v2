@@ -11,6 +11,7 @@ from typing import Dict, Any, Optional, List
 
 from .workspace_service import workspace_service
 from ..modules.duckdb_manager import DuckDBManager
+from ..modules.ndc_utils import resolve_about_labels_map
 from ..modules.sparql_collector import get_acquisition_manifest
 from ..schemas.record import PaginatedRecordsResponse, RecordItem, ReviewMetrics, FacetsResponse
 
@@ -124,7 +125,15 @@ class RecordService:
             )
 
         total_pages = math.ceil(total / page_size) if total > 0 else 0
-        items = [RecordItem(**r) for r in raw_records]
+        page_abouts = [
+            a for r in raw_records for a in (r.get("about_list") or []) if a
+        ]
+        labels_map = resolve_about_labels_map(page_abouts, prefetch=True, timeout=5.0)
+        items = []
+        for r in raw_records:
+            rec_abouts = r.get("about_list") or []
+            rec_labels = {a: labels_map[a] for a in rec_abouts if a in labels_map}
+            items.append(RecordItem(**r, about_labels=rec_labels))
         return PaginatedRecordsResponse(
             total=total,
             page=page,

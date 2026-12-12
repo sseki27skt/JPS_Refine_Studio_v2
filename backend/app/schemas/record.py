@@ -11,6 +11,7 @@ class RecordItem(BaseModel):
     title: str
     description: str = ""
     about_list: List[str] = []
+    about_labels: Dict[str, str] = {}
     type_list: List[str] = []
     provider: Optional[str] = ""
     published_year: Optional[int] = None
@@ -27,6 +28,8 @@ class RecordItem(BaseModel):
     reasons: Optional[str] = ""
     type_status: Optional[str] = None
     type_reason: Optional[str] = None
+    facet_status: Optional[str] = None
+    facet_reason: Optional[str] = None
     about_status: Optional[str] = None
     about_reason: Optional[str] = None
     ngram_status: Optional[str] = None
