@@ -1,1 +1,6872 @@
-{}
+{
+  "YT28": {
+    "status": 200,
+    "code": "YT28",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YT28",
+    "labels": [
+      "点字楽譜--国内"
+    ],
+    "display_label": "点字楽譜--国内",
+    "source": "jps_ndlc"
+  },
+  "HM175": {
+    "status": 200,
+    "code": "HM175",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM175",
+    "labels": [
+      "仏教--各宗--禅宗--歴史・伝記--日本"
+    ],
+    "display_label": "仏教--各宗--禅宗--歴史・伝記--日本",
+    "source": "jps_ndlc"
+  },
+  "Y88": {
+    "status": 200,
+    "code": "Y88",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y88",
+    "labels": [
+      "簡易整理資料--実務書，娯楽書"
+    ],
+    "display_label": "簡易整理資料--実務書，娯楽書",
+    "source": "jps_ndlc"
+  },
+  "KD268": {
+    "status": 200,
+    "code": "KD268",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD268",
+    "labels": [
+      "フラメンコ",
+      "リュート",
+      "ギター",
+      "ギタリスト",
+      "ハープ",
+      "バンジョー",
+      "マンドリン",
+      "ウクレレ",
+      "弦楽器",
+      "エレキギター",
+      "バラライカ",
+      "エレクトリックベース"
+    ],
+    "display_label": "フラメンコ, リュート, ギター"
+  },
+  "UP65": {
+    "status": 200,
+    "code": "UP65",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP65",
+    "labels": [
+      "各種の書誌--学位論文目録--学位論文要旨集"
+    ],
+    "display_label": "各種の書誌--学位論文目録--学位論文要旨集",
+    "source": "jps_ndlc"
+  },
+  "KD841": {
+    "status": 200,
+    "code": "KD841",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD841",
+    "labels": [
+      "アニメソング",
+      "都々逸",
+      "流行歌",
+      "作詞法",
+      "替歌",
+      "歌手",
+      "よしこの節",
+      "シャンソン",
+      "俗曲",
+      "カラオケ",
+      "演歌",
+      "フォークソング"
+    ],
+    "display_label": "アニメソング, 都々逸, 流行歌"
+  },
+  "KD262": {
+    "status": 200,
+    "code": "KD262",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD262",
+    "labels": [
+      "ピアニスト",
+      "鍵盤楽器",
+      "ハープシコード",
+      "クラビコード",
+      "ピアノ",
+      "ピアノソナタ",
+      "ダルシマー"
+    ],
+    "display_label": "ピアニスト, 鍵盤楽器, ハープシコード"
+  },
+  "YM381": {
+    "status": 200,
+    "code": "YM381",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM381",
+    "labels": [
+      "民謡集，国民音楽--歌謡曲，流行歌，シャンソン，ジャズソング"
+    ],
+    "display_label": "民謡集，国民音楽--歌謡曲，流行歌，シャンソン，ジャズソング",
+    "source": "jps_ndlc"
+  },
+  "YU81": {
+    "status": 200,
+    "code": "YU81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU81",
+    "labels": [
+      "組み合わせ資料--児童書・国際子ども図書館用組み合わせ資料"
+    ],
+    "display_label": "組み合わせ資料--児童書・国際子ども図書館用組み合わせ資料",
+    "source": "jps_ndlc"
+  },
+  "YM331": {
+    "status": 200,
+    "code": "YM331",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM331",
+    "labels": [
+      "民謡集，国民音楽--世界"
+    ],
+    "display_label": "民謡集，国民音楽--世界",
+    "source": "jps_ndlc"
+  },
+  "Y3": {
+    "status": 200,
+    "code": "Y3",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y3",
+    "labels": [
+      "児童図書--伝記"
+    ],
+    "display_label": "児童図書--伝記",
+    "source": "jps_ndlc"
+  },
+  "KD953": {
+    "status": 200,
+    "code": "KD953",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD953",
+    "labels": [
+      "英語 (将棋用)",
+      "将棋"
+    ],
+    "display_label": "英語 (将棋用), 将棋"
+  },
+  "KD2": {
+    "status": 200,
+    "code": "KD2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD2",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--辞典・便覧類"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--辞典・便覧類",
+    "source": "jps_ndlc"
+  },
+  "Y84": {
+    "status": 200,
+    "code": "Y84",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y84",
+    "labels": [
+      "家庭書・娯楽書--読物・漫画・雑著"
+    ],
+    "display_label": "家庭書・娯楽書--読物・漫画・雑著",
+    "source": "jps_ndlc"
+  },
+  "KD191": {
+    "status": 200,
+    "code": "KD191",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD191",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--洋楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--洋楽",
+    "source": "jps_ndlc"
+  },
+  "KD319": {
+    "status": 200,
+    "code": "KD319",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD319",
+    "labels": [
+      "盆踊歌",
+      "県歌",
+      "アイヌ音楽",
+      "唱歌"
+    ],
+    "display_label": "盆踊歌, 県歌, アイヌ音楽"
+  },
+  "YM11": {
+    "status": 200,
+    "code": "YM11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM11",
+    "labels": [
+      "楽譜--器楽"
+    ],
+    "display_label": "楽譜--器楽",
+    "source": "jps_ndlc"
+  },
+  "KD27": {
+    "status": 200,
+    "code": "KD27",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD27",
+    "labels": [
+      "散楽",
+      "平曲",
+      "風俗歌",
+      "今様歌",
+      "幸若舞",
+      "宴曲",
+      "延年",
+      "猿楽",
+      "白拍子",
+      "琵琶法師",
+      "仏教音楽",
+      "田楽",
+      "声明",
+      "和讃"
+    ],
+    "display_label": "散楽, 平曲, 風俗歌"
+  },
+  "KD111": {
+    "status": 200,
+    "code": "KD111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD111",
+    "labels": [
+      "ドイツ語 (音楽用)",
+      "音楽",
+      "音楽産業",
+      "音楽配信",
+      "音風景",
+      "日本語 (音楽用)",
+      "英語 (音楽用)"
+    ],
+    "display_label": "ドイツ語 (音楽用), 音楽, 音楽産業"
+  },
+  "YM333": {
+    "status": 200,
+    "code": "YM333",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM333",
+    "labels": [
+      "民謡集，国民音楽--日本"
+    ],
+    "display_label": "民謡集，国民音楽--日本",
+    "source": "jps_ndlc"
+  },
+  "YM511": {
+    "status": 200,
+    "code": "YM511",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM511",
+    "labels": [
+      "楽譜--邦楽"
+    ],
+    "display_label": "楽譜--邦楽",
+    "source": "jps_ndlc"
+  },
+  "Y457": {
+    "status": 200,
+    "code": "Y457",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y457",
+    "labels": [
+      "高等学校--芸術"
+    ],
+    "display_label": "高等学校--芸術",
+    "source": "jps_ndlc"
+  },
+  "Y93": {
+    "status": 200,
+    "code": "Y93",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y93",
+    "labels": [
+      "簡易整理資料--小冊子"
+    ],
+    "display_label": "簡易整理資料--小冊子",
+    "source": "jps_ndlc"
+  },
+  "KD137": {
+    "status": 200,
+    "code": "KD137",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD137",
+    "labels": [
+      "音楽学校",
+      "音楽教育",
+      "リトミック"
+    ],
+    "display_label": "音楽学校, 音楽教育, リトミック"
+  },
+  "HM11": {
+    "status": 200,
+    "code": "HM11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM11",
+    "labels": [
+      "仏教とキリスト教",
+      "仏教",
+      "世俗化",
+      "仏教と社会問題"
+    ],
+    "display_label": "仏教とキリスト教, 仏教, 世俗化"
+  },
+  "KD24": {
+    "status": 200,
+    "code": "KD24",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD24",
+    "labels": [
+      "早池峰神楽",
+      "篳篥",
+      "神楽歌",
+      "舞楽",
+      "雅楽 (日本)",
+      "神楽",
+      "催馬楽"
+    ],
+    "display_label": "早池峰神楽, 篳篥, 神楽歌"
+  },
+  "YM13": {
+    "status": 200,
+    "code": "YM13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM13",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--オルガン（パイプ・オルガン）"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--オルガン（パイプ・オルガン）",
+    "source": "jps_ndlc"
+  },
+  "YM2": {
+    "status": 200,
+    "code": "YM2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM2",
+    "labels": [
+      "楽譜--レコード目録"
+    ],
+    "display_label": "楽譜--レコード目録",
+    "source": "jps_ndlc"
+  },
+  "Y6": {
+    "status": 200,
+    "code": "Y6",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y6",
+    "labels": [
+      "児童図書--美術・音楽・映画"
+    ],
+    "display_label": "児童図書--美術・音楽・映画",
+    "source": "jps_ndlc"
+  },
+  "Y94": {
+    "status": 200,
+    "code": "Y94",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y94",
+    "labels": [
+      "簡易整理資料--その他"
+    ],
+    "display_label": "簡易整理資料--その他",
+    "source": "jps_ndlc"
+  },
+  "YM281": {
+    "status": 200,
+    "code": "YM281",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM281",
+    "labels": [
+      "楽譜--器楽--合奏--軽音楽"
+    ],
+    "display_label": "楽譜--器楽--合奏--軽音楽",
+    "source": "jps_ndlc"
+  },
+  "KD147": {
+    "status": 200,
+    "code": "KD147",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD147",
+    "labels": [
+      "音楽コンクール",
+      "現代音楽"
+    ],
+    "display_label": "音楽コンクール, 現代音楽"
+  },
+  "Y77": {
+    "status": 200,
+    "code": "Y77",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y77",
+    "labels": [
+      "家庭書・娯楽書--スポーツ・旅行"
+    ],
+    "display_label": "家庭書・娯楽書--スポーツ・旅行",
+    "source": "jps_ndlc"
+  },
+  "KD171": {
+    "status": 200,
+    "code": "KD171",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD171",
+    "labels": [
+      "琵琶歌",
+      "琵琶",
+      "一弦琴",
+      "箏曲",
+      "尺八",
+      "二弦琴",
+      "月琴",
+      "大正琴"
+    ],
+    "display_label": "琵琶歌, 琵琶, 一弦琴"
+  },
+  "YM321": {
+    "status": 200,
+    "code": "YM321",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM321",
+    "labels": [
+      "楽譜--声楽--独唱"
+    ],
+    "display_label": "楽譜--声楽--独唱",
+    "source": "jps_ndlc"
+  },
+  "Y61": {
+    "status": 200,
+    "code": "Y61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y61",
+    "labels": [
+      "学校要覧・卒業者名簿・同窓会名簿--日本"
+    ],
+    "display_label": "学校要覧・卒業者名簿・同窓会名簿--日本",
+    "source": "jps_ndlc"
+  },
+  "KD157": {
+    "status": 200,
+    "code": "KD157",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD157",
+    "labels": [
+      "和楽器",
+      "鐘",
+      "胡琴",
+      "太鼓",
+      "笛",
+      "三板",
+      "鰐口",
+      "篳篥",
+      "篠笛",
+      "鼓",
+      "管楽器",
+      "鈴",
+      "箏"
+    ],
+    "display_label": "和楽器, 鐘, 胡琴"
+  },
+  "HM115": {
+    "status": 200,
+    "code": "HM115",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM115",
+    "labels": [
+      "御詠歌",
+      "仏教音楽",
+      "声明",
+      "和讃"
+    ],
+    "display_label": "御詠歌, 仏教音楽, 声明"
+  },
+  "YM392": {
+    "status": 200,
+    "code": "YM392",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM392",
+    "labels": [
+      "楽譜--声楽--劇音楽--オペラ"
+    ],
+    "display_label": "楽譜--声楽--劇音楽--オペラ",
+    "source": "jps_ndlc"
+  },
+  "YM54": {
+    "status": 200,
+    "code": "YM54",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM54",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--撥弦楽器--ギター"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--撥弦楽器--ギター",
+    "source": "jps_ndlc"
+  },
+  "YM15": {
+    "status": 200,
+    "code": "YM15",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM15",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）",
+    "source": "jps_ndlc"
+  },
+  "KD949": {
+    "status": 200,
+    "code": "KD949",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD949",
+    "labels": [
+      "囲碁"
+    ],
+    "display_label": "囲碁"
+  },
+  "US15": {
+    "status": 200,
+    "code": "US15",
+    "uri": "http://id.ndl.go.jp/class/ndlc/US15",
+    "labels": [
+      "記念論文集",
+      "論文集"
+    ],
+    "display_label": "記念論文集, 論文集"
+  },
+  "US41": {
+    "status": 200,
+    "code": "US41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/US41",
+    "labels": [
+      "雑著--和書"
+    ],
+    "display_label": "雑著--和書",
+    "source": "jps_ndlc"
+  },
+  "YM16": {
+    "status": 200,
+    "code": "YM16",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM16",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）--ピアノ独奏"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）--ピアノ独奏",
+    "source": "jps_ndlc"
+  },
+  "UM57": {
+    "status": 200,
+    "code": "UM57",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UM57",
+    "labels": [
+      "蔵書票",
+      "蔵書印",
+      "しおり"
+    ],
+    "display_label": "蔵書票, 蔵書印, しおり"
+  },
+  "K16": {
+    "status": 200,
+    "code": "K16",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K16",
+    "labels": [
+      "美術図録--中型"
+    ],
+    "display_label": "美術図録--中型",
+    "source": "jps_ndlc"
+  },
+  "YU21": {
+    "status": 200,
+    "code": "YU21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU21",
+    "labels": [
+      "逐次刊行物--大活字誌--音楽CD"
+    ],
+    "display_label": "逐次刊行物--大活字誌--音楽CD",
+    "source": "jps_ndlc"
+  },
+  "KD151": {
+    "status": 200,
+    "code": "KD151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD151",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本",
+    "source": "jps_ndlc"
+  },
+  "YU7": {
+    "status": 200,
+    "code": "YU7",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU7",
+    "labels": [
+      "逐次刊行物--大活字誌--CD-ROM"
+    ],
+    "display_label": "逐次刊行物--大活字誌--CD-ROM",
+    "source": "jps_ndlc"
+  },
+  "YM311": {
+    "status": 200,
+    "code": "YM311",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM311",
+    "labels": [
+      "楽譜--声楽"
+    ],
+    "display_label": "楽譜--声楽",
+    "source": "jps_ndlc"
+  },
+  "KD286": {
+    "status": 200,
+    "code": "KD286",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD286",
+    "labels": [
+      "タンゴ",
+      "環境音楽",
+      "ポピュラー音楽",
+      "ロック音楽",
+      "ジャズ",
+      "カントリーミュージック",
+      "パンクロック",
+      "ヘヴィメタル",
+      "ギタリスト",
+      "プログレッシブロック",
+      "バンド (音楽)",
+      "ロックフェスティバル",
+      "グループサウンズ",
+      "映画音楽",
+      "ゲームミュージック",
+      "ダンス音楽",
+      "ハワイアン",
+      "ブラックミュージック",
+      "ディスクジョッキー",
+      "ラップ (音楽)",
+      "ブルース",
+      "ボサノバ",
+      "ソウルミュージック",
+      "リズムアンドブルース",
+      "レゲエ"
+    ],
+    "display_label": "タンゴ, 環境音楽, ポピュラー音楽"
+  },
+  "Y76": {
+    "status": 200,
+    "code": "Y76",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y76",
+    "labels": [
+      "家庭書・娯楽書--家庭教育・作法・言語生活"
+    ],
+    "display_label": "家庭書・娯楽書--家庭教育・作法・言語生活",
+    "source": "jps_ndlc"
+  },
+  "Y121": {
+    "status": 200,
+    "code": "Y121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y121",
+    "labels": [
+      "官庁資料（簡易整理資料）--日本--都道府県"
+    ],
+    "display_label": "官庁資料（簡易整理資料）--日本--都道府県",
+    "source": "jps_ndlc"
+  },
+  "Y994": {
+    "status": 200,
+    "code": "Y994",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y994",
+    "labels": [
+      "その他--別置措置和資料"
+    ],
+    "display_label": "その他--別置措置和資料",
+    "source": "jps_ndlc"
+  },
+  "KD233": {
+    "status": 200,
+    "code": "KD233",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD233",
+    "labels": [
+      "ヨーロッパ--ドイツ・オーストリア"
+    ],
+    "display_label": "ヨーロッパ--ドイツ・オーストリア",
+    "source": "jps_ndlc"
+  },
+  "US21": {
+    "status": 200,
+    "code": "US21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/US21",
+    "labels": [
+      "個人全集--和書"
+    ],
+    "display_label": "個人全集--和書",
+    "source": "jps_ndlc"
+  },
+  "Y251": {
+    "status": 200,
+    "code": "Y251",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y251",
+    "labels": [
+      "簡易整理資料--モノグラフシリーズ"
+    ],
+    "display_label": "簡易整理資料--モノグラフシリーズ",
+    "source": "jps_ndlc"
+  },
+  "KD153": {
+    "status": 200,
+    "code": "KD153",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD153",
+    "labels": [
+      "祭囃子",
+      "音楽 (日本)",
+      "音曲"
+    ],
+    "display_label": "祭囃子, 音楽 (日本), 音曲"
+  },
+  "KD1": {
+    "status": 200,
+    "code": "KD1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD1",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--書誌"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--書誌",
+    "source": "jps_ndlc"
+  },
+  "K81": {
+    "status": 200,
+    "code": "K81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K81",
+    "labels": [
+      "美術 (日本)",
+      "芸術 (日本)"
+    ],
+    "display_label": "美術 (日本), 芸術 (日本)"
+  },
+  "YM379": {
+    "status": 200,
+    "code": "YM379",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM379",
+    "labels": [
+      "民謡集，国民音楽--唱歌，童謡"
+    ],
+    "display_label": "民謡集，国民音楽--唱歌，童謡",
+    "source": "jps_ndlc"
+  },
+  "KD122": {
+    "status": 200,
+    "code": "KD122",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD122",
+    "labels": [
+      "音階",
+      "ソルフェージュ",
+      "音感",
+      "絶対音感",
+      "楽典",
+      "楽譜",
+      "記譜法",
+      "装飾音",
+      "点字楽譜",
+      "点字記譜法"
+    ],
+    "display_label": "音階, ソルフェージュ, 音感"
+  },
+  "KD915": {
+    "status": 200,
+    "code": "KD915",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD915",
+    "labels": [
+      "茶人"
+    ],
+    "display_label": "茶人"
+  },
+  "Y78": {
+    "status": 200,
+    "code": "Y78",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y78",
+    "labels": [
+      "家庭書・娯楽書--趣味・娯楽"
+    ],
+    "display_label": "家庭書・娯楽書--趣味・娯楽",
+    "source": "jps_ndlc"
+  },
+  "Y95": {
+    "status": 200,
+    "code": "Y95",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y95",
+    "labels": [
+      "簡易整理資料--一時的利用価値のみを有すると認められる資料"
+    ],
+    "display_label": "簡易整理資料--一時的利用価値のみを有すると認められる資料",
+    "source": "jps_ndlc"
+  },
+  "Y111": {
+    "status": 200,
+    "code": "Y111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y111",
+    "labels": [
+      "官庁資料（簡易整理資料）--日本--中央官庁"
+    ],
+    "display_label": "官庁資料（簡易整理資料）--日本--中央官庁",
+    "source": "jps_ndlc"
+  },
+  "YU51": {
+    "status": 200,
+    "code": "YU51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU51",
+    "labels": [
+      "簡易整理資料--音楽CD"
+    ],
+    "display_label": "簡易整理資料--音楽CD",
+    "source": "jps_ndlc"
+  },
+  "US1": {
+    "status": 200,
+    "code": "US1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/US1",
+    "labels": [
+      "叢書・全集--和書"
+    ],
+    "display_label": "叢書・全集--和書",
+    "source": "jps_ndlc"
+  },
+  "KD141": {
+    "status": 200,
+    "code": "KD141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD141",
+    "labels": [
+      "作曲家",
+      "音楽家",
+      "音楽祭",
+      "指揮者",
+      "民俗音楽",
+      "音楽 (西洋)",
+      "音楽会",
+      "民族音楽"
+    ],
+    "display_label": "作曲家, 音楽家, 音楽祭"
+  },
+  "KD289": {
+    "status": 200,
+    "code": "KD289",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD289",
+    "labels": [
+      "ミュージックコンクレート",
+      "電子楽器",
+      "電子音楽",
+      "デスクトップミュージック",
+      "キーボード (電子楽器)",
+      "電気楽器",
+      "シンセサイザー"
+    ],
+    "display_label": "ミュージックコンクレート, 電子楽器, 電子音楽"
+  },
+  "YT19": {
+    "status": 200,
+    "code": "YT19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YT19",
+    "labels": [
+      "点字図書--音楽・舞踊・演劇・娯楽"
+    ],
+    "display_label": "点字図書--音楽・舞踊・演劇・娯楽",
+    "source": "jps_ndlc"
+  },
+  "A112": {
+    "status": 200,
+    "code": "A112",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A112",
+    "labels": [
+      "法律・行政--辞典・便覧類"
+    ],
+    "display_label": "法律・行政--辞典・便覧類",
+    "source": "jps_ndlc"
+  },
+  "A141": {
+    "status": 200,
+    "code": "A141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A141",
+    "labels": [
+      "法律・行政--法制史"
+    ],
+    "display_label": "法律・行政--法制史",
+    "source": "jps_ndlc"
+  },
+  "A21": {
+    "status": 200,
+    "code": "A21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A21",
+    "labels": [
+      "政治--政治思想・政治思想史"
+    ],
+    "display_label": "政治--政治思想・政治思想史",
+    "source": "jps_ndlc"
+  },
+  "A811": {
+    "status": 200,
+    "code": "A811",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A811",
+    "labels": [
+      "法律・行政--民法"
+    ],
+    "display_label": "法律・行政--民法",
+    "source": "jps_ndlc"
+  },
+  "A841": {
+    "status": 200,
+    "code": "A841",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A841",
+    "labels": [
+      "法律・行政--民法--身分法"
+    ],
+    "display_label": "法律・行政--民法--身分法",
+    "source": "jps_ndlc"
+  },
+  "DC781": {
+    "status": 200,
+    "code": "DC781",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DC781",
+    "labels": [
+      "人口--人口問題--家族計画"
+    ],
+    "display_label": "人口--人口問題--家族計画",
+    "source": "jps_ndlc"
+  },
+  "DF241": {
+    "status": 200,
+    "code": "DF241",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DF241",
+    "labels": [
+      "貨幣・金融・保険--金融機関，銀行--中国"
+    ],
+    "display_label": "貨幣・金融・保険--金融機関，銀行--中国",
+    "source": "jps_ndlc"
+  },
+  "DH22": {
+    "status": 200,
+    "code": "DH22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DH22",
+    "labels": [
+      "企業・経営--会社誌--日本"
+    ],
+    "display_label": "企業・経営--会社誌--日本",
+    "source": "jps_ndlc"
+  },
+  "DH465": {
+    "status": 200,
+    "code": "DH465",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DH465",
+    "labels": [
+      "企業・経営--経営管理--マーケティング（営業管理）--商店経営，商店--卸売業，問屋"
+    ],
+    "display_label": "企業・経営--経営管理--マーケティング（営業管理）--商店経営，商店--卸売業，問屋",
+    "source": "jps_ndlc"
+  },
+  "DK411": {
+    "status": 200,
+    "code": "DK411",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DK411",
+    "labels": [
+      "運輸・通信--情報産業"
+    ],
+    "display_label": "運輸・通信--情報産業",
+    "source": "jps_ndlc"
+  },
+  "DK53": {
+    "status": 200,
+    "code": "DK53",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DK53",
+    "labels": [
+      "陸上運送--鉄道運送--日本"
+    ],
+    "display_label": "陸上運送--鉄道運送--日本",
+    "source": "jps_ndlc"
+  },
+  "DL438": {
+    "status": 200,
+    "code": "DL438",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DL438",
+    "labels": [
+      "鉱業・エネルギー産業・工業--工業--機械工業--輸送用機械・器具--自動車"
+    ],
+    "display_label": "鉱業・エネルギー産業・工業--工業--機械工業--輸送用機械・器具--自動車",
+    "source": "jps_ndlc"
+  },
+  "EB51": {
+    "status": 200,
+    "code": "EB51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/EB51",
+    "labels": [
+      "社会思想--近代および現代社会思想--社会主義（広義）--マルクス主義・共産主義"
+    ],
+    "display_label": "社会思想--近代および現代社会思想--社会主義（広義）--マルクス主義・共産主義",
+    "source": "jps_ndlc"
+  },
+  "EC225": {
+    "status": 200,
+    "code": "EC225",
+    "uri": "http://id.ndl.go.jp/class/ndlc/EC225",
+    "labels": [
+      "社会学--社会心理--社会規範"
+    ],
+    "display_label": "社会学--社会心理--社会規範",
+    "source": "jps_ndlc"
+  },
+  "EF25": {
+    "status": 200,
+    "code": "EF25",
+    "uri": "http://id.ndl.go.jp/class/ndlc/EF25",
+    "labels": [
+      "社会問題--生活問題・生活改善--家事・家政--服飾，裁縫，手芸"
+    ],
+    "display_label": "社会問題--生活問題・生活改善--家事・家政--服飾，裁縫，手芸",
+    "source": "jps_ndlc"
+  },
+  "EF27": {
+    "status": 200,
+    "code": "EF27",
+    "uri": "http://id.ndl.go.jp/class/ndlc/EF27",
+    "labels": [
+      "社会問題--生活問題・生活改善--家事・家政--食物，料理"
+    ],
+    "display_label": "社会問題--生活問題・生活改善--家事・家政--食物，料理",
+    "source": "jps_ndlc"
+  },
+  "EF35": {
+    "status": 200,
+    "code": "EF35",
+    "uri": "http://id.ndl.go.jp/class/ndlc/EF35",
+    "labels": [
+      "社会問題--生活問題・生活改善--家事・家政--冠婚葬祭，礼儀作法"
+    ],
+    "display_label": "社会問題--生活問題・生活改善--家事・家政--冠婚葬祭，礼儀作法",
+    "source": "jps_ndlc"
+  },
+  "F1": {
+    "status": 200,
+    "code": "F1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/F1",
+    "labels": [
+      "教育--書誌"
+    ],
+    "display_label": "教育--書誌",
+    "source": "jps_ndlc"
+  },
+  "FA1": {
+    "status": 200,
+    "code": "FA1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FA1",
+    "labels": [
+      "教育理論--教育原理，教育科学"
+    ],
+    "display_label": "教育理論--教育原理，教育科学",
+    "source": "jps_ndlc"
+  },
+  "FA5": {
+    "status": 200,
+    "code": "FA5",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FA5",
+    "labels": [
+      "教育理論--教育学説・教育思想史"
+    ],
+    "display_label": "教育理論--教育学説・教育思想史",
+    "source": "jps_ndlc"
+  },
+  "FB13": {
+    "status": 200,
+    "code": "FB13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FB13",
+    "labels": [
+      "各国の教育・教育史--日本--教育史・事情--幕末まで"
+    ],
+    "display_label": "各国の教育・教育史--日本--教育史・事情--幕末まで",
+    "source": "jps_ndlc"
+  },
+  "FC32": {
+    "status": 200,
+    "code": "FC32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FC32",
+    "labels": [
+      "学校教育--就学前教育"
+    ],
+    "display_label": "学校教育--就学前教育",
+    "source": "jps_ndlc"
+  },
+  "FC49": {
+    "status": 200,
+    "code": "FC49",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FC49",
+    "labels": [
+      "教科書"
+    ],
+    "display_label": "教科書",
+    "source": "jps_ndlc"
+  },
+  "FC85": {
+    "status": 200,
+    "code": "FC85",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FC85",
+    "labels": [
+      "各科別教育--芸能教育--音楽"
+    ],
+    "display_label": "各科別教育--芸能教育--音楽",
+    "source": "jps_ndlc"
+  },
+  "FC95": {
+    "status": 200,
+    "code": "FC95",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FC95",
+    "labels": [
+      "各科別教育--外国語教育"
+    ],
+    "display_label": "各科別教育--外国語教育",
+    "source": "jps_ndlc"
+  },
+  "FS21": {
+    "status": 200,
+    "code": "FS21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FS21",
+    "labels": [
+      "体育・スポーツ--体育史・事情"
+    ],
+    "display_label": "体育・スポーツ--体育史・事情",
+    "source": "jps_ndlc"
+  },
+  "FS41": {
+    "status": 200,
+    "code": "FS41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FS41",
+    "labels": [
+      "各種競技--登山"
+    ],
+    "display_label": "各種競技--登山",
+    "source": "jps_ndlc"
+  },
+  "GB176": {
+    "status": 200,
+    "code": "GB176",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GB176",
+    "labels": [
+      "各時代史--古代--古代国家の成立--平安時代（794～1192）"
+    ],
+    "display_label": "各時代史--古代--古代国家の成立--平安時代（794～1192）",
+    "source": "jps_ndlc"
+  },
+  "GB22": {
+    "status": 200,
+    "code": "GB22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GB22",
+    "labels": [
+      "日本--史料集"
+    ],
+    "display_label": "日本--史料集",
+    "source": "jps_ndlc"
+  },
+  "GB43": {
+    "status": 200,
+    "code": "GB43",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GB43",
+    "labels": [
+      "日本--日本史研究法--系譜・紋章・人名・花押"
+    ],
+    "display_label": "日本--日本史研究法--系譜・紋章・人名・花押",
+    "source": "jps_ndlc"
+  },
+  "GC133": {
+    "status": 200,
+    "code": "GC133",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GC133",
+    "labels": [
+      "地方史・誌--東日本--中部地方--愛知県--名古屋市"
+    ],
+    "display_label": "地方史・誌--東日本--中部地方--愛知県--名古屋市",
+    "source": "jps_ndlc"
+  },
+  "GE2": {
+    "status": 200,
+    "code": "GE2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GE2",
+    "labels": [
+      "アジア--書誌--中国の書誌"
+    ],
+    "display_label": "アジア--書誌--中国の書誌",
+    "source": "jps_ndlc"
+  },
+  "GE41": {
+    "status": 200,
+    "code": "GE41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GE41",
+    "labels": [
+      "アジア--東洋学"
+    ],
+    "display_label": "アジア--東洋学",
+    "source": "jps_ndlc"
+  },
+  "GE73": {
+    "status": 200,
+    "code": "GE73",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GE73",
+    "labels": [
+      "各時代史--考古学・遺跡遺物--朝鮮"
+    ],
+    "display_label": "各時代史--考古学・遺跡遺物--朝鮮",
+    "source": "jps_ndlc"
+  },
+  "GH2": {
+    "status": 200,
+    "code": "GH2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GH2",
+    "labels": [
+      "アメリカ--書誌--アメリカ合衆国の書誌"
+    ],
+    "display_label": "アメリカ--書誌--アメリカ合衆国の書誌",
+    "source": "jps_ndlc"
+  },
+  "GH81": {
+    "status": 200,
+    "code": "GH81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GH81",
+    "labels": [
+      "アメリカ--北アメリカ--アメリカ合衆国"
+    ],
+    "display_label": "アメリカ--北アメリカ--アメリカ合衆国",
+    "source": "jps_ndlc"
+  },
+  "GK1": {
+    "status": 200,
+    "code": "GK1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK1",
+    "labels": [
+      "伝記--書誌"
+    ],
+    "display_label": "伝記--書誌",
+    "source": "jps_ndlc"
+  },
+  "GK13": {
+    "status": 200,
+    "code": "GK13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK13",
+    "labels": [
+      "伝記--叢伝--日本人"
+    ],
+    "display_label": "伝記--叢伝--日本人",
+    "source": "jps_ndlc"
+  },
+  "GK135": {
+    "status": 200,
+    "code": "GK135",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK135",
+    "labels": [
+      "個人伝--Tan"
+    ],
+    "display_label": "個人伝--Tan",
+    "source": "jps_ndlc"
+  },
+  "GK47": {
+    "status": 200,
+    "code": "GK47",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK47",
+    "labels": [
+      "個人伝--H"
+    ],
+    "display_label": "個人伝--H",
+    "source": "jps_ndlc"
+  },
+  "GK52": {
+    "status": 200,
+    "code": "GK52",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK52",
+    "labels": [
+      "個人伝--Hir"
+    ],
+    "display_label": "個人伝--Hir",
+    "source": "jps_ndlc"
+  },
+  "GK69": {
+    "status": 200,
+    "code": "GK69",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK69",
+    "labels": [
+      "個人伝--Kam"
+    ],
+    "display_label": "個人伝--Kam",
+    "source": "jps_ndlc"
+  },
+  "GK81": {
+    "status": 200,
+    "code": "GK81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK81",
+    "labels": [
+      "個人伝--Mat"
+    ],
+    "display_label": "個人伝--Mat",
+    "source": "jps_ndlc"
+  },
+  "GK98": {
+    "status": 200,
+    "code": "GK98",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK98",
+    "labels": [
+      "個人伝--No"
+    ],
+    "display_label": "個人伝--No",
+    "source": "jps_ndlc"
+  },
+  "H11": {
+    "status": 200,
+    "code": "H11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H11",
+    "labels": [
+      "哲学--人文科学一般"
+    ],
+    "display_label": "哲学--人文科学一般",
+    "source": "jps_ndlc"
+  },
+  "H114": {
+    "status": 200,
+    "code": "H114",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H114",
+    "labels": [
+      "哲学の諸体系・学派--実存哲学"
+    ],
+    "display_label": "哲学の諸体系・学派--実存哲学",
+    "source": "jps_ndlc"
+  },
+  "H146": {
+    "status": 200,
+    "code": "H146",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H146",
+    "labels": [
+      "哲学の各分科--美学・芸術哲学"
+    ],
+    "display_label": "哲学の各分科--美学・芸術哲学",
+    "source": "jps_ndlc"
+  },
+  "H15": {
+    "status": 200,
+    "code": "H15",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H15",
+    "labels": [
+      "哲学--哲学的評論"
+    ],
+    "display_label": "哲学--哲学的評論",
+    "source": "jps_ndlc"
+  },
+  "H2": {
+    "status": 200,
+    "code": "H2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H2",
+    "labels": [
+      "哲学--辞典・便覧類"
+    ],
+    "display_label": "哲学--辞典・便覧類",
+    "source": "jps_ndlc"
+  },
+  "H21": {
+    "status": 200,
+    "code": "H21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H21",
+    "labels": [
+      "哲学"
+    ],
+    "display_label": "哲学",
+    "source": "jps_ndlc"
+  },
+  "H31": {
+    "status": 200,
+    "code": "H31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H31",
+    "labels": [
+      "哲学--認識論"
+    ],
+    "display_label": "哲学--認識論",
+    "source": "jps_ndlc"
+  },
+  "H35": {
+    "status": 200,
+    "code": "H35",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H35",
+    "labels": [
+      "哲学--論理学"
+    ],
+    "display_label": "哲学--論理学",
+    "source": "jps_ndlc"
+  },
+  "H45": {
+    "status": 200,
+    "code": "H45",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H45",
+    "labels": [
+      "哲学--人間学・人間論"
+    ],
+    "display_label": "哲学--人間学・人間論",
+    "source": "jps_ndlc"
+  },
+  "H57": {
+    "status": 200,
+    "code": "H57",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H57",
+    "labels": [
+      "倫理学・道徳--倫理学史・倫理思想史--日本"
+    ],
+    "display_label": "倫理学・道徳--倫理学史・倫理思想史--日本",
+    "source": "jps_ndlc"
+  },
+  "H9": {
+    "status": 200,
+    "code": "H9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H9",
+    "labels": [
+      "哲学--雑"
+    ],
+    "display_label": "哲学--雑",
+    "source": "jps_ndlc"
+  },
+  "H91": {
+    "status": 200,
+    "code": "H91",
+    "uri": "http://id.ndl.go.jp/class/ndlc/H91",
+    "labels": [
+      "倫理各論--その他の特殊主題"
+    ],
+    "display_label": "倫理各論--その他の特殊主題",
+    "source": "jps_ndlc"
+  },
+  "HA114": {
+    "status": 200,
+    "code": "HA114",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA114",
+    "labels": [
+      "その他の思想家--吉田松陰（1830-1859）"
+    ],
+    "display_label": "その他の思想家--吉田松陰（1830-1859）",
+    "source": "jps_ndlc"
+  },
+  "HA12": {
+    "status": 200,
+    "code": "HA12",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA12",
+    "labels": [
+      "哲学史・思想史--日本--近世"
+    ],
+    "display_label": "哲学史・思想史--日本--近世",
+    "source": "jps_ndlc"
+  },
+  "HA121": {
+    "status": 200,
+    "code": "HA121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA121",
+    "labels": [
+      "哲学史・思想史--日本--近代"
+    ],
+    "display_label": "哲学史・思想史--日本--近代",
+    "source": "jps_ndlc"
+  },
+  "HA123": {
+    "status": 200,
+    "code": "HA123",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA123",
+    "labels": [
+      "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで"
+    ],
+    "display_label": "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで",
+    "source": "jps_ndlc"
+  },
+  "HA135": {
+    "status": 200,
+    "code": "HA135",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA135",
+    "labels": [
+      "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--西田幾多郎（1870-1945）"
+    ],
+    "display_label": "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--西田幾多郎（1870-1945）",
+    "source": "jps_ndlc"
+  },
+  "HA139": {
+    "status": 200,
+    "code": "HA139",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA139",
+    "labels": [
+      "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--田辺　元（1885-1962）"
+    ],
+    "display_label": "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--田辺　元（1885-1962）",
+    "source": "jps_ndlc"
+  },
+  "HA148": {
+    "status": 200,
+    "code": "HA148",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA148",
+    "labels": [
+      "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--三木　清（1897-1945）"
+    ],
+    "display_label": "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--三木　清（1897-1945）",
+    "source": "jps_ndlc"
+  },
+  "HA153": {
+    "status": 200,
+    "code": "HA153",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA153",
+    "labels": [
+      "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--その他"
+    ],
+    "display_label": "哲学史・思想史--日本--近代--明治初期から第2次世界大戦まで--その他",
+    "source": "jps_ndlc"
+  },
+  "HA165": {
+    "status": 200,
+    "code": "HA165",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA165",
+    "labels": [
+      "哲学史・思想史--日本--近代--第2次世界大戦後（1945～　）--個々の哲学者"
+    ],
+    "display_label": "哲学史・思想史--日本--近代--第2次世界大戦後（1945～　）--個々の哲学者",
+    "source": "jps_ndlc"
+  },
+  "HA19": {
+    "status": 200,
+    "code": "HA19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA19",
+    "labels": [
+      "哲学史・思想史--日本--近世--国学--荷田春満（1669-1736）"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--国学--荷田春満（1669-1736）",
+    "source": "jps_ndlc"
+  },
+  "HA22": {
+    "status": 200,
+    "code": "HA22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA22",
+    "labels": [
+      "哲学史・思想史--日本--近世--国学--賀茂真淵（1697-1769）"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--国学--賀茂真淵（1697-1769）",
+    "source": "jps_ndlc"
+  },
+  "HA24": {
+    "status": 200,
+    "code": "HA24",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA24",
+    "labels": [
+      "哲学史・思想史--日本--近世--国学--本居宣長（1730-1801）"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--国学--本居宣長（1730-1801）",
+    "source": "jps_ndlc"
+  },
+  "HA28": {
+    "status": 200,
+    "code": "HA28",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA28",
+    "labels": [
+      "哲学史・思想史--日本--近世--国学--その他"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--国学--その他",
+    "source": "jps_ndlc"
+  },
+  "HA34": {
+    "status": 200,
+    "code": "HA34",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA34",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学",
+    "source": "jps_ndlc"
+  },
+  "HA41": {
+    "status": 200,
+    "code": "HA41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA41",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学--朱子学派--新井白石（1657-1725）"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学--朱子学派--新井白石（1657-1725）",
+    "source": "jps_ndlc"
+  },
+  "HA45": {
+    "status": 200,
+    "code": "HA45",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA45",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学--朱子学派--その他"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学--朱子学派--その他",
+    "source": "jps_ndlc"
+  },
+  "HA5": {
+    "status": 200,
+    "code": "HA5",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA5",
+    "labels": [
+      "哲学史・思想史--日本"
+    ],
+    "display_label": "哲学史・思想史--日本",
+    "source": "jps_ndlc"
+  },
+  "HA51": {
+    "status": 200,
+    "code": "HA51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA51",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学--陽明学派"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学--陽明学派",
+    "source": "jps_ndlc"
+  },
+  "HA57": {
+    "status": 200,
+    "code": "HA57",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA57",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学--陽明学派--その他"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学--陽明学派--その他",
+    "source": "jps_ndlc"
+  },
+  "HA67": {
+    "status": 200,
+    "code": "HA67",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA67",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学--古学派--荻生徂徠（1666-1728）"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学--古学派--荻生徂徠（1666-1728）",
+    "source": "jps_ndlc"
+  },
+  "HA85": {
+    "status": 200,
+    "code": "HA85",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA85",
+    "labels": [
+      "哲学史・思想史--日本--近世--日本儒学--水戸学派--その他"
+    ],
+    "display_label": "哲学史・思想史--日本--近世--日本儒学--水戸学派--その他",
+    "source": "jps_ndlc"
+  },
+  "HA9": {
+    "status": 200,
+    "code": "HA9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HA9",
+    "labels": [
+      "哲学史・思想史--日本--中世"
+    ],
+    "display_label": "哲学史・思想史--日本--中世",
+    "source": "jps_ndlc"
+  },
+  "HB1": {
+    "status": 200,
+    "code": "HB1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB1",
+    "labels": [
+      "哲学史・思想史--アジア"
+    ],
+    "display_label": "哲学史・思想史--アジア",
+    "source": "jps_ndlc"
+  },
+  "HB11": {
+    "status": 200,
+    "code": "HB11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB11",
+    "labels": [
+      "哲学史・思想史--アジア--朝鮮"
+    ],
+    "display_label": "哲学史・思想史--アジア--朝鮮",
+    "source": "jps_ndlc"
+  },
+  "HB113": {
+    "status": 200,
+    "code": "HB113",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB113",
+    "labels": [
+      "哲学史・思想史--アジア--中国--明--王陽明（1472-1528）"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--明--王陽明（1472-1528）",
+    "source": "jps_ndlc"
+  },
+  "HB117": {
+    "status": 200,
+    "code": "HB117",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB117",
+    "labels": [
+      "哲学史・思想史--アジア--中国--明--その他"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--明--その他",
+    "source": "jps_ndlc"
+  },
+  "HB121": {
+    "status": 200,
+    "code": "HB121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB121",
+    "labels": [
+      "哲学史・思想史--アジア--中国--清"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--清",
+    "source": "jps_ndlc"
+  },
+  "HB151": {
+    "status": 200,
+    "code": "HB151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB151",
+    "labels": [
+      "哲学史・思想史--アジア--インド"
+    ],
+    "display_label": "哲学史・思想史--アジア--インド",
+    "source": "jps_ndlc"
+  },
+  "HB175": {
+    "status": 200,
+    "code": "HB175",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB175",
+    "labels": [
+      "哲学史・思想史--アジア--インド--19世紀～--その他"
+    ],
+    "display_label": "哲学史・思想史--アジア--インド--19世紀～--その他",
+    "source": "jps_ndlc"
+  },
+  "HB21": {
+    "status": 200,
+    "code": "HB21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB21",
+    "labels": [
+      "哲学史・思想史--アジア--中国"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国",
+    "source": "jps_ndlc"
+  },
+  "HB23": {
+    "status": 200,
+    "code": "HB23",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB23",
+    "labels": [
+      "哲学史・思想史--アジア--中国--経書"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--経書",
+    "source": "jps_ndlc"
+  },
+  "HB41": {
+    "status": 200,
+    "code": "HB41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB41",
+    "labels": [
+      "哲学史・思想史--アジア--中国--経書--論語"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--経書--論語",
+    "source": "jps_ndlc"
+  },
+  "HB51": {
+    "status": 200,
+    "code": "HB51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB51",
+    "labels": [
+      "哲学史・思想史--アジア--中国--先秦"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--先秦",
+    "source": "jps_ndlc"
+  },
+  "HB58": {
+    "status": 200,
+    "code": "HB58",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB58",
+    "labels": [
+      "哲学史・思想史--アジア--中国--先秦--墨家"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--先秦--墨家",
+    "source": "jps_ndlc"
+  },
+  "HB61": {
+    "status": 200,
+    "code": "HB61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HB61",
+    "labels": [
+      "哲学史・思想史--アジア--中国--先秦--道家"
+    ],
+    "display_label": "哲学史・思想史--アジア--中国--先秦--道家",
+    "source": "jps_ndlc"
+  },
+  "HC1": {
+    "status": 200,
+    "code": "HC1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HC1",
+    "labels": [
+      "哲学史・思想史--ヨーロッパ・アメリカ"
+    ],
+    "display_label": "哲学史・思想史--ヨーロッパ・アメリカ",
+    "source": "jps_ndlc"
+  },
+  "HD1": {
+    "status": 200,
+    "code": "HD1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HD1",
+    "labels": [
+      "哲学史・思想史--ヨーロッパ・アメリカ--近代"
+    ],
+    "display_label": "哲学史・思想史--ヨーロッパ・アメリカ--近代",
+    "source": "jps_ndlc"
+  },
+  "HD117": {
+    "status": 200,
+    "code": "HD117",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HD117",
+    "labels": [
+      "哲学史・思想史--ヨーロッパ・アメリカ--近代--フランス--パスカル（1623-1662）"
+    ],
+    "display_label": "哲学史・思想史--ヨーロッパ・アメリカ--近代--フランス--パスカル（1623-1662）",
+    "source": "jps_ndlc"
+  },
+  "HK11": {
+    "status": 200,
+    "code": "HK11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK11",
+    "labels": [
+      "宗教"
+    ],
+    "display_label": "宗教",
+    "source": "jps_ndlc"
+  },
+  "HK13": {
+    "status": 200,
+    "code": "HK13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK13",
+    "labels": [
+      "宗教--宗教学"
+    ],
+    "display_label": "宗教--宗教学",
+    "source": "jps_ndlc"
+  },
+  "HK18": {
+    "status": 200,
+    "code": "HK18",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK18",
+    "labels": [
+      "宗教--宗教学--宗教哲学"
+    ],
+    "display_label": "宗教--宗教学--宗教哲学",
+    "source": "jps_ndlc"
+  },
+  "HK23": {
+    "status": 200,
+    "code": "HK23",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK23",
+    "labels": [
+      "宗教--宗教学--宗教社会学"
+    ],
+    "display_label": "宗教--宗教学--宗教社会学",
+    "source": "jps_ndlc"
+  },
+  "HK25": {
+    "status": 200,
+    "code": "HK25",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK25",
+    "labels": [
+      "宗教--宗教学--宗教民族学"
+    ],
+    "display_label": "宗教--宗教学--宗教民族学",
+    "source": "jps_ndlc"
+  },
+  "HK33": {
+    "status": 200,
+    "code": "HK33",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK33",
+    "labels": [
+      "宗教--宗教史・事情--日本"
+    ],
+    "display_label": "宗教--宗教史・事情--日本",
+    "source": "jps_ndlc"
+  },
+  "HK41": {
+    "status": 200,
+    "code": "HK41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK41",
+    "labels": [
+      "宗教--宗教史・事情--アジア"
+    ],
+    "display_label": "宗教--宗教史・事情--アジア",
+    "source": "jps_ndlc"
+  },
+  "HK51": {
+    "status": 200,
+    "code": "HK51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK51",
+    "labels": [
+      "宗教--宗教史・事情--ヨーロッパ"
+    ],
+    "display_label": "宗教--宗教史・事情--ヨーロッパ",
+    "source": "jps_ndlc"
+  },
+  "HK71": {
+    "status": 200,
+    "code": "HK71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK71",
+    "labels": [
+      "宗教--神話"
+    ],
+    "display_label": "宗教--神話",
+    "source": "jps_ndlc"
+  },
+  "HK73": {
+    "status": 200,
+    "code": "HK73",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK73",
+    "labels": [
+      "宗教--神話--日本"
+    ],
+    "display_label": "宗教--神話--日本",
+    "source": "jps_ndlc"
+  },
+  "HK81": {
+    "status": 200,
+    "code": "HK81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HK81",
+    "labels": [
+      "宗教--神話--ギリシャ・ローマ"
+    ],
+    "display_label": "宗教--神話--ギリシャ・ローマ",
+    "source": "jps_ndlc"
+  },
+  "HL1": {
+    "status": 200,
+    "code": "HL1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL1",
+    "labels": [
+      "神道--書誌"
+    ],
+    "display_label": "神道--書誌",
+    "source": "jps_ndlc"
+  },
+  "HL11": {
+    "status": 200,
+    "code": "HL11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL11",
+    "labels": [
+      "神道"
+    ],
+    "display_label": "神道",
+    "source": "jps_ndlc"
+  },
+  "HL21": {
+    "status": 200,
+    "code": "HL21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL21",
+    "labels": [
+      "神道--神典・神祇"
+    ],
+    "display_label": "神道--神典・神祇",
+    "source": "jps_ndlc"
+  },
+  "HL31": {
+    "status": 200,
+    "code": "HL31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL31",
+    "labels": [
+      "神道--神道史・神道思想史"
+    ],
+    "display_label": "神道--神道史・神道思想史",
+    "source": "jps_ndlc"
+  },
+  "HL41": {
+    "status": 200,
+    "code": "HL41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL41",
+    "labels": [
+      "神道--祭祀"
+    ],
+    "display_label": "神道--祭祀",
+    "source": "jps_ndlc"
+  },
+  "HL51": {
+    "status": 200,
+    "code": "HL51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL51",
+    "labels": [
+      "神道--神社・神職"
+    ],
+    "display_label": "神道--神社・神職",
+    "source": "jps_ndlc"
+  },
+  "HL61": {
+    "status": 200,
+    "code": "HL61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL61",
+    "labels": [
+      "神道--神社・神職--神社誌"
+    ],
+    "display_label": "神道--神社・神職--神社誌",
+    "source": "jps_ndlc"
+  },
+  "HL71": {
+    "status": 200,
+    "code": "HL71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HL71",
+    "labels": [
+      "神道--神道各派"
+    ],
+    "display_label": "神道--神道各派",
+    "source": "jps_ndlc"
+  },
+  "HM1": {
+    "status": 200,
+    "code": "HM1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM1",
+    "labels": [
+      "仏教--書誌"
+    ],
+    "display_label": "仏教--書誌",
+    "source": "jps_ndlc"
+  },
+  "HM111": {
+    "status": 200,
+    "code": "HM111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM111",
+    "labels": [
+      "仏教--寺院・僧職"
+    ],
+    "display_label": "仏教--寺院・僧職",
+    "source": "jps_ndlc"
+  },
+  "HM112": {
+    "status": 200,
+    "code": "HM112",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM112",
+    "labels": [
+      "仏教--仏会・儀軌"
+    ],
+    "display_label": "仏教--仏会・儀軌",
+    "source": "jps_ndlc"
+  },
+  "HM114": {
+    "status": 200,
+    "code": "HM114",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM114",
+    "labels": [
+      "仏教--仏教美術"
+    ],
+    "display_label": "仏教--仏教美術",
+    "source": "jps_ndlc"
+  },
+  "HM118": {
+    "status": 200,
+    "code": "HM118",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM118",
+    "labels": [
+      "仏教--布教・伝道"
+    ],
+    "display_label": "仏教--布教・伝道",
+    "source": "jps_ndlc"
+  },
+  "HM121": {
+    "status": 200,
+    "code": "HM121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM121",
+    "labels": [
+      "仏教--各宗--南都六宗"
+    ],
+    "display_label": "仏教--各宗--南都六宗",
+    "source": "jps_ndlc"
+  },
+  "HM13": {
+    "status": 200,
+    "code": "HM13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM13",
+    "labels": [
+      "仏教--経典"
+    ],
+    "display_label": "仏教--経典",
+    "source": "jps_ndlc"
+  },
+  "HM131": {
+    "status": 200,
+    "code": "HM131",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM131",
+    "labels": [
+      "仏教--各宗--天台宗"
+    ],
+    "display_label": "仏教--各宗--天台宗",
+    "source": "jps_ndlc"
+  },
+  "HM135": {
+    "status": 200,
+    "code": "HM135",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM135",
+    "labels": [
+      "仏教--各宗--天台宗--歴史・伝記--日本"
+    ],
+    "display_label": "仏教--各宗--天台宗--歴史・伝記--日本",
+    "source": "jps_ndlc"
+  },
+  "HM137": {
+    "status": 200,
+    "code": "HM137",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM137",
+    "labels": [
+      "仏教--各宗--天台宗--仏会・儀軌"
+    ],
+    "display_label": "仏教--各宗--天台宗--仏会・儀軌",
+    "source": "jps_ndlc"
+  },
+  "HM138": {
+    "status": 200,
+    "code": "HM138",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM138",
+    "labels": [
+      "仏教--各宗--天台宗--布教・伝道"
+    ],
+    "display_label": "仏教--各宗--天台宗--布教・伝道",
+    "source": "jps_ndlc"
+  },
+  "HM141": {
+    "status": 200,
+    "code": "HM141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM141",
+    "labels": [
+      "仏教--各宗--真言宗"
+    ],
+    "display_label": "仏教--各宗--真言宗",
+    "source": "jps_ndlc"
+  },
+  "HM142": {
+    "status": 200,
+    "code": "HM142",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM142",
+    "labels": [
+      "仏教--各宗--真言宗--教理・宗義"
+    ],
+    "display_label": "仏教--各宗--真言宗--教理・宗義",
+    "source": "jps_ndlc"
+  },
+  "HM145": {
+    "status": 200,
+    "code": "HM145",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM145",
+    "labels": [
+      "仏教--各宗--真言宗--歴史・伝記--日本"
+    ],
+    "display_label": "仏教--各宗--真言宗--歴史・伝記--日本",
+    "source": "jps_ndlc"
+  },
+  "HM146": {
+    "status": 200,
+    "code": "HM146",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM146",
+    "labels": [
+      "仏教--各宗--真言宗--寺院・僧職・宗制・宗規"
+    ],
+    "display_label": "仏教--各宗--真言宗--寺院・僧職・宗制・宗規",
+    "source": "jps_ndlc"
+  },
+  "HM147": {
+    "status": 200,
+    "code": "HM147",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM147",
+    "labels": [
+      "仏教--各宗--真言宗--仏会・儀軌"
+    ],
+    "display_label": "仏教--各宗--真言宗--仏会・儀軌",
+    "source": "jps_ndlc"
+  },
+  "HM151": {
+    "status": 200,
+    "code": "HM151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM151",
+    "labels": [
+      "仏教--各宗--浄土宗"
+    ],
+    "display_label": "仏教--各宗--浄土宗",
+    "source": "jps_ndlc"
+  },
+  "HM152": {
+    "status": 200,
+    "code": "HM152",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM152",
+    "labels": [
+      "仏教--各宗--浄土宗--教理・宗義"
+    ],
+    "display_label": "仏教--各宗--浄土宗--教理・宗義",
+    "source": "jps_ndlc"
+  },
+  "HM153": {
+    "status": 200,
+    "code": "HM153",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM153",
+    "labels": [
+      "仏教--各宗--浄土宗--歴史・伝記"
+    ],
+    "display_label": "仏教--各宗--浄土宗--歴史・伝記",
+    "source": "jps_ndlc"
+  },
+  "HM157": {
+    "status": 200,
+    "code": "HM157",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM157",
+    "labels": [
+      "仏教--各宗--浄土宗--仏会・儀軌"
+    ],
+    "display_label": "仏教--各宗--浄土宗--仏会・儀軌",
+    "source": "jps_ndlc"
+  },
+  "HM158": {
+    "status": 200,
+    "code": "HM158",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM158",
+    "labels": [
+      "仏教--各宗--浄土宗--布教・伝道"
+    ],
+    "display_label": "仏教--各宗--浄土宗--布教・伝道",
+    "source": "jps_ndlc"
+  },
+  "HM161": {
+    "status": 200,
+    "code": "HM161",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM161",
+    "labels": [
+      "仏教--各宗--真宗"
+    ],
+    "display_label": "仏教--各宗--真宗",
+    "source": "jps_ndlc"
+  },
+  "HM162": {
+    "status": 200,
+    "code": "HM162",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM162",
+    "labels": [
+      "仏教--各宗--真宗--教理・宗義"
+    ],
+    "display_label": "仏教--各宗--真宗--教理・宗義",
+    "source": "jps_ndlc"
+  },
+  "HM163": {
+    "status": 200,
+    "code": "HM163",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM163",
+    "labels": [
+      "仏教--各宗--真宗--歴史・伝記"
+    ],
+    "display_label": "仏教--各宗--真宗--歴史・伝記",
+    "source": "jps_ndlc"
+  },
+  "HM166": {
+    "status": 200,
+    "code": "HM166",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM166",
+    "labels": [
+      "仏教--各宗--真宗--寺院・僧職・宗制・宗規"
+    ],
+    "display_label": "仏教--各宗--真宗--寺院・僧職・宗制・宗規",
+    "source": "jps_ndlc"
+  },
+  "HM167": {
+    "status": 200,
+    "code": "HM167",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM167",
+    "labels": [
+      "仏教--各宗--真宗--仏会・儀軌"
+    ],
+    "display_label": "仏教--各宗--真宗--仏会・儀軌",
+    "source": "jps_ndlc"
+  },
+  "HM168": {
+    "status": 200,
+    "code": "HM168",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM168",
+    "labels": [
+      "仏教--各宗--真宗--布教・伝道"
+    ],
+    "display_label": "仏教--各宗--真宗--布教・伝道",
+    "source": "jps_ndlc"
+  },
+  "HM171": {
+    "status": 200,
+    "code": "HM171",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM171",
+    "labels": [
+      "仏教--各宗--禅宗"
+    ],
+    "display_label": "仏教--各宗--禅宗",
+    "source": "jps_ndlc"
+  },
+  "HM172": {
+    "status": 200,
+    "code": "HM172",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM172",
+    "labels": [
+      "仏教--各宗--禅宗--教理・宗義"
+    ],
+    "display_label": "仏教--各宗--禅宗--教理・宗義",
+    "source": "jps_ndlc"
+  },
+  "HM174": {
+    "status": 200,
+    "code": "HM174",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM174",
+    "labels": [
+      "仏教--各宗--禅宗--歴史・伝記--中国・朝鮮"
+    ],
+    "display_label": "仏教--各宗--禅宗--歴史・伝記--中国・朝鮮",
+    "source": "jps_ndlc"
+  },
+  "HM176": {
+    "status": 200,
+    "code": "HM176",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM176",
+    "labels": [
+      "仏教--各宗--禅宗--寺院・僧職・宗制・宗規"
+    ],
+    "display_label": "仏教--各宗--禅宗--寺院・僧職・宗制・宗規",
+    "source": "jps_ndlc"
+  },
+  "HM177": {
+    "status": 200,
+    "code": "HM177",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM177",
+    "labels": [
+      "仏教--各宗--禅宗--仏会・儀軌・清規"
+    ],
+    "display_label": "仏教--各宗--禅宗--仏会・儀軌・清規",
+    "source": "jps_ndlc"
+  },
+  "HM18": {
+    "status": 200,
+    "code": "HM18",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM18",
+    "labels": [
+      "経および経疏--般若部"
+    ],
+    "display_label": "経および経疏--般若部",
+    "source": "jps_ndlc"
+  },
+  "HM181": {
+    "status": 200,
+    "code": "HM181",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM181",
+    "labels": [
+      "仏教--各宗--日蓮宗"
+    ],
+    "display_label": "仏教--各宗--日蓮宗",
+    "source": "jps_ndlc"
+  },
+  "HM182": {
+    "status": 200,
+    "code": "HM182",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM182",
+    "labels": [
+      "仏教--各宗--日蓮宗--教理・宗義"
+    ],
+    "display_label": "仏教--各宗--日蓮宗--教理・宗義",
+    "source": "jps_ndlc"
+  },
+  "HM183": {
+    "status": 200,
+    "code": "HM183",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM183",
+    "labels": [
+      "仏教--各宗--日蓮宗--歴史・伝記"
+    ],
+    "display_label": "仏教--各宗--日蓮宗--歴史・伝記",
+    "source": "jps_ndlc"
+  },
+  "HM186": {
+    "status": 200,
+    "code": "HM186",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM186",
+    "labels": [
+      "仏教--各宗--日蓮宗--寺院・僧職・宗制・宗規"
+    ],
+    "display_label": "仏教--各宗--日蓮宗--寺院・僧職・宗制・宗規",
+    "source": "jps_ndlc"
+  },
+  "HM187": {
+    "status": 200,
+    "code": "HM187",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM187",
+    "labels": [
+      "仏教--各宗--日蓮宗--仏会・儀軌"
+    ],
+    "display_label": "仏教--各宗--日蓮宗--仏会・儀軌",
+    "source": "jps_ndlc"
+  },
+  "HM19": {
+    "status": 200,
+    "code": "HM19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM19",
+    "labels": [
+      "経および経疏--法華部"
+    ],
+    "display_label": "経および経疏--法華部",
+    "source": "jps_ndlc"
+  },
+  "HM191": {
+    "status": 200,
+    "code": "HM191",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM191",
+    "labels": [
+      "日蓮宗--各派--創価学会"
+    ],
+    "display_label": "日蓮宗--各派--創価学会",
+    "source": "jps_ndlc"
+  },
+  "HM2": {
+    "status": 200,
+    "code": "HM2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM2",
+    "labels": [
+      "仏教--辞典・便覧類"
+    ],
+    "display_label": "仏教--辞典・便覧類",
+    "source": "jps_ndlc"
+  },
+  "HM21": {
+    "status": 200,
+    "code": "HM21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM21",
+    "labels": [
+      "経および経疏--華厳部"
+    ],
+    "display_label": "経および経疏--華厳部",
+    "source": "jps_ndlc"
+  },
+  "HM22": {
+    "status": 200,
+    "code": "HM22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM22",
+    "labels": [
+      "経および経疏--宝積部"
+    ],
+    "display_label": "経および経疏--宝積部",
+    "source": "jps_ndlc"
+  },
+  "HM231": {
+    "status": 200,
+    "code": "HM231",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM231",
+    "labels": [
+      "その他の宗派--融通念仏宗"
+    ],
+    "display_label": "その他の宗派--融通念仏宗",
+    "source": "jps_ndlc"
+  },
+  "HM241": {
+    "status": 200,
+    "code": "HM241",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM241",
+    "labels": [
+      "その他の宗派--修験道"
+    ],
+    "display_label": "その他の宗派--修験道",
+    "source": "jps_ndlc"
+  },
+  "HM26": {
+    "status": 200,
+    "code": "HM26",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM26",
+    "labels": [
+      "経および経疏--密教部"
+    ],
+    "display_label": "経および経疏--密教部",
+    "source": "jps_ndlc"
+  },
+  "HM3": {
+    "status": 200,
+    "code": "HM3",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM3",
+    "labels": [
+      "仏教--団体・研究機関"
+    ],
+    "display_label": "仏教--団体・研究機関",
+    "source": "jps_ndlc"
+  },
+  "HM41": {
+    "status": 200,
+    "code": "HM41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM41",
+    "labels": [
+      "仏教--経典--論および論疏"
+    ],
+    "display_label": "仏教--経典--論および論疏",
+    "source": "jps_ndlc"
+  },
+  "HM43": {
+    "status": 200,
+    "code": "HM43",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM43",
+    "labels": [
+      "論および論疏--毘曇部"
+    ],
+    "display_label": "論および論疏--毘曇部",
+    "source": "jps_ndlc"
+  },
+  "HM44": {
+    "status": 200,
+    "code": "HM44",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM44",
+    "labels": [
+      "論および論疏--中観部"
+    ],
+    "display_label": "論および論疏--中観部",
+    "source": "jps_ndlc"
+  },
+  "HM5": {
+    "status": 200,
+    "code": "HM5",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM5",
+    "labels": [
+      "仏教--合集"
+    ],
+    "display_label": "仏教--合集",
+    "source": "jps_ndlc"
+  },
+  "HM51": {
+    "status": 200,
+    "code": "HM51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM51",
+    "labels": [
+      "仏教--仏教教理・仏教哲学"
+    ],
+    "display_label": "仏教--仏教教理・仏教哲学",
+    "source": "jps_ndlc"
+  },
+  "HM61": {
+    "status": 200,
+    "code": "HM61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM61",
+    "labels": [
+      "仏教--仏教史"
+    ],
+    "display_label": "仏教--仏教史",
+    "source": "jps_ndlc"
+  },
+  "HM65": {
+    "status": 200,
+    "code": "HM65",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM65",
+    "labels": [
+      "仏教--仏教史--インド"
+    ],
+    "display_label": "仏教--仏教史--インド",
+    "source": "jps_ndlc"
+  },
+  "HM67": {
+    "status": 200,
+    "code": "HM67",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM67",
+    "labels": [
+      "仏教--仏教史--インド--釈迦伝・仏弟子伝"
+    ],
+    "display_label": "仏教--仏教史--インド--釈迦伝・仏弟子伝",
+    "source": "jps_ndlc"
+  },
+  "HM75": {
+    "status": 200,
+    "code": "HM75",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM75",
+    "labels": [
+      "仏教--仏教史--中国"
+    ],
+    "display_label": "仏教--仏教史--中国",
+    "source": "jps_ndlc"
+  },
+  "HM78": {
+    "status": 200,
+    "code": "HM78",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM78",
+    "labels": [
+      "仏教--仏教史--中国--ラマ教"
+    ],
+    "display_label": "仏教--仏教史--中国--ラマ教",
+    "source": "jps_ndlc"
+  },
+  "HM85": {
+    "status": 200,
+    "code": "HM85",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM85",
+    "labels": [
+      "仏教--仏教史--日本"
+    ],
+    "display_label": "仏教--仏教史--日本",
+    "source": "jps_ndlc"
+  },
+  "HM9": {
+    "status": 200,
+    "code": "HM9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM9",
+    "labels": [
+      "仏教--雑"
+    ],
+    "display_label": "仏教--雑",
+    "source": "jps_ndlc"
+  },
+  "HM91": {
+    "status": 200,
+    "code": "HM91",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HM91",
+    "labels": [
+      "仏教--仏教史--日本--叢伝"
+    ],
+    "display_label": "仏教--仏教史--日本--叢伝",
+    "source": "jps_ndlc"
+  },
+  "HP111": {
+    "status": 200,
+    "code": "HP111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HP111",
+    "labels": [
+      "キリスト教--各教派--プロテスタント"
+    ],
+    "display_label": "キリスト教--各教派--プロテスタント",
+    "source": "jps_ndlc"
+  },
+  "HP89": {
+    "status": 200,
+    "code": "HP89",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HP89",
+    "labels": [
+      "キリスト教--キリスト教音楽--讃美歌"
+    ],
+    "display_label": "キリスト教--キリスト教音楽--讃美歌",
+    "source": "jps_ndlc"
+  },
+  "HR111": {
+    "status": 200,
+    "code": "HR111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HR111",
+    "labels": [
+      "その他の宗教--日本--その他"
+    ],
+    "display_label": "その他の宗教--日本--その他",
+    "source": "jps_ndlc"
+  },
+  "HR132": {
+    "status": 200,
+    "code": "HR132",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HR132",
+    "labels": [
+      "その他の宗教--中国--道教"
+    ],
+    "display_label": "その他の宗教--中国--道教",
+    "source": "jps_ndlc"
+  },
+  "HR141": {
+    "status": 200,
+    "code": "HR141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HR141",
+    "labels": [
+      "その他の宗教--インド"
+    ],
+    "display_label": "その他の宗教--インド",
+    "source": "jps_ndlc"
+  },
+  "HR151": {
+    "status": 200,
+    "code": "HR151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HR151",
+    "labels": [
+      "その他の宗教--その他のアジア諸国"
+    ],
+    "display_label": "その他の宗教--その他のアジア諸国",
+    "source": "jps_ndlc"
+  },
+  "HR48": {
+    "status": 200,
+    "code": "HR48",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HR48",
+    "labels": [
+      "イスラム教--イスラム教史"
+    ],
+    "display_label": "イスラム教--イスラム教史",
+    "source": "jps_ndlc"
+  },
+  "HR71": {
+    "status": 200,
+    "code": "HR71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/HR71",
+    "labels": [
+      "その他の宗教--日本--天理教"
+    ],
+    "display_label": "その他の宗教--日本--天理教",
+    "source": "jps_ndlc"
+  },
+  "K1": {
+    "status": 200,
+    "code": "K1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K1",
+    "labels": [
+      "芸術一般--書誌"
+    ],
+    "display_label": "芸術一般--書誌",
+    "source": "jps_ndlc"
+  },
+  "K111": {
+    "status": 200,
+    "code": "K111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K111",
+    "labels": [
+      "芸術一般--芸術史・美術史--日本--明治時代以降"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--日本--明治時代以降",
+    "source": "jps_ndlc"
+  },
+  "K121": {
+    "status": 200,
+    "code": "K121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K121",
+    "labels": [
+      "芸術一般--芸術史・美術史--日本--日本各地"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--日本--日本各地",
+    "source": "jps_ndlc"
+  },
+  "K13": {
+    "status": 200,
+    "code": "K13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K13",
+    "labels": [
+      "芸術一般--合集"
+    ],
+    "display_label": "芸術一般--合集",
+    "source": "jps_ndlc"
+  },
+  "K131": {
+    "status": 200,
+    "code": "K131",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K131",
+    "labels": [
+      "芸術一般--芸術史・美術史--日本--古社寺"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--日本--古社寺",
+    "source": "jps_ndlc"
+  },
+  "K141": {
+    "status": 200,
+    "code": "K141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K141",
+    "labels": [
+      "芸術一般--芸術史・美術史--アジア"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--アジア",
+    "source": "jps_ndlc"
+  },
+  "K144": {
+    "status": 200,
+    "code": "K144",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K144",
+    "labels": [
+      "芸術一般--芸術史・美術史--アジア--朝鮮"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--アジア--朝鮮",
+    "source": "jps_ndlc"
+  },
+  "K15": {
+    "status": 200,
+    "code": "K15",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K15",
+    "labels": [
+      "美術図録--大型・横長"
+    ],
+    "display_label": "美術図録--大型・横長",
+    "source": "jps_ndlc"
+  },
+  "K151": {
+    "status": 200,
+    "code": "K151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K151",
+    "labels": [
+      "芸術一般--芸術史・美術史--アジア--中国"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--アジア--中国",
+    "source": "jps_ndlc"
+  },
+  "K181": {
+    "status": 200,
+    "code": "K181",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K181",
+    "labels": [
+      "芸術一般--芸術史・美術史--ヨーロッパ諸国"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--ヨーロッパ諸国",
+    "source": "jps_ndlc"
+  },
+  "K19": {
+    "status": 200,
+    "code": "K19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K19",
+    "labels": [
+      "芸術一般--雑"
+    ],
+    "display_label": "芸術一般--雑",
+    "source": "jps_ndlc"
+  },
+  "K2": {
+    "status": 200,
+    "code": "K2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K2",
+    "labels": [
+      "芸術一般--辞典・便覧類"
+    ],
+    "display_label": "芸術一般--辞典・便覧類",
+    "source": "jps_ndlc"
+  },
+  "K21": {
+    "status": 200,
+    "code": "K21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K21",
+    "labels": [
+      "芸術一般--芸術・美術"
+    ],
+    "display_label": "芸術一般--芸術・美術",
+    "source": "jps_ndlc"
+  },
+  "K22": {
+    "status": 200,
+    "code": "K22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K22",
+    "labels": [
+      "芸術一般--芸術理論"
+    ],
+    "display_label": "芸術一般--芸術理論",
+    "source": "jps_ndlc"
+  },
+  "K231": {
+    "status": 200,
+    "code": "K231",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K231",
+    "labels": [
+      "芸術一般--芸術における特殊テーマ"
+    ],
+    "display_label": "芸術一般--芸術における特殊テーマ",
+    "source": "jps_ndlc"
+  },
+  "K233": {
+    "status": 200,
+    "code": "K233",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K233",
+    "labels": [
+      "芸術一般--芸術における特殊テーマ--宗教芸術--仏教芸術"
+    ],
+    "display_label": "芸術一般--芸術における特殊テーマ--宗教芸術--仏教芸術",
+    "source": "jps_ndlc"
+  },
+  "K237": {
+    "status": 200,
+    "code": "K237",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K237",
+    "labels": [
+      "芸術一般--芸術における特殊テーマ--宗教芸術--その他"
+    ],
+    "display_label": "芸術一般--芸術における特殊テーマ--宗教芸術--その他",
+    "source": "jps_ndlc"
+  },
+  "K25": {
+    "status": 200,
+    "code": "K25",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K25",
+    "labels": [
+      "芸術一般--芸術理論--芸術学・美学"
+    ],
+    "display_label": "芸術一般--芸術理論--芸術学・美学",
+    "source": "jps_ndlc"
+  },
+  "K27": {
+    "status": 200,
+    "code": "K27",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K27",
+    "labels": [
+      "芸術一般--芸術理論--芸術心理学"
+    ],
+    "display_label": "芸術一般--芸術理論--芸術心理学",
+    "source": "jps_ndlc"
+  },
+  "K271": {
+    "status": 200,
+    "code": "K271",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K271",
+    "labels": [
+      "芸術一般--芸術政策"
+    ],
+    "display_label": "芸術一般--芸術政策",
+    "source": "jps_ndlc"
+  },
+  "K275": {
+    "status": 200,
+    "code": "K275",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K275",
+    "labels": [
+      "芸術一般--芸術政策--文化財の指定・保護"
+    ],
+    "display_label": "芸術一般--芸術政策--文化財の指定・保護",
+    "source": "jps_ndlc"
+  },
+  "K29": {
+    "status": 200,
+    "code": "K29",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K29",
+    "labels": [
+      "芸術一般--芸術理論--芸術社会学"
+    ],
+    "display_label": "芸術一般--芸術理論--芸術社会学",
+    "source": "jps_ndlc"
+  },
+  "K3": {
+    "status": 200,
+    "code": "K3",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K3",
+    "labels": [
+      "芸術一般--美術館・展覧会"
+    ],
+    "display_label": "芸術一般--美術館・展覧会",
+    "source": "jps_ndlc"
+  },
+  "K32": {
+    "status": 200,
+    "code": "K32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K32",
+    "labels": [
+      "芸術一般--芸術理論--芸術と他の主題との関係"
+    ],
+    "display_label": "芸術一般--芸術理論--芸術と他の主題との関係",
+    "source": "jps_ndlc"
+  },
+  "K34": {
+    "status": 200,
+    "code": "K34",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K34",
+    "labels": [
+      "芸術一般--芸術理論--芸術教育"
+    ],
+    "display_label": "芸術一般--芸術理論--芸術教育",
+    "source": "jps_ndlc"
+  },
+  "K41": {
+    "status": 200,
+    "code": "K41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K41",
+    "labels": [
+      "芸術一般--芸術史・美術史"
+    ],
+    "display_label": "芸術一般--芸術史・美術史",
+    "source": "jps_ndlc"
+  },
+  "K43": {
+    "status": 200,
+    "code": "K43",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K43",
+    "labels": [
+      "芸術一般--芸術史・美術史--芸術史学・美術史学"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--芸術史学・美術史学",
+    "source": "jps_ndlc"
+  },
+  "K6": {
+    "status": 200,
+    "code": "K6",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K6",
+    "labels": [
+      "芸術一般--団体・研究機関"
+    ],
+    "display_label": "芸術一般--団体・研究機関",
+    "source": "jps_ndlc"
+  },
+  "K71": {
+    "status": 200,
+    "code": "K71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K71",
+    "labels": [
+      "芸術一般--芸術史・美術史--近代--17～19世紀"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--近代--17～19世紀",
+    "source": "jps_ndlc"
+  },
+  "K74": {
+    "status": 200,
+    "code": "K74",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K74",
+    "labels": [
+      "芸術一般--芸術史・美術史--近代--20世紀～"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--近代--20世紀～",
+    "source": "jps_ndlc"
+  },
+  "K86": {
+    "status": 200,
+    "code": "K86",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K86",
+    "labels": [
+      "芸術一般--芸術史・美術史--日本--飛鳥・奈良時代"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--日本--飛鳥・奈良時代",
+    "source": "jps_ndlc"
+  },
+  "K97": {
+    "status": 200,
+    "code": "K97",
+    "uri": "http://id.ndl.go.jp/class/ndlc/K97",
+    "labels": [
+      "芸術一般--芸術史・美術史--日本--桃山・江戸時代"
+    ],
+    "display_label": "芸術一般--芸術史・美術史--日本--桃山・江戸時代",
+    "source": "jps_ndlc"
+  },
+  "KA16": {
+    "status": 200,
+    "code": "KA16",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KA16",
+    "labels": [
+      "建築図録・作品集--中型"
+    ],
+    "display_label": "建築図録・作品集--中型",
+    "source": "jps_ndlc"
+  },
+  "KA234": {
+    "status": 200,
+    "code": "KA234",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KA234",
+    "labels": [
+      "建築--各種建築--住宅--日本--数寄屋造--茶室"
+    ],
+    "display_label": "建築--各種建築--住宅--日本--数寄屋造--茶室",
+    "source": "jps_ndlc"
+  },
+  "KA81": {
+    "status": 200,
+    "code": "KA81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KA81",
+    "labels": [
+      "建築--建築史--日本--明治時代以降"
+    ],
+    "display_label": "建築--建築史--日本--明治時代以降",
+    "source": "jps_ndlc"
+  },
+  "KB16": {
+    "status": 200,
+    "code": "KB16",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KB16",
+    "labels": [
+      "図録--中型"
+    ],
+    "display_label": "図録--中型",
+    "source": "jps_ndlc"
+  },
+  "KB162": {
+    "status": 200,
+    "code": "KB162",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KB162",
+    "labels": [
+      "彫刻・工芸--彫刻--彫刻の特殊形式--仮面"
+    ],
+    "display_label": "彫刻・工芸--彫刻--彫刻の特殊形式--仮面",
+    "source": "jps_ndlc"
+  },
+  "KB361": {
+    "status": 200,
+    "code": "KB361",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KB361",
+    "labels": [
+      "彫刻・工芸--工芸--印章"
+    ],
+    "display_label": "彫刻・工芸--工芸--印章",
+    "source": "jps_ndlc"
+  },
+  "KB385": {
+    "status": 200,
+    "code": "KB385",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KB385",
+    "labels": [
+      "彫刻・工芸--工芸--陶磁工芸--中国"
+    ],
+    "display_label": "彫刻・工芸--工芸--陶磁工芸--中国",
+    "source": "jps_ndlc"
+  },
+  "KB441": {
+    "status": 200,
+    "code": "KB441",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KB441",
+    "labels": [
+      "彫刻・工芸--工芸--染織工芸"
+    ],
+    "display_label": "彫刻・工芸--工芸--染織工芸",
+    "source": "jps_ndlc"
+  },
+  "KB91": {
+    "status": 200,
+    "code": "KB91",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KB91",
+    "labels": [
+      "彫刻・工芸--彫刻--彫刻史--日本--明治時代以降"
+    ],
+    "display_label": "彫刻・工芸--彫刻--彫刻史--日本--明治時代以降",
+    "source": "jps_ndlc"
+  },
+  "KC16": {
+    "status": 200,
+    "code": "KC16",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC16",
+    "labels": [
+      "図録--中型"
+    ],
+    "display_label": "図録--中型",
+    "source": "jps_ndlc"
+  },
+  "KC172": {
+    "status": 200,
+    "code": "KC172",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC172",
+    "labels": [
+      "絵画--絵画史--日本--江戸時代--浮世絵派"
+    ],
+    "display_label": "絵画--絵画史--日本--江戸時代--浮世絵派",
+    "source": "jps_ndlc"
+  },
+  "KC2": {
+    "status": 200,
+    "code": "KC2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC2",
+    "labels": [
+      "絵画・書・写真"
+    ],
+    "display_label": "絵画・書・写真",
+    "source": "jps_ndlc"
+  },
+  "KC229": {
+    "status": 200,
+    "code": "KC229",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC229",
+    "labels": [
+      "絵画--絵画史--日本--明治時代以降--個々の画家"
+    ],
+    "display_label": "絵画--絵画史--日本--明治時代以降--個々の画家",
+    "source": "jps_ndlc"
+  },
+  "KC251": {
+    "status": 200,
+    "code": "KC251",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC251",
+    "labels": [
+      "絵画--絵画史--アジア"
+    ],
+    "display_label": "絵画--絵画史--アジア",
+    "source": "jps_ndlc"
+  },
+  "KC482": {
+    "status": 200,
+    "code": "KC482",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC482",
+    "labels": [
+      "絵画--絵画の特殊形式--挿絵・飾絵"
+    ],
+    "display_label": "絵画--絵画の特殊形式--挿絵・飾絵",
+    "source": "jps_ndlc"
+  },
+  "KC86": {
+    "status": 200,
+    "code": "KC86",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC86",
+    "labels": [
+      "絵画--絵画史--日本--飛鳥・奈良時代"
+    ],
+    "display_label": "絵画--絵画史--日本--飛鳥・奈良時代",
+    "source": "jps_ndlc"
+  },
+  "KD112": {
+    "status": 200,
+    "code": "KD112",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD112",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学",
+    "source": "jps_ndlc"
+  },
+  "KD115": {
+    "status": 200,
+    "code": "KD115",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD115",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽心理学"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽心理学",
+    "source": "jps_ndlc"
+  },
+  "KD117": {
+    "status": 200,
+    "code": "KD117",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD117",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽社会学"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽社会学",
+    "source": "jps_ndlc"
+  },
+  "KD121": {
+    "status": 200,
+    "code": "KD121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD121",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論",
+    "source": "jps_ndlc"
+  },
+  "KD126": {
+    "status": 200,
+    "code": "KD126",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD126",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--和声学"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--和声学",
+    "source": "jps_ndlc"
+  },
+  "KD128": {
+    "status": 200,
+    "code": "KD128",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD128",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--対位法"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--対位法",
+    "source": "jps_ndlc"
+  },
+  "KD131": {
+    "status": 200,
+    "code": "KD131",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD131",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--楽式"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--楽式",
+    "source": "jps_ndlc"
+  },
+  "KD133": {
+    "status": 200,
+    "code": "KD133",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD133",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--作曲法"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽学--音楽理論--作曲法",
+    "source": "jps_ndlc"
+  },
+  "KD142": {
+    "status": 200,
+    "code": "KD142",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD142",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--16世紀まで"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--16世紀まで",
+    "source": "jps_ndlc"
+  },
+  "KD143": {
+    "status": 200,
+    "code": "KD143",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD143",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--17～19世紀"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--17～19世紀",
+    "source": "jps_ndlc"
+  },
+  "KD154": {
+    "status": 200,
+    "code": "KD154",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD154",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--邦楽史"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--邦楽史",
+    "source": "jps_ndlc"
+  },
+  "KD174": {
+    "status": 200,
+    "code": "KD174",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD174",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽",
+    "source": "jps_ndlc"
+  },
+  "KD175": {
+    "status": 200,
+    "code": "KD175",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD175",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽--浄瑠璃"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽--浄瑠璃",
+    "source": "jps_ndlc"
+  },
+  "KD181": {
+    "status": 200,
+    "code": "KD181",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD181",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽--長唄・地唄"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽--長唄・地唄",
+    "source": "jps_ndlc"
+  },
+  "KD184": {
+    "status": 200,
+    "code": "KD184",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD184",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽--端唄・うた沢・小唄"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--日本--邦楽--三味線楽--端唄・うた沢・小唄",
+    "source": "jps_ndlc"
+  },
+  "KD19": {
+    "status": 200,
+    "code": "KD19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD19",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--雑"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--雑",
+    "source": "jps_ndlc"
+  },
+  "KD211": {
+    "status": 200,
+    "code": "KD211",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD211",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア",
+    "source": "jps_ndlc"
+  },
+  "KD214": {
+    "status": 200,
+    "code": "KD214",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD214",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア--朝鮮"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア--朝鮮",
+    "source": "jps_ndlc"
+  },
+  "KD217": {
+    "status": 200,
+    "code": "KD217",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD217",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア--中国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア--中国",
+    "source": "jps_ndlc"
+  },
+  "KD22": {
+    "status": 200,
+    "code": "KD22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD22",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--芸能一般--日本"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--芸能一般--日本",
+    "source": "jps_ndlc"
+  },
+  "KD223": {
+    "status": 200,
+    "code": "KD223",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD223",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア--その他の諸国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--アジア--その他の諸国",
+    "source": "jps_ndlc"
+  },
+  "KD23": {
+    "status": 200,
+    "code": "KD23",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD23",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--芸能一般--日本--古代・中世芸能"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--芸能一般--日本--古代・中世芸能",
+    "source": "jps_ndlc"
+  },
+  "KD231": {
+    "status": 200,
+    "code": "KD231",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD231",
+    "labels": [
+      "ヨーロッパ--イギリス"
+    ],
+    "display_label": "ヨーロッパ--イギリス",
+    "source": "jps_ndlc"
+  },
+  "KD232": {
+    "status": 200,
+    "code": "KD232",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD232",
+    "labels": [
+      "ヨーロッパ--フランス"
+    ],
+    "display_label": "ヨーロッパ--フランス",
+    "source": "jps_ndlc"
+  },
+  "KD234": {
+    "status": 200,
+    "code": "KD234",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD234",
+    "labels": [
+      "ヨーロッパ--イタリア"
+    ],
+    "display_label": "ヨーロッパ--イタリア",
+    "source": "jps_ndlc"
+  },
+  "KD235": {
+    "status": 200,
+    "code": "KD235",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD235",
+    "labels": [
+      "ヨーロッパ--スペイン・ポルトガル"
+    ],
+    "display_label": "ヨーロッパ--スペイン・ポルトガル",
+    "source": "jps_ndlc"
+  },
+  "KD236": {
+    "status": 200,
+    "code": "KD236",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD236",
+    "labels": [
+      "ヨーロッパ--北欧諸国"
+    ],
+    "display_label": "ヨーロッパ--北欧諸国",
+    "source": "jps_ndlc"
+  },
+  "KD237": {
+    "status": 200,
+    "code": "KD237",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD237",
+    "labels": [
+      "ヨーロッパ--東欧諸国"
+    ],
+    "display_label": "ヨーロッパ--東欧諸国",
+    "source": "jps_ndlc"
+  },
+  "KD238": {
+    "status": 200,
+    "code": "KD238",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD238",
+    "labels": [
+      "ヨーロッパ--ロシア（ソヴィエト連邦）"
+    ],
+    "display_label": "ヨーロッパ--ロシア（ソヴィエト連邦）",
+    "source": "jps_ndlc"
+  },
+  "KD242": {
+    "status": 200,
+    "code": "KD242",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD242",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--アメリカ--北アメリカ諸国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--アメリカ--北アメリカ諸国",
+    "source": "jps_ndlc"
+  },
+  "KD244": {
+    "status": 200,
+    "code": "KD244",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD244",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--アメリカ--中南米諸国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--アメリカ--中南米諸国",
+    "source": "jps_ndlc"
+  },
+  "KD251": {
+    "status": 200,
+    "code": "KD251",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD251",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--音楽史--楽曲解説"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--音楽史--楽曲解説",
+    "source": "jps_ndlc"
+  },
+  "KD254": {
+    "status": 200,
+    "code": "KD254",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD254",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽",
+    "source": "jps_ndlc"
+  },
+  "KD257": {
+    "status": 200,
+    "code": "KD257",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD257",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--楽器一般"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--楽器一般",
+    "source": "jps_ndlc"
+  },
+  "KD261": {
+    "status": 200,
+    "code": "KD261",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD261",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--オルガン（パイプオルガン）"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--オルガン（パイプオルガン）",
+    "source": "jps_ndlc"
+  },
+  "KD263": {
+    "status": 200,
+    "code": "KD263",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD263",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--弦楽器"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--弦楽器",
+    "source": "jps_ndlc"
+  },
+  "KD265": {
+    "status": 200,
+    "code": "KD265",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD265",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--管楽器"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--管楽器",
+    "source": "jps_ndlc"
+  },
+  "KD271": {
+    "status": 200,
+    "code": "KD271",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD271",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--打楽器"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--打楽器",
+    "source": "jps_ndlc"
+  },
+  "KD276": {
+    "status": 200,
+    "code": "KD276",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD276",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--室内楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--室内楽",
+    "source": "jps_ndlc"
+  },
+  "KD279": {
+    "status": 200,
+    "code": "KD279",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD279",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--管弦楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--管弦楽",
+    "source": "jps_ndlc"
+  },
+  "KD283": {
+    "status": 200,
+    "code": "KD283",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD283",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--吹奏楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--楽器・器楽--吹奏楽",
+    "source": "jps_ndlc"
+  },
+  "KD293": {
+    "status": 200,
+    "code": "KD293",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD293",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽",
+    "source": "jps_ndlc"
+  },
+  "KD296": {
+    "status": 200,
+    "code": "KD296",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD296",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--合唱"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--合唱",
+    "source": "jps_ndlc"
+  },
+  "KD299": {
+    "status": 200,
+    "code": "KD299",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD299",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--歌曲"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--歌曲",
+    "source": "jps_ndlc"
+  },
+  "KD313": {
+    "status": 200,
+    "code": "KD313",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD313",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--民謡・国民音楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--民謡・国民音楽",
+    "source": "jps_ndlc"
+  },
+  "KD320": {
+    "status": 200,
+    "code": "KD320",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD320",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--民謡・国民音楽--日本--沖繩"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--民謡・国民音楽--日本--沖繩",
+    "source": "jps_ndlc"
+  },
+  "KD331": {
+    "status": 200,
+    "code": "KD331",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD331",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--民謡・国民音楽--外国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--民謡・国民音楽--外国",
+    "source": "jps_ndlc"
+  },
+  "KD338": {
+    "status": 200,
+    "code": "KD338",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD338",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--劇音楽--オペラ"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--劇音楽--オペラ",
+    "source": "jps_ndlc"
+  },
+  "KD351": {
+    "status": 200,
+    "code": "KD351",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD351",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--声楽--宗教音楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--声楽--宗教音楽",
+    "source": "jps_ndlc"
+  },
+  "KD355": {
+    "status": 200,
+    "code": "KD355",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD355",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--音楽--レコード"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--音楽--レコード",
+    "source": "jps_ndlc"
+  },
+  "KD361": {
+    "status": 200,
+    "code": "KD361",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD361",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊",
+    "source": "jps_ndlc"
+  },
+  "KD363": {
+    "status": 200,
+    "code": "KD363",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD363",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）",
+    "source": "jps_ndlc"
+  },
+  "KD367": {
+    "status": 200,
+    "code": "KD367",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD367",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--日本--日本舞踊"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--日本--日本舞踊",
+    "source": "jps_ndlc"
+  },
+  "KD373": {
+    "status": 200,
+    "code": "KD373",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD373",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--日本--民俗舞踊--沖繩"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--日本--民俗舞踊--沖繩",
+    "source": "jps_ndlc"
+  },
+  "KD374": {
+    "status": 200,
+    "code": "KD374",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD374",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--日本--洋舞"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--日本--洋舞",
+    "source": "jps_ndlc"
+  },
+  "KD382": {
+    "status": 200,
+    "code": "KD382",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD382",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--ヨーロッパ諸国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--舞踊史（各国の舞踊）--ヨーロッパ諸国",
+    "source": "jps_ndlc"
+  },
+  "KD385": {
+    "status": 200,
+    "code": "KD385",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD385",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--バレエ"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--バレエ",
+    "source": "jps_ndlc"
+  },
+  "KD388": {
+    "status": 200,
+    "code": "KD388",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD388",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--舞踊--モダンダンス"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--舞踊--モダンダンス",
+    "source": "jps_ndlc"
+  },
+  "KD411": {
+    "status": 200,
+    "code": "KD411",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD411",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演劇"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演劇",
+    "source": "jps_ndlc"
+  },
+  "KD451": {
+    "status": 200,
+    "code": "KD451",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD451",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--能楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--能楽",
+    "source": "jps_ndlc"
+  },
+  "KD461": {
+    "status": 200,
+    "code": "KD461",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD461",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--能楽--謡曲"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--能楽--謡曲",
+    "source": "jps_ndlc"
+  },
+  "KD478": {
+    "status": 200,
+    "code": "KD478",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD478",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--人形浄瑠璃--人形・首"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--人形浄瑠璃--人形・首",
+    "source": "jps_ndlc"
+  },
+  "KD484": {
+    "status": 200,
+    "code": "KD484",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD484",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--歌舞伎--歌舞伎史"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演劇--演劇史--日本--歌舞伎--歌舞伎史",
+    "source": "jps_ndlc"
+  },
+  "KD6": {
+    "status": 200,
+    "code": "KD6",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD6",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--団体・研究機関"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--団体・研究機関",
+    "source": "jps_ndlc"
+  },
+  "KD641": {
+    "status": 200,
+    "code": "KD641",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD641",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--映画"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--映画",
+    "source": "jps_ndlc"
+  },
+  "KD831": {
+    "status": 200,
+    "code": "KD831",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD831",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演芸--講談・落語・漫談・漫才"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演芸--講談・落語・漫談・漫才",
+    "source": "jps_ndlc"
+  },
+  "KD871": {
+    "status": 200,
+    "code": "KD871",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD871",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--演芸--その他"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--演芸--その他",
+    "source": "jps_ndlc"
+  },
+  "KD9": {
+    "status": 200,
+    "code": "KD9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD9",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--名鑑・人名録"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--名鑑・人名録",
+    "source": "jps_ndlc"
+  },
+  "KD91": {
+    "status": 200,
+    "code": "KD91",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD91",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--芸能一般--外国"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--芸能一般--外国",
+    "source": "jps_ndlc"
+  },
+  "KD911": {
+    "status": 200,
+    "code": "KD911",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD911",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽",
+    "source": "jps_ndlc"
+  },
+  "KD913": {
+    "status": 200,
+    "code": "KD913",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD913",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--茶の湯"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--茶の湯",
+    "source": "jps_ndlc"
+  },
+  "KD921": {
+    "status": 200,
+    "code": "KD921",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD921",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--茶の湯--茶礼法・茶会"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--茶の湯--茶礼法・茶会",
+    "source": "jps_ndlc"
+  },
+  "KD924": {
+    "status": 200,
+    "code": "KD924",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD924",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--茶の湯--茶器・茶道具"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--茶の湯--茶器・茶道具",
+    "source": "jps_ndlc"
+  },
+  "KD931": {
+    "status": 200,
+    "code": "KD931",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD931",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--いけ花"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--いけ花",
+    "source": "jps_ndlc"
+  },
+  "KD943": {
+    "status": 200,
+    "code": "KD943",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD943",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--盆景・水石"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--盆景・水石",
+    "source": "jps_ndlc"
+  },
+  "KD945": {
+    "status": 200,
+    "code": "KD945",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD945",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--香道"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--香道",
+    "source": "jps_ndlc"
+  },
+  "KD958": {
+    "status": 200,
+    "code": "KD958",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD958",
+    "labels": [
+      "音楽・舞踊・演劇・娯楽--趣味・娯楽--室内遊戯--その他"
+    ],
+    "display_label": "音楽・舞踊・演劇・娯楽--趣味・娯楽--室内遊戯--その他",
+    "source": "jps_ndlc"
+  },
+  "KE12": {
+    "status": 200,
+    "code": "KE12",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KE12",
+    "labels": [
+      "言語一般--言語・言語学"
+    ],
+    "display_label": "言語一般--言語・言語学",
+    "source": "jps_ndlc"
+  },
+  "KE62": {
+    "status": 200,
+    "code": "KE62",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KE62",
+    "labels": [
+      "各地域の言語--アジア"
+    ],
+    "display_label": "各地域の言語--アジア",
+    "source": "jps_ndlc"
+  },
+  "KE94": {
+    "status": 200,
+    "code": "KE94",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KE94",
+    "labels": [
+      "言語一般--語彙--辞典"
+    ],
+    "display_label": "言語一般--語彙--辞典",
+    "source": "jps_ndlc"
+  },
+  "KF11": {
+    "status": 200,
+    "code": "KF11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF11",
+    "labels": [
+      "辞典・便覧類--辞典・便覧類--便覧"
+    ],
+    "display_label": "辞典・便覧類--辞典・便覧類--便覧",
+    "source": "jps_ndlc"
+  },
+  "KF121": {
+    "status": 200,
+    "code": "KF121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF121",
+    "labels": [
+      "日本語--方言"
+    ],
+    "display_label": "日本語--方言",
+    "source": "jps_ndlc"
+  },
+  "KF125": {
+    "status": 200,
+    "code": "KF125",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF125",
+    "labels": [
+      "日本語--方言--中部地方"
+    ],
+    "display_label": "日本語--方言--中部地方",
+    "source": "jps_ndlc"
+  },
+  "KF127": {
+    "status": 200,
+    "code": "KF127",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF127",
+    "labels": [
+      "日本語--方言--中国地方"
+    ],
+    "display_label": "日本語--方言--中国地方",
+    "source": "jps_ndlc"
+  },
+  "KF129": {
+    "status": 200,
+    "code": "KF129",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF129",
+    "labels": [
+      "日本語--方言--九州地方"
+    ],
+    "display_label": "日本語--方言--九州地方",
+    "source": "jps_ndlc"
+  },
+  "KF131": {
+    "status": 200,
+    "code": "KF131",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF131",
+    "labels": [
+      "日本語--方言--沖繩（琉球）"
+    ],
+    "display_label": "日本語--方言--沖繩（琉球）",
+    "source": "jps_ndlc"
+  },
+  "KF15": {
+    "status": 200,
+    "code": "KF15",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF15",
+    "labels": [
+      "（日本語--総合）--日本語--合集"
+    ],
+    "display_label": "（日本語--総合）--日本語--合集",
+    "source": "jps_ndlc"
+  },
+  "KF151": {
+    "status": 200,
+    "code": "KF151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF151",
+    "labels": [
+      "日本語--言語生活--作文・書式"
+    ],
+    "display_label": "日本語--言語生活--作文・書式",
+    "source": "jps_ndlc"
+  },
+  "KF19": {
+    "status": 200,
+    "code": "KF19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF19",
+    "labels": [
+      "（日本語--総合）--日本語--雑"
+    ],
+    "display_label": "（日本語--総合）--日本語--雑",
+    "source": "jps_ndlc"
+  },
+  "KF21": {
+    "status": 200,
+    "code": "KF21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF21",
+    "labels": [
+      "日本語"
+    ],
+    "display_label": "日本語",
+    "source": "jps_ndlc"
+  },
+  "KF22": {
+    "status": 200,
+    "code": "KF22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF22",
+    "labels": [
+      "日本語--日本語--国語学"
+    ],
+    "display_label": "日本語--日本語--国語学",
+    "source": "jps_ndlc"
+  },
+  "KF25": {
+    "status": 200,
+    "code": "KF25",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF25",
+    "labels": [
+      "日本語--日本語--国語学史"
+    ],
+    "display_label": "日本語--日本語--国語学史",
+    "source": "jps_ndlc"
+  },
+  "KF3": {
+    "status": 200,
+    "code": "KF3",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF3",
+    "labels": [
+      "辞典・便覧類--辞典・便覧類--国語辞典"
+    ],
+    "display_label": "辞典・便覧類--辞典・便覧類--国語辞典",
+    "source": "jps_ndlc"
+  },
+  "KF31": {
+    "status": 200,
+    "code": "KF31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF31",
+    "labels": [
+      "日本語--日本語--国語教育"
+    ],
+    "display_label": "日本語--日本語--国語教育",
+    "source": "jps_ndlc"
+  },
+  "KF32": {
+    "status": 200,
+    "code": "KF32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF32",
+    "labels": [
+      "日本語--日本語--国語政策"
+    ],
+    "display_label": "日本語--日本語--国語政策",
+    "source": "jps_ndlc"
+  },
+  "KF35": {
+    "status": 200,
+    "code": "KF35",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF35",
+    "labels": [
+      "日本語--国語史"
+    ],
+    "display_label": "日本語--国語史",
+    "source": "jps_ndlc"
+  },
+  "KF41": {
+    "status": 200,
+    "code": "KF41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF41",
+    "labels": [
+      "日本語--音声・音韻"
+    ],
+    "display_label": "日本語--音声・音韻",
+    "source": "jps_ndlc"
+  },
+  "KF43": {
+    "status": 200,
+    "code": "KF43",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF43",
+    "labels": [
+      "日本語--文字"
+    ],
+    "display_label": "日本語--文字",
+    "source": "jps_ndlc"
+  },
+  "KF45": {
+    "status": 200,
+    "code": "KF45",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF45",
+    "labels": [
+      "日本語--文字--漢字"
+    ],
+    "display_label": "日本語--文字--漢字",
+    "source": "jps_ndlc"
+  },
+  "KF52": {
+    "status": 200,
+    "code": "KF52",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF52",
+    "labels": [
+      "日本語--文字--訓点・ヲコト点"
+    ],
+    "display_label": "日本語--文字--訓点・ヲコト点",
+    "source": "jps_ndlc"
+  },
+  "KF71": {
+    "status": 200,
+    "code": "KF71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF71",
+    "labels": [
+      "日本語--文法"
+    ],
+    "display_label": "日本語--文法",
+    "source": "jps_ndlc"
+  },
+  "KF72": {
+    "status": 200,
+    "code": "KF72",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF72",
+    "labels": [
+      "日本語--文法--品詞"
+    ],
+    "display_label": "日本語--文法--品詞",
+    "source": "jps_ndlc"
+  },
+  "KF81": {
+    "status": 200,
+    "code": "KF81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF81",
+    "labels": [
+      "日本語--文法--文・文章"
+    ],
+    "display_label": "日本語--文法--文・文章",
+    "source": "jps_ndlc"
+  },
+  "KF91": {
+    "status": 200,
+    "code": "KF91",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF91",
+    "labels": [
+      "日本語--語彙"
+    ],
+    "display_label": "日本語--語彙",
+    "source": "jps_ndlc"
+  },
+  "KF92": {
+    "status": 200,
+    "code": "KF92",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF92",
+    "labels": [
+      "日本語--語彙--語源"
+    ],
+    "display_label": "日本語--語彙--語源",
+    "source": "jps_ndlc"
+  },
+  "KF93": {
+    "status": 200,
+    "code": "KF93",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KF93",
+    "labels": [
+      "日本語--語彙--辞典"
+    ],
+    "display_label": "日本語--語彙--辞典",
+    "source": "jps_ndlc"
+  },
+  "KG1": {
+    "status": 200,
+    "code": "KG1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG1",
+    "labels": [
+      "日本文学--書誌"
+    ],
+    "display_label": "日本文学--書誌",
+    "source": "jps_ndlc"
+  },
+  "KG11": {
+    "status": 200,
+    "code": "KG11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG11",
+    "labels": [
+      "日本文学"
+    ],
+    "display_label": "日本文学",
+    "source": "jps_ndlc"
+  },
+  "KG12": {
+    "status": 200,
+    "code": "KG12",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG12",
+    "labels": [
+      "日本文学--文学史・批評"
+    ],
+    "display_label": "日本文学--文学史・批評",
+    "source": "jps_ndlc"
+  },
+  "KG244": {
+    "status": 200,
+    "code": "KG244",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG244",
+    "labels": [
+      "日本文学--文学史・批評--近世--和歌"
+    ],
+    "display_label": "日本文学--文学史・批評--近世--和歌",
+    "source": "jps_ndlc"
+  },
+  "KG294": {
+    "status": 200,
+    "code": "KG294",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG294",
+    "labels": [
+      "日本文学--文学史・批評--近世--随筆"
+    ],
+    "display_label": "日本文学--文学史・批評--近世--随筆",
+    "source": "jps_ndlc"
+  },
+  "KG411": {
+    "status": 200,
+    "code": "KG411",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG411",
+    "labels": [
+      "日本文学--文学史・批評--近代--児童文学"
+    ],
+    "display_label": "日本文学--文学史・批評--近代--児童文学",
+    "source": "jps_ndlc"
+  },
+  "KG725": {
+    "status": 200,
+    "code": "KG725",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG725",
+    "labels": [
+      "日本文学--文学史・批評--詩歌--歌謡・民謡"
+    ],
+    "display_label": "日本文学--文学史・批評--詩歌--歌謡・民謡",
+    "source": "jps_ndlc"
+  },
+  "KG736": {
+    "status": 200,
+    "code": "KG736",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG736",
+    "labels": [
+      "日本文学--文学史・批評--語りもの"
+    ],
+    "display_label": "日本文学--文学史・批評--語りもの",
+    "source": "jps_ndlc"
+  },
+  "KG815": {
+    "status": 200,
+    "code": "KG815",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG815",
+    "labels": [
+      "漢詩文"
+    ],
+    "display_label": "漢詩文",
+    "source": "jps_ndlc"
+  },
+  "KG821": {
+    "status": 200,
+    "code": "KG821",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG821",
+    "labels": [
+      "漢詩文--中世"
+    ],
+    "display_label": "漢詩文--中世",
+    "source": "jps_ndlc"
+  },
+  "KG831": {
+    "status": 200,
+    "code": "KG831",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG831",
+    "labels": [
+      "漢詩文--漢詩文作法"
+    ],
+    "display_label": "漢詩文--漢詩文作法",
+    "source": "jps_ndlc"
+  },
+  "KJ12": {
+    "status": 200,
+    "code": "KJ12",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KJ12",
+    "labels": [
+      "アイヌ語--辞典類"
+    ],
+    "display_label": "アイヌ語--辞典類",
+    "source": "jps_ndlc"
+  },
+  "KJ13": {
+    "status": 200,
+    "code": "KJ13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KJ13",
+    "labels": [
+      "アイヌ語"
+    ],
+    "display_label": "アイヌ語",
+    "source": "jps_ndlc"
+  },
+  "KJ43": {
+    "status": 200,
+    "code": "KJ43",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KJ43",
+    "labels": [
+      "朝鮮語・朝鮮文学--朝鮮語"
+    ],
+    "display_label": "朝鮮語・朝鮮文学--朝鮮語",
+    "source": "jps_ndlc"
+  },
+  "KJ51": {
+    "status": 200,
+    "code": "KJ51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KJ51",
+    "labels": [
+      "朝鮮語・朝鮮文学--朝鮮文学"
+    ],
+    "display_label": "朝鮮語・朝鮮文学--朝鮮文学",
+    "source": "jps_ndlc"
+  },
+  "KJ52": {
+    "status": 200,
+    "code": "KJ52",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KJ52",
+    "labels": [
+      "朝鮮語・朝鮮文学--朝鮮文学--文学史・批評"
+    ],
+    "display_label": "朝鮮語・朝鮮文学--朝鮮文学--文学史・批評",
+    "source": "jps_ndlc"
+  },
+  "KK11": {
+    "status": 200,
+    "code": "KK11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KK11",
+    "labels": [
+      "中国語--書誌"
+    ],
+    "display_label": "中国語--書誌",
+    "source": "jps_ndlc"
+  },
+  "KK13": {
+    "status": 200,
+    "code": "KK13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KK13",
+    "labels": [
+      "中国語"
+    ],
+    "display_label": "中国語",
+    "source": "jps_ndlc"
+  },
+  "KK22": {
+    "status": 200,
+    "code": "KK22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KK22",
+    "labels": [
+      "中国語--音声・音韻"
+    ],
+    "display_label": "中国語--音声・音韻",
+    "source": "jps_ndlc"
+  },
+  "KK24": {
+    "status": 200,
+    "code": "KK24",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KK24",
+    "labels": [
+      "中国語--文字"
+    ],
+    "display_label": "中国語--文字",
+    "source": "jps_ndlc"
+  },
+  "KK27": {
+    "status": 200,
+    "code": "KK27",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KK27",
+    "labels": [
+      "中国語--文法"
+    ],
+    "display_label": "中国語--文法",
+    "source": "jps_ndlc"
+  },
+  "KK61": {
+    "status": 200,
+    "code": "KK61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KK61",
+    "labels": [
+      "中国文学--書誌"
+    ],
+    "display_label": "中国文学--書誌",
+    "source": "jps_ndlc"
+  },
+  "M121": {
+    "status": 200,
+    "code": "M121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/M121",
+    "labels": [
+      "科学技術一般--サイバネティックス・情報理論"
+    ],
+    "display_label": "科学技術一般--サイバネティックス・情報理論",
+    "source": "jps_ndlc"
+  },
+  "M151": {
+    "status": 200,
+    "code": "M151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/M151",
+    "labels": [
+      "科学技術一般--データ処理・計算機一般"
+    ],
+    "display_label": "科学技術一般--データ処理・計算機一般",
+    "source": "jps_ndlc"
+  },
+  "M154": {
+    "status": 200,
+    "code": "M154",
+    "uri": "http://id.ndl.go.jp/class/ndlc/M154",
+    "labels": [
+      "データ処理・計算機一般--電子計算機システム"
+    ],
+    "display_label": "データ処理・計算機一般--電子計算機システム",
+    "source": "jps_ndlc"
+  },
+  "M159": {
+    "status": 200,
+    "code": "M159",
+    "uri": "http://id.ndl.go.jp/class/ndlc/M159",
+    "labels": [
+      "データ処理・計算機一般--電子計算機システム--ディジタル計算機--プログラミング"
+    ],
+    "display_label": "データ処理・計算機一般--電子計算機システム--ディジタル計算機--プログラミング",
+    "source": "jps_ndlc"
+  },
+  "M19": {
+    "status": 200,
+    "code": "M19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/M19",
+    "labels": [
+      "科学技術一般--雑"
+    ],
+    "display_label": "科学技術一般--雑",
+    "source": "jps_ndlc"
+  },
+  "NA217": {
+    "status": 200,
+    "code": "NA217",
+    "uri": "http://id.ndl.go.jp/class/ndlc/NA217",
+    "labels": [
+      "建設工学--都市工学・衛生工学--衛生"
+    ],
+    "display_label": "建設工学--都市工学・衛生工学--衛生",
+    "source": "jps_ndlc"
+  },
+  "NA23": {
+    "status": 200,
+    "code": "NA23",
+    "uri": "http://id.ndl.go.jp/class/ndlc/NA23",
+    "labels": [
+      "建設工学--土木工学一般"
+    ],
+    "display_label": "建設工学--土木工学一般",
+    "source": "jps_ndlc"
+  },
+  "NG41": {
+    "status": 200,
+    "code": "NG41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/NG41",
+    "labels": [
+      "原子力工学--原子炉"
+    ],
+    "display_label": "原子力工学--原子炉",
+    "source": "jps_ndlc"
+  },
+  "PA1": {
+    "status": 200,
+    "code": "PA1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/PA1",
+    "labels": [
+      "化学・化学工業--書誌"
+    ],
+    "display_label": "化学・化学工業--書誌",
+    "source": "jps_ndlc"
+  },
+  "PA312": {
+    "status": 200,
+    "code": "PA312",
+    "uri": "http://id.ndl.go.jp/class/ndlc/PA312",
+    "labels": [
+      "化学・化学工業--有機化学・有機化学工業--有機化学一般"
+    ],
+    "display_label": "化学・化学工業--有機化学・有機化学工業--有機化学一般",
+    "source": "jps_ndlc"
+  },
+  "PD251": {
+    "status": 200,
+    "code": "PD251",
+    "uri": "http://id.ndl.go.jp/class/ndlc/PD251",
+    "labels": [
+      "金属工学・鉱山工学--石炭"
+    ],
+    "display_label": "金属工学・鉱山工学--石炭",
+    "source": "jps_ndlc"
+  },
+  "RA254": {
+    "status": 200,
+    "code": "RA254",
+    "uri": "http://id.ndl.go.jp/class/ndlc/RA254",
+    "labels": [
+      "生物学--植物--生態・分類--植物相・植物誌"
+    ],
+    "display_label": "生物学--植物--生態・分類--植物相・植物誌",
+    "source": "jps_ndlc"
+  },
+  "RA341": {
+    "status": 200,
+    "code": "RA341",
+    "uri": "http://id.ndl.go.jp/class/ndlc/RA341",
+    "labels": [
+      "植物各論--顕花植物"
+    ],
+    "display_label": "植物各論--顕花植物",
+    "source": "jps_ndlc"
+  },
+  "RA5": {
+    "status": 200,
+    "code": "RA5",
+    "uri": "http://id.ndl.go.jp/class/ndlc/RA5",
+    "labels": [
+      "図鑑--植物"
+    ],
+    "display_label": "図鑑--植物",
+    "source": "jps_ndlc"
+  },
+  "RA518": {
+    "status": 200,
+    "code": "RA518",
+    "uri": "http://id.ndl.go.jp/class/ndlc/RA518",
+    "labels": [
+      "動物各論--無脊椎動物--扁形動物"
+    ],
+    "display_label": "動物各論--無脊椎動物--扁形動物",
+    "source": "jps_ndlc"
+  },
+  "RB21": {
+    "status": 200,
+    "code": "RB21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/RB21",
+    "labels": [
+      "農林水産学--農林水産"
+    ],
+    "display_label": "農林水産学--農林水産",
+    "source": "jps_ndlc"
+  },
+  "SA41": {
+    "status": 200,
+    "code": "SA41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/SA41",
+    "labels": [
+      "人類学--形質人類学--化石人類・人類の起源"
+    ],
+    "display_label": "人類学--形質人類学--化石人類・人類の起源",
+    "source": "jps_ndlc"
+  },
+  "SC361": {
+    "status": 200,
+    "code": "SC361",
+    "uri": "http://id.ndl.go.jp/class/ndlc/SC361",
+    "labels": [
+      "医学--精神神経科学"
+    ],
+    "display_label": "医学--精神神経科学",
+    "source": "jps_ndlc"
+  },
+  "SC61": {
+    "status": 200,
+    "code": "SC61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/SC61",
+    "labels": [
+      "医学--解剖学"
+    ],
+    "display_label": "医学--解剖学",
+    "source": "jps_ndlc"
+  },
+  "SC661": {
+    "status": 200,
+    "code": "SC661",
+    "uri": "http://id.ndl.go.jp/class/ndlc/SC661",
+    "labels": [
+      "医学--耳鼻咽喉科学--咽喉"
+    ],
+    "display_label": "医学--耳鼻咽喉科学--咽喉",
+    "source": "jps_ndlc"
+  },
+  "SC677": {
+    "status": 200,
+    "code": "SC677",
+    "uri": "http://id.ndl.go.jp/class/ndlc/SC677",
+    "labels": [
+      "医学--歯科学・口腔外科学--歯科学--保存・補綴・矯正"
+    ],
+    "display_label": "医学--歯科学・口腔外科学--歯科学--保存・補綴・矯正",
+    "source": "jps_ndlc"
+  },
+  "UA11": {
+    "status": 200,
+    "code": "UA11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UA11",
+    "labels": [
+      "学術一般"
+    ],
+    "display_label": "学術一般",
+    "source": "jps_ndlc"
+  },
+  "UA21": {
+    "status": 200,
+    "code": "UA21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UA21",
+    "labels": [
+      "学術一般--調査研究一般"
+    ],
+    "display_label": "学術一般--調査研究一般",
+    "source": "jps_ndlc"
+  },
+  "UC813": {
+    "status": 200,
+    "code": "UC813",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UC813",
+    "labels": [
+      "ジャーナリズム--執筆・著作法--論文・記事・リポートの書き方"
+    ],
+    "display_label": "ジャーナリズム--執筆・著作法--論文・記事・リポートの書き方",
+    "source": "jps_ndlc"
+  },
+  "UE111": {
+    "status": 200,
+    "code": "UE111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UE111",
+    "labels": [
+      "出版--図書販売"
+    ],
+    "display_label": "出版--図書販売",
+    "source": "jps_ndlc"
+  },
+  "UE17": {
+    "status": 200,
+    "code": "UE17",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UE17",
+    "labels": [
+      "出版--出版史・事情--日本"
+    ],
+    "display_label": "出版--出版史・事情--日本",
+    "source": "jps_ndlc"
+  },
+  "UE31": {
+    "status": 200,
+    "code": "UE31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UE31",
+    "labels": [
+      "出版--出版史・事情--ヨーロッパ"
+    ],
+    "display_label": "出版--出版史・事情--ヨーロッパ",
+    "source": "jps_ndlc"
+  },
+  "UE57": {
+    "status": 200,
+    "code": "UE57",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UE57",
+    "labels": [
+      "出版--出版業"
+    ],
+    "display_label": "出版--出版業",
+    "source": "jps_ndlc"
+  },
+  "UE71": {
+    "status": 200,
+    "code": "UE71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UE71",
+    "labels": [
+      "出版--造本--装本"
+    ],
+    "display_label": "出版--造本--装本",
+    "source": "jps_ndlc"
+  },
+  "UG47": {
+    "status": 200,
+    "code": "UG47",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UG47",
+    "labels": [
+      "読書--読書指導--名著・古典"
+    ],
+    "display_label": "読書--読書指導--名著・古典",
+    "source": "jps_ndlc"
+  },
+  "UL31": {
+    "status": 200,
+    "code": "UL31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UL31",
+    "labels": [
+      "図書館・情報センター--ドキュメンテーション"
+    ],
+    "display_label": "図書館・情報センター--ドキュメンテーション",
+    "source": "jps_ndlc"
+  },
+  "UL581": {
+    "status": 200,
+    "code": "UL581",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UL581",
+    "labels": [
+      "図書館・情報センター--資料の取扱（一般）--聴覚資料"
+    ],
+    "display_label": "図書館・情報センター--資料の取扱（一般）--聴覚資料",
+    "source": "jps_ndlc"
+  },
+  "UM11": {
+    "status": 200,
+    "code": "UM11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UM11",
+    "labels": [
+      "図書・書誌学"
+    ],
+    "display_label": "図書・書誌学",
+    "source": "jps_ndlc"
+  },
+  "UM2": {
+    "status": 200,
+    "code": "UM2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UM2",
+    "labels": [
+      "図書・書誌学--辞典・便覧類"
+    ],
+    "display_label": "図書・書誌学--辞典・便覧類",
+    "source": "jps_ndlc"
+  },
+  "UM24": {
+    "status": 200,
+    "code": "UM24",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UM24",
+    "labels": [
+      "図書・書誌学--刊本--日本"
+    ],
+    "display_label": "図書・書誌学--刊本--日本",
+    "source": "jps_ndlc"
+  },
+  "UM81": {
+    "status": 200,
+    "code": "UM81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UM81",
+    "labels": [
+      "図書・書誌学--叢書類"
+    ],
+    "display_label": "図書・書誌学--叢書類",
+    "source": "jps_ndlc"
+  },
+  "UP111": {
+    "status": 200,
+    "code": "UP111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP111",
+    "labels": [
+      "蔵書目録--日本"
+    ],
+    "display_label": "蔵書目録--日本",
+    "source": "jps_ndlc"
+  },
+  "UP171": {
+    "status": 200,
+    "code": "UP171",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP171",
+    "labels": [
+      "蔵書目録--個人の蔵書・集書目録"
+    ],
+    "display_label": "蔵書目録--個人の蔵書・集書目録",
+    "source": "jps_ndlc"
+  },
+  "UP21": {
+    "status": 200,
+    "code": "UP21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP21",
+    "labels": [
+      "一般書誌--出版社目録"
+    ],
+    "display_label": "一般書誌--出版社目録",
+    "source": "jps_ndlc"
+  },
+  "UP27": {
+    "status": 200,
+    "code": "UP27",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP27",
+    "labels": [
+      "一般書誌--販売目録--古本"
+    ],
+    "display_label": "一般書誌--販売目録--古本",
+    "source": "jps_ndlc"
+  },
+  "UP3": {
+    "status": 200,
+    "code": "UP3",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP3",
+    "labels": [
+      "一般書誌--全国書誌--日本"
+    ],
+    "display_label": "一般書誌--全国書誌--日本",
+    "source": "jps_ndlc"
+  },
+  "UP41": {
+    "status": 200,
+    "code": "UP41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP41",
+    "labels": [
+      "参考書誌--参考図書目録"
+    ],
+    "display_label": "参考書誌--参考図書目録",
+    "source": "jps_ndlc"
+  },
+  "UP49": {
+    "status": 200,
+    "code": "UP49",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP49",
+    "labels": [
+      "参考書誌--選定・良書目録--児童図書目録"
+    ],
+    "display_label": "参考書誌--選定・良書目録--児童図書目録",
+    "source": "jps_ndlc"
+  },
+  "UP5": {
+    "status": 200,
+    "code": "UP5",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP5",
+    "labels": [
+      "一般書誌--全国書誌--中国"
+    ],
+    "display_label": "一般書誌--全国書誌--中国",
+    "source": "jps_ndlc"
+  },
+  "UP54": {
+    "status": 200,
+    "code": "UP54",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP54",
+    "labels": [
+      "参考書誌--雑誌記事・論文索引"
+    ],
+    "display_label": "参考書誌--雑誌記事・論文索引",
+    "source": "jps_ndlc"
+  },
+  "UP72": {
+    "status": 200,
+    "code": "UP72",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP72",
+    "labels": [
+      "各種の書誌--稀書目録"
+    ],
+    "display_label": "各種の書誌--稀書目録",
+    "source": "jps_ndlc"
+  },
+  "UP74": {
+    "status": 200,
+    "code": "UP74",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP74",
+    "labels": [
+      "各種の書誌--稀書目録--図録・書影集"
+    ],
+    "display_label": "各種の書誌--稀書目録--図録・書影集",
+    "source": "jps_ndlc"
+  },
+  "UP83": {
+    "status": 200,
+    "code": "UP83",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UP83",
+    "labels": [
+      "各種の書誌--その他"
+    ],
+    "display_label": "各種の書誌--その他",
+    "source": "jps_ndlc"
+  },
+  "UT61": {
+    "status": 200,
+    "code": "UT61",
+    "uri": "http://id.ndl.go.jp/class/ndlc/UT61",
+    "labels": [
+      "博士論文要旨集"
+    ],
+    "display_label": "博士論文要旨集",
+    "source": "jps_ndlc"
+  },
+  "VA201": {
+    "status": 200,
+    "code": "VA201",
+    "uri": "http://id.ndl.go.jp/class/ndlc/VA201",
+    "labels": [
+      "簡易整理資料--図書"
+    ],
+    "display_label": "簡易整理資料--図書",
+    "source": "jps_ndlc"
+  },
+  "VE801": {
+    "status": 200,
+    "code": "VE801",
+    "uri": "http://id.ndl.go.jp/class/ndlc/VE801",
+    "labels": [
+      "刊行物　平成13年度以前収集分--刊行物　第一次（主として昭和59年度～60年度）収集分"
+    ],
+    "display_label": "刊行物　平成13年度以前収集分--刊行物　第一次（主として昭和59年度～60年度）収集分",
+    "source": "jps_ndlc"
+  },
+  "VG1": {
+    "status": 200,
+    "code": "VG1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/VG1",
+    "labels": [
+      "その他の特別コレクション II--布川文庫"
+    ],
+    "display_label": "その他の特別コレクション II--布川文庫",
+    "source": "jps_ndlc"
+  },
+  "VG2": {
+    "status": 200,
+    "code": "VG2",
+    "uri": "http://id.ndl.go.jp/class/ndlc/VG2",
+    "labels": [
+      "その他の特別コレクション II--加藤まことコレクション"
+    ],
+    "display_label": "その他の特別コレクション II--加藤まことコレクション",
+    "source": "jps_ndlc"
+  },
+  "W177": {
+    "status": 200,
+    "code": "W177",
+    "uri": "http://id.ndl.go.jp/class/ndlc/W177",
+    "labels": [
+      "和古書--芸術--演劇--古代・中世芸能"
+    ],
+    "display_label": "和古書--芸術--演劇--古代・中世芸能",
+    "source": "jps_ndlc"
+  },
+  "W424": {
+    "status": 200,
+    "code": "W424",
+    "uri": "http://id.ndl.go.jp/class/ndlc/W424",
+    "labels": [
+      "和古書--諸芸・家事--盆栽・盆景"
+    ],
+    "display_label": "和古書--諸芸・家事--盆栽・盆景",
+    "source": "jps_ndlc"
+  },
+  "W8": {
+    "status": 200,
+    "code": "W8",
+    "uri": "http://id.ndl.go.jp/class/ndlc/W8",
+    "labels": [
+      "和古書--宗教--仏教"
+    ],
+    "display_label": "和古書--宗教--仏教",
+    "source": "jps_ndlc"
+  },
+  "W991": {
+    "status": 200,
+    "code": "W991",
+    "uri": "http://id.ndl.go.jp/class/ndlc/W991",
+    "labels": [
+      "特殊形態本--大型本"
+    ],
+    "display_label": "特殊形態本--大型本",
+    "source": "jps_ndlc"
+  },
+  "Y1": {
+    "status": 200,
+    "code": "Y1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y1",
+    "labels": [
+      "児童図書--政治・経済・産業・社会"
+    ],
+    "display_label": "児童図書--政治・経済・産業・社会",
+    "source": "jps_ndlc"
+  },
+  "Y11": {
+    "status": 200,
+    "code": "Y11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y11",
+    "labels": [
+      "児童図書--科学・技術"
+    ],
+    "display_label": "児童図書--科学・技術",
+    "source": "jps_ndlc"
+  },
+  "Y12": {
+    "status": 200,
+    "code": "Y12",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y12",
+    "labels": [
+      "児童図書--スポーツ・遊戯"
+    ],
+    "display_label": "児童図書--スポーツ・遊戯",
+    "source": "jps_ndlc"
+  },
+  "Y133": {
+    "status": 200,
+    "code": "Y133",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y133",
+    "labels": [
+      "官庁資料（簡易整理資料）--外国（日本語の小冊子）"
+    ],
+    "display_label": "官庁資料（簡易整理資料）--外国（日本語の小冊子）",
+    "source": "jps_ndlc"
+  },
+  "Y141": {
+    "status": 200,
+    "code": "Y141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y141",
+    "labels": [
+      "官庁資料（簡易整理資料）--国際機関"
+    ],
+    "display_label": "官庁資料（簡易整理資料）--国際機関",
+    "source": "jps_ndlc"
+  },
+  "Y155": {
+    "status": 200,
+    "code": "Y155",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y155",
+    "labels": [
+      "補助金による研究成果報告書--厚生科学研究報告書"
+    ],
+    "display_label": "補助金による研究成果報告書--厚生科学研究報告書",
+    "source": "jps_ndlc"
+  },
+  "Y31": {
+    "status": 200,
+    "code": "Y31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y31",
+    "labels": [
+      "学習および受験参考書・入学試験問題集--一般"
+    ],
+    "display_label": "学習および受験参考書・入学試験問題集--一般",
+    "source": "jps_ndlc"
+  },
+  "Y32": {
+    "status": 200,
+    "code": "Y32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y32",
+    "labels": [
+      "学習および受験参考書・入学試験問題集--小学校参考書・中学校受験書・中学校入学案内"
+    ],
+    "display_label": "学習および受験参考書・入学試験問題集--小学校参考書・中学校受験書・中学校入学案内",
+    "source": "jps_ndlc"
+  },
+  "Y41": {
+    "status": 200,
+    "code": "Y41",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y41",
+    "labels": [
+      "高等学校参考書・大学受験書・大学入学案内--芸術"
+    ],
+    "display_label": "高等学校参考書・大学受験書・大学入学案内--芸術",
+    "source": "jps_ndlc"
+  },
+  "Y45": {
+    "status": 200,
+    "code": "Y45",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y45",
+    "labels": [
+      "語学学習用テキスト--英語"
+    ],
+    "display_label": "語学学習用テキスト--英語",
+    "source": "jps_ndlc"
+  },
+  "Y46": {
+    "status": 200,
+    "code": "Y46",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y46",
+    "labels": [
+      "語学学習用テキスト--ドイツ語"
+    ],
+    "display_label": "語学学習用テキスト--ドイツ語",
+    "source": "jps_ndlc"
+  },
+  "Y5": {
+    "status": 200,
+    "code": "Y5",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y5",
+    "labels": [
+      "児童図書--教育・文化・宗教・道徳"
+    ],
+    "display_label": "児童図書--教育・文化・宗教・道徳",
+    "source": "jps_ndlc"
+  },
+  "Y52": {
+    "status": 200,
+    "code": "Y52",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y52",
+    "labels": [
+      "試験問題集・就職案内--公務員試験（国家・地方）"
+    ],
+    "display_label": "試験問題集・就職案内--公務員試験（国家・地方）",
+    "source": "jps_ndlc"
+  },
+  "Y54": {
+    "status": 200,
+    "code": "Y54",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y54",
+    "labels": [
+      "試験問題集・就職案内--事務系統の資格試験"
+    ],
+    "display_label": "試験問題集・就職案内--事務系統の資格試験",
+    "source": "jps_ndlc"
+  },
+  "Y55": {
+    "status": 200,
+    "code": "Y55",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y55",
+    "labels": [
+      "試験問題集・就職案内--教育系統の資格試験"
+    ],
+    "display_label": "試験問題集・就職案内--教育系統の資格試験",
+    "source": "jps_ndlc"
+  },
+  "Y59": {
+    "status": 200,
+    "code": "Y59",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y59",
+    "labels": [
+      "試験問題集・就職案内--スポーツ系統その他の資格試験"
+    ],
+    "display_label": "試験問題集・就職案内--スポーツ系統その他の資格試験",
+    "source": "jps_ndlc"
+  },
+  "Y7": {
+    "status": 200,
+    "code": "Y7",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y7",
+    "labels": [
+      "児童図書--文学・語学（新書・文庫形態）"
+    ],
+    "display_label": "児童図書--文学・語学（新書・文庫形態）",
+    "source": "jps_ndlc"
+  },
+  "Y72": {
+    "status": 200,
+    "code": "Y72",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y72",
+    "labels": [
+      "家庭書・娯楽書--服飾・裁縫・手芸"
+    ],
+    "display_label": "家庭書・娯楽書--服飾・裁縫・手芸",
+    "source": "jps_ndlc"
+  },
+  "Y74": {
+    "status": 200,
+    "code": "Y74",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y74",
+    "labels": [
+      "家庭書・娯楽書--住居・家具・調度"
+    ],
+    "display_label": "家庭書・娯楽書--住居・家具・調度",
+    "source": "jps_ndlc"
+  },
+  "Y75": {
+    "status": 200,
+    "code": "Y75",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y75",
+    "labels": [
+      "家庭書・娯楽書--家庭医学"
+    ],
+    "display_label": "家庭書・娯楽書--家庭医学",
+    "source": "jps_ndlc"
+  },
+  "Y8": {
+    "status": 200,
+    "code": "Y8",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y8",
+    "labels": [
+      "児童図書--文学・語学"
+    ],
+    "display_label": "児童図書--文学・語学",
+    "source": "jps_ndlc"
+  },
+  "Y81": {
+    "status": 200,
+    "code": "Y81",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y81",
+    "labels": [
+      "家庭書・娯楽書--小説類"
+    ],
+    "display_label": "家庭書・娯楽書--小説類",
+    "source": "jps_ndlc"
+  },
+  "Y85": {
+    "status": 200,
+    "code": "Y85",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y85",
+    "labels": [
+      "簡易整理資料--風俗本"
+    ],
+    "display_label": "簡易整理資料--風俗本",
+    "source": "jps_ndlc"
+  },
+  "Y86": {
+    "status": 200,
+    "code": "Y86",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y86",
+    "labels": [
+      "簡易整理資料--布教書"
+    ],
+    "display_label": "簡易整理資料--布教書",
+    "source": "jps_ndlc"
+  },
+  "Y995": {
+    "status": 200,
+    "code": "Y995",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y995",
+    "labels": [
+      "その他--別置措置洋資料"
+    ],
+    "display_label": "その他--別置措置洋資料",
+    "source": "jps_ndlc"
+  },
+  "YL291": {
+    "status": 200,
+    "code": "YL291",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YL291",
+    "labels": [
+      "ビデオカセット--ビデオソフト目録"
+    ],
+    "display_label": "ビデオカセット--ビデオソフト目録",
+    "source": "jps_ndlc"
+  },
+  "YM1": {
+    "status": 200,
+    "code": "YM1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM1",
+    "labels": [
+      "楽譜--書誌"
+    ],
+    "display_label": "楽譜--書誌",
+    "source": "jps_ndlc"
+  },
+  "YM111": {
+    "status": 200,
+    "code": "YM111",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM111",
+    "labels": [
+      "楽譜--器楽--合奏"
+    ],
+    "display_label": "楽譜--器楽--合奏",
+    "source": "jps_ndlc"
+  },
+  "YM112": {
+    "status": 200,
+    "code": "YM112",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM112",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽",
+    "source": "jps_ndlc"
+  },
+  "YM114": {
+    "status": 200,
+    "code": "YM114",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM114",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--三重奏--ピアノ三重奏"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--三重奏--ピアノ三重奏",
+    "source": "jps_ndlc"
+  },
+  "YM116": {
+    "status": 200,
+    "code": "YM116",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM116",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--三重奏--その他"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--三重奏--その他",
+    "source": "jps_ndlc"
+  },
+  "YM123": {
+    "status": 200,
+    "code": "YM123",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM123",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--四重奏--弦楽四重奏"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--四重奏--弦楽四重奏",
+    "source": "jps_ndlc"
+  },
+  "YM124": {
+    "status": 200,
+    "code": "YM124",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM124",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--四重奏--その他"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--四重奏--その他",
+    "source": "jps_ndlc"
+  },
+  "YM134": {
+    "status": 200,
+    "code": "YM134",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM134",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--五重奏--管楽五重奏"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--五重奏--管楽五重奏",
+    "source": "jps_ndlc"
+  },
+  "YM135": {
+    "status": 200,
+    "code": "YM135",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM135",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--五重奏--その他"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--五重奏--その他",
+    "source": "jps_ndlc"
+  },
+  "YM141": {
+    "status": 200,
+    "code": "YM141",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM141",
+    "labels": [
+      "楽譜--器楽--合奏--室内楽--六重奏，七重奏，八重奏，九重奏等"
+    ],
+    "display_label": "楽譜--器楽--合奏--室内楽--六重奏，七重奏，八重奏，九重奏等",
+    "source": "jps_ndlc"
+  },
+  "YM17": {
+    "status": 200,
+    "code": "YM17",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM17",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）--ピアノ連弾"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）--ピアノ連弾",
+    "source": "jps_ndlc"
+  },
+  "YM18": {
+    "status": 200,
+    "code": "YM18",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM18",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）--ピアノ二重奏"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--ピアノ（ピアノフォルテ）--ピアノ二重奏",
+    "source": "jps_ndlc"
+  },
+  "YM21": {
+    "status": 200,
+    "code": "YM21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM21",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--弦楽器"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--弦楽器",
+    "source": "jps_ndlc"
+  },
+  "YM211": {
+    "status": 200,
+    "code": "YM211",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM211",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）",
+    "source": "jps_ndlc"
+  },
+  "YM212": {
+    "status": 200,
+    "code": "YM212",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM212",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--交響曲"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--交響曲",
+    "source": "jps_ndlc"
+  },
+  "YM213": {
+    "status": 200,
+    "code": "YM213",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM213",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--組曲，変奏曲"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--組曲，変奏曲",
+    "source": "jps_ndlc"
+  },
+  "YM22": {
+    "status": 200,
+    "code": "YM22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM22",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--弦楽器--ヴァイオリン"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--弦楽器--ヴァイオリン",
+    "source": "jps_ndlc"
+  },
+  "YM221": {
+    "status": 200,
+    "code": "YM221",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM221",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲",
+    "source": "jps_ndlc"
+  },
+  "YM222": {
+    "status": 200,
+    "code": "YM222",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM222",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--オルガン"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--オルガン",
+    "source": "jps_ndlc"
+  },
+  "YM223": {
+    "status": 200,
+    "code": "YM223",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM223",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--ピアノ"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--ピアノ",
+    "source": "jps_ndlc"
+  },
+  "YM23": {
+    "status": 200,
+    "code": "YM23",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM23",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--弦楽器--ヴァイオリン--ヴァイオリン独奏"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--弦楽器--ヴァイオリン--ヴァイオリン独奏",
+    "source": "jps_ndlc"
+  },
+  "YM231": {
+    "status": 200,
+    "code": "YM231",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM231",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--フルート"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--フルート",
+    "source": "jps_ndlc"
+  },
+  "YM237": {
+    "status": 200,
+    "code": "YM237",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM237",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--その他の独奏楽器"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--協奏曲--その他の独奏楽器",
+    "source": "jps_ndlc"
+  },
+  "YM241": {
+    "status": 200,
+    "code": "YM241",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM241",
+    "labels": [
+      "楽譜--器楽--合奏--管弦楽（オーケストラ）--行進曲"
+    ],
+    "display_label": "楽譜--器楽--合奏--管弦楽（オーケストラ）--行進曲",
+    "source": "jps_ndlc"
+  },
+  "YM251": {
+    "status": 200,
+    "code": "YM251",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM251",
+    "labels": [
+      "楽譜--器楽--合奏--弦楽合奏"
+    ],
+    "display_label": "楽譜--器楽--合奏--弦楽合奏",
+    "source": "jps_ndlc"
+  },
+  "YM26": {
+    "status": 200,
+    "code": "YM26",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM26",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--弦楽器--ヴィオラ"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--弦楽器--ヴィオラ",
+    "source": "jps_ndlc"
+  },
+  "YM261": {
+    "status": 200,
+    "code": "YM261",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM261",
+    "labels": [
+      "楽譜--器楽--合奏--吹奏楽（バンド）"
+    ],
+    "display_label": "楽譜--器楽--合奏--吹奏楽（バンド）",
+    "source": "jps_ndlc"
+  },
+  "YM264": {
+    "status": 200,
+    "code": "YM264",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM264",
+    "labels": [
+      "楽譜--器楽--合奏--吹奏楽（バンド）--序曲"
+    ],
+    "display_label": "楽譜--器楽--合奏--吹奏楽（バンド）--序曲",
+    "source": "jps_ndlc"
+  },
+  "YM265": {
+    "status": 200,
+    "code": "YM265",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM265",
+    "labels": [
+      "楽譜--器楽--合奏--吹奏楽（バンド）--行進曲"
+    ],
+    "display_label": "楽譜--器楽--合奏--吹奏楽（バンド）--行進曲",
+    "source": "jps_ndlc"
+  },
+  "YM269": {
+    "status": 200,
+    "code": "YM269",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM269",
+    "labels": [
+      "楽譜--器楽--合奏--鼓笛隊用音楽，野外音楽"
+    ],
+    "display_label": "楽譜--器楽--合奏--鼓笛隊用音楽，野外音楽",
+    "source": "jps_ndlc"
+  },
+  "YM27": {
+    "status": 200,
+    "code": "YM27",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM27",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--弦楽器--チェロ"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--弦楽器--チェロ",
+    "source": "jps_ndlc"
+  },
+  "YM28": {
+    "status": 200,
+    "code": "YM28",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM28",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--弦楽器--コントラバス"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--弦楽器--コントラバス",
+    "source": "jps_ndlc"
+  },
+  "YM283": {
+    "status": 200,
+    "code": "YM283",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM283",
+    "labels": [
+      "楽譜--器楽--合奏--軽音楽--ジャズ"
+    ],
+    "display_label": "楽譜--器楽--合奏--軽音楽--ジャズ",
+    "source": "jps_ndlc"
+  },
+  "YM291": {
+    "status": 200,
+    "code": "YM291",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM291",
+    "labels": [
+      "楽譜--器楽--合奏--民俗音楽"
+    ],
+    "display_label": "楽譜--器楽--合奏--民俗音楽",
+    "source": "jps_ndlc"
+  },
+  "YM31": {
+    "status": 200,
+    "code": "YM31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM31",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器",
+    "source": "jps_ndlc"
+  },
+  "YM312": {
+    "status": 200,
+    "code": "YM312",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM312",
+    "labels": [
+      "楽譜--声楽--合唱"
+    ],
+    "display_label": "楽譜--声楽--合唱",
+    "source": "jps_ndlc"
+  },
+  "YM313": {
+    "status": 200,
+    "code": "YM313",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM313",
+    "labels": [
+      "楽譜--声楽--合唱--重唱"
+    ],
+    "display_label": "楽譜--声楽--合唱--重唱",
+    "source": "jps_ndlc"
+  },
+  "YM314": {
+    "status": 200,
+    "code": "YM314",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM314",
+    "labels": [
+      "楽譜--声楽--合唱--混声合唱"
+    ],
+    "display_label": "楽譜--声楽--合唱--混声合唱",
+    "source": "jps_ndlc"
+  },
+  "YM315": {
+    "status": 200,
+    "code": "YM315",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM315",
+    "labels": [
+      "楽譜--声楽--合唱--男声合唱"
+    ],
+    "display_label": "楽譜--声楽--合唱--男声合唱",
+    "source": "jps_ndlc"
+  },
+  "YM316": {
+    "status": 200,
+    "code": "YM316",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM316",
+    "labels": [
+      "楽譜--声楽--合唱--女声合唱"
+    ],
+    "display_label": "楽譜--声楽--合唱--女声合唱",
+    "source": "jps_ndlc"
+  },
+  "YM317": {
+    "status": 200,
+    "code": "YM317",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM317",
+    "labels": [
+      "楽譜--声楽--合唱--児童合唱"
+    ],
+    "display_label": "楽譜--声楽--合唱--児童合唱",
+    "source": "jps_ndlc"
+  },
+  "YM32": {
+    "status": 200,
+    "code": "YM32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM32",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--フルート，ピッコロ"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--フルート，ピッコロ",
+    "source": "jps_ndlc"
+  },
+  "YM33": {
+    "status": 200,
+    "code": "YM33",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM33",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--オーボエ，イングリッシュ・ホルン"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--オーボエ，イングリッシュ・ホルン",
+    "source": "jps_ndlc"
+  },
+  "YM334": {
+    "status": 200,
+    "code": "YM334",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM334",
+    "labels": [
+      "民謡集，国民音楽--日本--北海道"
+    ],
+    "display_label": "民謡集，国民音楽--日本--北海道",
+    "source": "jps_ndlc"
+  },
+  "YM335": {
+    "status": 200,
+    "code": "YM335",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM335",
+    "labels": [
+      "民謡集，国民音楽--日本--東北地方"
+    ],
+    "display_label": "民謡集，国民音楽--日本--東北地方",
+    "source": "jps_ndlc"
+  },
+  "YM336": {
+    "status": 200,
+    "code": "YM336",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM336",
+    "labels": [
+      "民謡集，国民音楽--日本--関東地方"
+    ],
+    "display_label": "民謡集，国民音楽--日本--関東地方",
+    "source": "jps_ndlc"
+  },
+  "YM338": {
+    "status": 200,
+    "code": "YM338",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM338",
+    "labels": [
+      "民謡集，国民音楽--日本--近畿地方"
+    ],
+    "display_label": "民謡集，国民音楽--日本--近畿地方",
+    "source": "jps_ndlc"
+  },
+  "YM34": {
+    "status": 200,
+    "code": "YM34",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM34",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--クラリネット"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--クラリネット",
+    "source": "jps_ndlc"
+  },
+  "YM343": {
+    "status": 200,
+    "code": "YM343",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM343",
+    "labels": [
+      "民謡集，国民音楽--日本--沖繩"
+    ],
+    "display_label": "民謡集，国民音楽--日本--沖繩",
+    "source": "jps_ndlc"
+  },
+  "YM344": {
+    "status": 200,
+    "code": "YM344",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM344",
+    "labels": [
+      "民謡集，国民音楽--アジア"
+    ],
+    "display_label": "民謡集，国民音楽--アジア",
+    "source": "jps_ndlc"
+  },
+  "YM353": {
+    "status": 200,
+    "code": "YM353",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM353",
+    "labels": [
+      "民謡集，国民音楽--ヨーロッパ"
+    ],
+    "display_label": "民謡集，国民音楽--ヨーロッパ",
+    "source": "jps_ndlc"
+  },
+  "YM36": {
+    "status": 200,
+    "code": "YM36",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM36",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--ホルン"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--ホルン",
+    "source": "jps_ndlc"
+  },
+  "YM361": {
+    "status": 200,
+    "code": "YM361",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM361",
+    "labels": [
+      "民謡集，国民音楽--アメリカ"
+    ],
+    "display_label": "民謡集，国民音楽--アメリカ",
+    "source": "jps_ndlc"
+  },
+  "YM37": {
+    "status": 200,
+    "code": "YM37",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM37",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--トランペット，コルネット"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--トランペット，コルネット",
+    "source": "jps_ndlc"
+  },
+  "YM371": {
+    "status": 200,
+    "code": "YM371",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM371",
+    "labels": [
+      "民謡集，国民音楽--国歌，祝祭歌"
+    ],
+    "display_label": "民謡集，国民音楽--国歌，祝祭歌",
+    "source": "jps_ndlc"
+  },
+  "YM372": {
+    "status": 200,
+    "code": "YM372",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM372",
+    "labels": [
+      "民謡集，国民音楽--学生歌，校歌，寮歌"
+    ],
+    "display_label": "民謡集，国民音楽--学生歌，校歌，寮歌",
+    "source": "jps_ndlc"
+  },
+  "YM373": {
+    "status": 200,
+    "code": "YM373",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM373",
+    "labels": [
+      "民謡集，国民音楽--団体歌"
+    ],
+    "display_label": "民謡集，国民音楽--団体歌",
+    "source": "jps_ndlc"
+  },
+  "YM374": {
+    "status": 200,
+    "code": "YM374",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM374",
+    "labels": [
+      "民謡集，国民音楽--労働歌"
+    ],
+    "display_label": "民謡集，国民音楽--労働歌",
+    "source": "jps_ndlc"
+  },
+  "YM375": {
+    "status": 200,
+    "code": "YM375",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM375",
+    "labels": [
+      "民謡集，国民音楽--その他特殊主題に関する歌"
+    ],
+    "display_label": "民謡集，国民音楽--その他特殊主題に関する歌",
+    "source": "jps_ndlc"
+  },
+  "YM38": {
+    "status": 200,
+    "code": "YM38",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM38",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--トロンボーン"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--トロンボーン",
+    "source": "jps_ndlc"
+  },
+  "YM391": {
+    "status": 200,
+    "code": "YM391",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM391",
+    "labels": [
+      "楽譜--声楽--劇音楽"
+    ],
+    "display_label": "楽譜--声楽--劇音楽",
+    "source": "jps_ndlc"
+  },
+  "YM411": {
+    "status": 200,
+    "code": "YM411",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM411",
+    "labels": [
+      "楽譜--声楽--聖楽"
+    ],
+    "display_label": "楽譜--声楽--聖楽",
+    "source": "jps_ndlc"
+  },
+  "YM412": {
+    "status": 200,
+    "code": "YM412",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM412",
+    "labels": [
+      "楽譜--声楽--聖楽--キリスト教"
+    ],
+    "display_label": "楽譜--声楽--聖楽--キリスト教",
+    "source": "jps_ndlc"
+  },
+  "YM42": {
+    "status": 200,
+    "code": "YM42",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM42",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--サクソフォーン（サックス）"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--サクソフォーン（サックス）",
+    "source": "jps_ndlc"
+  },
+  "YM43": {
+    "status": 200,
+    "code": "YM43",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM43",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--管楽器--その他"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--管楽器--その他",
+    "source": "jps_ndlc"
+  },
+  "YM431": {
+    "status": 200,
+    "code": "YM431",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM431",
+    "labels": [
+      "楽譜--声楽--聖楽--キリスト教--合唱，重唱"
+    ],
+    "display_label": "楽譜--声楽--聖楽--キリスト教--合唱，重唱",
+    "source": "jps_ndlc"
+  },
+  "YM441": {
+    "status": 200,
+    "code": "YM441",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM441",
+    "labels": [
+      "楽譜--声楽--聖楽--キリスト教--独唱"
+    ],
+    "display_label": "楽譜--声楽--聖楽--キリスト教--独唱",
+    "source": "jps_ndlc"
+  },
+  "YM451": {
+    "status": 200,
+    "code": "YM451",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM451",
+    "labels": [
+      "楽譜--声楽--聖楽--キリスト教--讃美歌"
+    ],
+    "display_label": "楽譜--声楽--聖楽--キリスト教--讃美歌",
+    "source": "jps_ndlc"
+  },
+  "YM471": {
+    "status": 200,
+    "code": "YM471",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM471",
+    "labels": [
+      "楽譜--声楽--聖楽--仏教"
+    ],
+    "display_label": "楽譜--声楽--聖楽--仏教",
+    "source": "jps_ndlc"
+  },
+  "YM491": {
+    "status": 200,
+    "code": "YM491",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM491",
+    "labels": [
+      "楽譜--声楽--聖楽--その他の宗教"
+    ],
+    "display_label": "楽譜--声楽--聖楽--その他の宗教",
+    "source": "jps_ndlc"
+  },
+  "YM51": {
+    "status": 200,
+    "code": "YM51",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM51",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--撥弦楽器"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--撥弦楽器",
+    "source": "jps_ndlc"
+  },
+  "YM512": {
+    "status": 200,
+    "code": "YM512",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM512",
+    "labels": [
+      "楽譜--邦楽--雅楽"
+    ],
+    "display_label": "楽譜--邦楽--雅楽",
+    "source": "jps_ndlc"
+  },
+  "YM513": {
+    "status": 200,
+    "code": "YM513",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM513",
+    "labels": [
+      "楽譜--邦楽--古謡"
+    ],
+    "display_label": "楽譜--邦楽--古謡",
+    "source": "jps_ndlc"
+  },
+  "YM514": {
+    "status": 200,
+    "code": "YM514",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM514",
+    "labels": [
+      "楽譜--邦楽--能楽，謡曲，謡本"
+    ],
+    "display_label": "楽譜--邦楽--能楽，謡曲，謡本",
+    "source": "jps_ndlc"
+  },
+  "YM52": {
+    "status": 200,
+    "code": "YM52",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM52",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--撥弦楽器--ハープ"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--撥弦楽器--ハープ",
+    "source": "jps_ndlc"
+  },
+  "YM521": {
+    "status": 200,
+    "code": "YM521",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM521",
+    "labels": [
+      "楽譜--邦楽--箏曲"
+    ],
+    "display_label": "楽譜--邦楽--箏曲",
+    "source": "jps_ndlc"
+  },
+  "YM53": {
+    "status": 200,
+    "code": "YM53",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM53",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--撥弦楽器--バンジョー"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--撥弦楽器--バンジョー",
+    "source": "jps_ndlc"
+  },
+  "YM531": {
+    "status": 200,
+    "code": "YM531",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM531",
+    "labels": [
+      "楽譜--邦楽--琵琶楽"
+    ],
+    "display_label": "楽譜--邦楽--琵琶楽",
+    "source": "jps_ndlc"
+  },
+  "YM55": {
+    "status": 200,
+    "code": "YM55",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM55",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--撥弦楽器--マンドリン"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--撥弦楽器--マンドリン",
+    "source": "jps_ndlc"
+  },
+  "YM551": {
+    "status": 200,
+    "code": "YM551",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM551",
+    "labels": [
+      "楽譜--邦楽--三味線楽"
+    ],
+    "display_label": "楽譜--邦楽--三味線楽",
+    "source": "jps_ndlc"
+  },
+  "YM561": {
+    "status": 200,
+    "code": "YM561",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM561",
+    "labels": [
+      "楽譜--邦楽--三味線楽--常盤津節，富本節，清元節"
+    ],
+    "display_label": "楽譜--邦楽--三味線楽--常盤津節，富本節，清元節",
+    "source": "jps_ndlc"
+  },
+  "YM565": {
+    "status": 200,
+    "code": "YM565",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM565",
+    "labels": [
+      "楽譜--邦楽--三味線楽--長唄"
+    ],
+    "display_label": "楽譜--邦楽--三味線楽--長唄",
+    "source": "jps_ndlc"
+  },
+  "YM566": {
+    "status": 200,
+    "code": "YM566",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM566",
+    "labels": [
+      "楽譜--邦楽--三味線楽--端唄，うた沢，小唄，俗曲"
+    ],
+    "display_label": "楽譜--邦楽--三味線楽--端唄，うた沢，小唄，俗曲",
+    "source": "jps_ndlc"
+  },
+  "YM571": {
+    "status": 200,
+    "code": "YM571",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM571",
+    "labels": [
+      "楽譜--邦楽--尺八"
+    ],
+    "display_label": "楽譜--邦楽--尺八",
+    "source": "jps_ndlc"
+  },
+  "YM573": {
+    "status": 200,
+    "code": "YM573",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM573",
+    "labels": [
+      "楽譜--邦楽--笛"
+    ],
+    "display_label": "楽譜--邦楽--笛",
+    "source": "jps_ndlc"
+  },
+  "YM577": {
+    "status": 200,
+    "code": "YM577",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM577",
+    "labels": [
+      "楽譜--邦楽--その他の楽器"
+    ],
+    "display_label": "楽譜--邦楽--その他の楽器",
+    "source": "jps_ndlc"
+  },
+  "YM581": {
+    "status": 200,
+    "code": "YM581",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM581",
+    "labels": [
+      "楽譜--邦楽--合奏"
+    ],
+    "display_label": "楽譜--邦楽--合奏",
+    "source": "jps_ndlc"
+  },
+  "YM599": {
+    "status": 200,
+    "code": "YM599",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM599",
+    "labels": [
+      "楽譜--邦楽--詩吟，朗詠"
+    ],
+    "display_label": "楽譜--邦楽--詩吟，朗詠",
+    "source": "jps_ndlc"
+  },
+  "YM6": {
+    "status": 200,
+    "code": "YM6",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM6",
+    "labels": [
+      "楽譜--合集"
+    ],
+    "display_label": "楽譜--合集",
+    "source": "jps_ndlc"
+  },
+  "YM611": {
+    "status": 200,
+    "code": "YM611",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM611",
+    "labels": [
+      "楽譜--東洋音楽"
+    ],
+    "display_label": "楽譜--東洋音楽",
+    "source": "jps_ndlc"
+  },
+  "YM615": {
+    "status": 200,
+    "code": "YM615",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM615",
+    "labels": [
+      "楽譜--東洋音楽--アジア言語による楽譜"
+    ],
+    "display_label": "楽譜--東洋音楽--アジア言語による楽譜",
+    "source": "jps_ndlc"
+  },
+  "YM62": {
+    "status": 200,
+    "code": "YM62",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM62",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--撥弦楽器--その他"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--撥弦楽器--その他",
+    "source": "jps_ndlc"
+  },
+  "YM7": {
+    "status": 200,
+    "code": "YM7",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM7",
+    "labels": [
+      "楽譜--個人作品集"
+    ],
+    "display_label": "楽譜--個人作品集",
+    "source": "jps_ndlc"
+  },
+  "YM71": {
+    "status": 200,
+    "code": "YM71",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM71",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--打楽器"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--打楽器",
+    "source": "jps_ndlc"
+  },
+  "YM72": {
+    "status": 200,
+    "code": "YM72",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM72",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--打楽器--ティンパニ"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--打楽器--ティンパニ",
+    "source": "jps_ndlc"
+  },
+  "YM76": {
+    "status": 200,
+    "code": "YM76",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM76",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--打楽器--木琴（シロフォン）"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--打楽器--木琴（シロフォン）",
+    "source": "jps_ndlc"
+  },
+  "YM78": {
+    "status": 200,
+    "code": "YM78",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM78",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--打楽器--その他"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--打楽器--その他",
+    "source": "jps_ndlc"
+  },
+  "YM84": {
+    "status": 200,
+    "code": "YM84",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM84",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--その他の楽器--ハーモニカ"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--その他の楽器--ハーモニカ",
+    "source": "jps_ndlc"
+  },
+  "YM85": {
+    "status": 200,
+    "code": "YM85",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YM85",
+    "labels": [
+      "楽譜--器楽--独奏，二重奏--その他の楽器--その他"
+    ],
+    "display_label": "楽譜--器楽--独奏，二重奏--その他の楽器--その他",
+    "source": "jps_ndlc"
+  },
+  "YP11": {
+    "status": 200,
+    "code": "YP11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YP11",
+    "labels": [
+      "大型本--芸術"
+    ],
+    "display_label": "大型本--芸術",
+    "source": "jps_ndlc"
+  },
+  "YP17": {
+    "status": 200,
+    "code": "YP17",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YP17",
+    "labels": [
+      "大型本--芸術--音楽・舞踊・演劇・娯楽"
+    ],
+    "display_label": "大型本--芸術--音楽・舞踊・演劇・娯楽",
+    "source": "jps_ndlc"
+  },
+  "YQ11": {
+    "status": 200,
+    "code": "YQ11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YQ11",
+    "labels": [
+      "横長本--芸術"
+    ],
+    "display_label": "横長本--芸術",
+    "source": "jps_ndlc"
+  },
+  "YQ21": {
+    "status": 200,
+    "code": "YQ21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YQ21",
+    "labels": [
+      "横長本--学術一般・ジャーナリズム・書誌"
+    ],
+    "display_label": "横長本--学術一般・ジャーナリズム・書誌",
+    "source": "jps_ndlc"
+  },
+  "YR12": {
+    "status": 200,
+    "code": "YR12",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YR12",
+    "labels": [
+      "帖装本--その他"
+    ],
+    "display_label": "帖装本--その他",
+    "source": "jps_ndlc"
+  },
+  "YT1": {
+    "status": 200,
+    "code": "YT1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YT1",
+    "labels": [
+      "点字図書--和書"
+    ],
+    "display_label": "点字図書--和書",
+    "source": "jps_ndlc"
+  },
+  "YU17": {
+    "status": 200,
+    "code": "YU17",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU17",
+    "labels": [
+      "逐次刊行物--大活字誌--ビデオディスク"
+    ],
+    "display_label": "逐次刊行物--大活字誌--ビデオディスク",
+    "source": "jps_ndlc"
+  },
+  "YU19": {
+    "status": 200,
+    "code": "YU19",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU19",
+    "labels": [
+      "逐次刊行物--大活字誌--レコード"
+    ],
+    "display_label": "逐次刊行物--大活字誌--レコード",
+    "source": "jps_ndlc"
+  },
+  "YU37": {
+    "status": 200,
+    "code": "YU37",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU37",
+    "labels": [
+      "簡易整理資料--CD-ROM"
+    ],
+    "display_label": "簡易整理資料--CD-ROM",
+    "source": "jps_ndlc"
+  },
+  "YU39": {
+    "status": 200,
+    "code": "YU39",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU39",
+    "labels": [
+      "簡易整理資料--DVD-ROM"
+    ],
+    "display_label": "簡易整理資料--DVD-ROM",
+    "source": "jps_ndlc"
+  },
+  "YU47": {
+    "status": 200,
+    "code": "YU47",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU47",
+    "labels": [
+      "簡易整理資料--ビデオディスク"
+    ],
+    "display_label": "簡易整理資料--ビデオディスク",
+    "source": "jps_ndlc"
+  },
+  "YU57": {
+    "status": 200,
+    "code": "YU57",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU57",
+    "labels": [
+      "簡易整理資料--その他の媒体"
+    ],
+    "display_label": "簡易整理資料--その他の媒体",
+    "source": "jps_ndlc"
+  },
+  "YU9": {
+    "status": 200,
+    "code": "YU9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU9",
+    "labels": [
+      "逐次刊行物--大活字誌--DVD-ROM"
+    ],
+    "display_label": "逐次刊行物--大活字誌--DVD-ROM",
+    "source": "jps_ndlc"
+  },
+  "AF2-841": {
+    "status": 404,
+    "code": "AF2-841",
+    "uri": "http://id.ndl.go.jp/class/ndlc/AF2-841",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "GK178": {
+    "status": 404,
+    "code": "GK178",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK178",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "GK184": {
+    "status": 404,
+    "code": "GK184",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK184",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "GK185": {
+    "status": 404,
+    "code": "GK185",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK185",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "GK191": {
+    "status": 404,
+    "code": "GK191",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK191",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "GK197": {
+    "status": 404,
+    "code": "GK197",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK197",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "GK30": {
+    "status": 404,
+    "code": "GK30",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GK30",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KC121": {
+    "status": 404,
+    "code": "KC121",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KC121",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KD736": {
+    "status": 404,
+    "code": "KD736",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KD736",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KG510": {
+    "status": 404,
+    "code": "KG510",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG510",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KG693": {
+    "status": 404,
+    "code": "KG693",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KG693",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KH971": {
+    "status": 404,
+    "code": "KH971",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KH971",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KL135": {
+    "status": 200,
+    "code": "KL135",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KL135",
+    "labels": [
+      "パイワン語",
+      "原住民諸語 (台湾)",
+      "サオ語",
+      "ツォウ語",
+      "セデック語"
+    ],
+    "display_label": "パイワン語, 原住民諸語 (台湾), サオ語",
+    "source": "jps_and_ndla"
+  },
+  "KL32": {
+    "status": 200,
+    "code": "KL32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KL32",
+    "labels": [
+      "チノ語",
+      "ヒマラヤ諸語",
+      "西夏文字",
+      "ギャロン語",
+      "グルン語",
+      "モソ語",
+      "ネワール語",
+      "レプチャ語",
+      "リス語",
+      "ロロ語",
+      "西夏語",
+      "トス語",
+      "ボド語",
+      "ルシャイ語",
+      "アオ語",
+      "クキ・チン語",
+      "ナガ語",
+      "ミシュミ語",
+      "ラフ語",
+      "タード語",
+      "白馬語",
+      "アカ語",
+      "メイテイ語",
+      "トンパ文字",
+      "ゾンカ語",
+      "カチン語"
+    ],
+    "display_label": "チノ語, ヒマラヤ諸語, 西夏文字",
+    "source": "jps_and_ndla"
+  },
+  "KS11": {
+    "status": 404,
+    "code": "KS11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS11",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS118": {
+    "status": 404,
+    "code": "KS118",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS118",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS13": {
+    "status": 404,
+    "code": "KS13",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS13",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS14": {
+    "status": 200,
+    "code": "KS14",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS14",
+    "labels": [
+      "英語",
+      "アメリカ英語",
+      "英語学"
+    ],
+    "display_label": "英語, アメリカ英語, 英語学",
+    "source": "jps_and_ndla"
+  },
+  "KS15": {
+    "status": 200,
+    "code": "KS15",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS15",
+    "labels": [
+      "英語教育",
+      "英語劇"
+    ],
+    "display_label": "英語教育, 英語劇",
+    "source": "jps_and_ndla"
+  },
+  "KS171": {
+    "status": 404,
+    "code": "KS171",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS171",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS21": {
+    "status": 404,
+    "code": "KS21",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS21",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS32": {
+    "status": 404,
+    "code": "KS32",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS32",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS49": {
+    "status": 404,
+    "code": "KS49",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS49",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS62": {
+    "status": 404,
+    "code": "KS62",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS62",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS72": {
+    "status": 404,
+    "code": "KS72",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS72",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KS74": {
+    "status": 200,
+    "code": "KS74",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KS74",
+    "labels": [
+      "アングロサクソン詩",
+      "アングロノルマン文学",
+      "アングロサクソン文学"
+    ],
+    "display_label": "アングロサクソン詩, アングロノルマン文学, アングロサクソン文学",
+    "source": "jps_and_ndla"
+  },
+  "KT23": {
+    "status": 200,
+    "code": "KT23",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KT23",
+    "labels": [
+      "エスペラント",
+      "エスペラント文学"
+    ],
+    "display_label": "エスペラント, エスペラント文学",
+    "source": "jps_and_ndla"
+  },
+  "M1812": {
+    "status": 404,
+    "code": "M1812",
+    "uri": "http://id.ndl.go.jp/class/ndlc/M1812",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "V6": {
+    "status": 404,
+    "code": "V6",
+    "uri": "http://id.ndl.go.jp/class/ndlc/V6",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "YU31": {
+    "status": 404,
+    "code": "YU31",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YU31",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "YD": {
+    "status": 200,
+    "code": "YD",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YD",
+    "labels": [
+      "図書"
+    ],
+    "display_label": "図書",
+    "source": "jps_ndlc"
+  },
+  "YMZ11": {
+    "status": 200,
+    "code": "YMZ11",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YMZ11",
+    "labels": [
+      "楽譜--器楽"
+    ],
+    "display_label": "楽譜--器楽",
+    "source": "jps_ndlc"
+  },
+  "YMZ311": {
+    "status": 200,
+    "code": "YMZ311",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YMZ311",
+    "labels": [
+      "楽譜--声楽"
+    ],
+    "display_label": "楽譜--声楽",
+    "source": "jps_ndlc"
+  },
+  "YMZ511": {
+    "status": 200,
+    "code": "YMZ511",
+    "uri": "http://id.ndl.go.jp/class/ndlc/YMZ511",
+    "labels": [
+      "楽譜--邦楽"
+    ],
+    "display_label": "楽譜--邦楽",
+    "source": "jps_ndlc"
+  },
+  "AZ-612": {
+    "status": 404,
+    "code": "AZ-612",
+    "uri": "http://id.ndl.go.jp/class/ndlc/AZ-612",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "AZ-615": {
+    "status": 404,
+    "code": "AZ-615",
+    "uri": "http://id.ndl.go.jp/class/ndlc/AZ-615",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "A22": {
+    "status": 200,
+    "code": "A22",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A22",
+    "labels": [
+      "政治--政治思想・政治思想史--日本"
+    ],
+    "display_label": "政治--政治思想・政治思想史--日本",
+    "source": "jps_ndlc"
+  },
+  "DC55": {
+    "status": 200,
+    "code": "DC55",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DC55",
+    "labels": [
+      "各地域の経済史・事情--日本--第2次世界大戦後"
+    ],
+    "display_label": "各地域の経済史・事情--日本--第2次世界大戦後",
+    "source": "jps_ndlc"
+  },
+  "DE151": {
+    "status": 200,
+    "code": "DE151",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DE151",
+    "labels": [
+      "国際経済--国際金融--国際投資・国際資本移動"
+    ],
+    "display_label": "国際経済--国際金融--国際投資・国際資本移動",
+    "source": "jps_ndlc"
+  },
+  "DE315": {
+    "status": 200,
+    "code": "DE315",
+    "uri": "http://id.ndl.go.jp/class/ndlc/DE315",
+    "labels": [
+      "国際経済--貿易--貿易史・事情--東西貿易--中国"
+    ],
+    "display_label": "国際経済--貿易--貿易史・事情--東西貿易--中国",
+    "source": "jps_ndlc"
+  },
+  "FB14": {
+    "status": 200,
+    "code": "FB14",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FB14",
+    "labels": [
+      "各国の教育・教育史--日本--教育史・事情--明治以降"
+    ],
+    "display_label": "各国の教育・教育史--日本--教育史・事情--明治以降",
+    "source": "jps_ndlc"
+  },
+  "FH1": {
+    "status": 200,
+    "code": "FH1",
+    "uri": "http://id.ndl.go.jp/class/ndlc/FH1",
+    "labels": [
+      "社会教育"
+    ],
+    "display_label": "社会教育",
+    "source": "jps_ndlc"
+  },
+  "GB411": {
+    "status": 200,
+    "code": "GB411",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GB411",
+    "labels": [
+      "各時代史--近代（1868～　）"
+    ],
+    "display_label": "各時代史--近代（1868～　）",
+    "source": "jps_ndlc"
+  },
+  "GB63": {
+    "status": 200,
+    "code": "GB63",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GB63",
+    "labels": [
+      "日本--日本論--外国人による日本学"
+    ],
+    "display_label": "日本--日本論--外国人による日本学",
+    "source": "jps_ndlc"
+  },
+  "GE333": {
+    "status": 200,
+    "code": "GE333",
+    "uri": "http://id.ndl.go.jp/class/ndlc/GE333",
+    "labels": [
+      "各時代史--中華民国--対日戦争"
+    ],
+    "display_label": "各時代史--中華民国--対日戦争",
+    "source": "jps_ndlc"
+  },
+  "KH454": {
+    "status": 200,
+    "code": "KH454",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KH454",
+    "labels": [
+      "日本文学--個人作品集--Og--（全般）"
+    ],
+    "display_label": "日本文学--個人作品集--Og--（全般）",
+    "source": "jps_ndlc"
+  },
+  "Y18": {
+    "status": 200,
+    "code": "Y18",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y18",
+    "labels": [
+      "児童図書--絵本（翻訳書）"
+    ],
+    "display_label": "児童図書--絵本（翻訳書）",
+    "source": "jps_ndlc"
+  },
+  "Y9": {
+    "status": 200,
+    "code": "Y9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/Y9",
+    "labels": [
+      "児童図書--文学・語学（翻訳書）"
+    ],
+    "display_label": "児童図書--文学・語学（翻訳書）",
+    "source": "jps_ndlc"
+  },
+  "A99-Z": {
+    "status": 200,
+    "code": "A99-Z",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A99-Z",
+    "labels": [
+      "排日問題",
+      "サンフランシスコ講和条約 (1951)",
+      "岩倉使節団"
+    ],
+    "display_label": "排日問題, サンフランシスコ講和条約 (1951), 岩倉使節団",
+    "source": "jps_and_ndla"
+  },
+  "A99-ZC8": {
+    "status": 200,
+    "code": "A99-ZC8",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A99-ZC8",
+    "labels": [
+      "天津条約 (1885)",
+      "二十一カ条要求 (1915)",
+      "山東問題",
+      "満州問題"
+    ],
+    "display_label": "天津条約 (1885), 二十一カ条要求 (1915), 山東問題",
+    "source": "jps_and_ndla"
+  },
+  "A99-ZC9": {
+    "status": 200,
+    "code": "A99-ZC9",
+    "uri": "http://id.ndl.go.jp/class/ndlc/A99-ZC9",
+    "labels": [
+      "日中平和条約 (1978)",
+      "尖閣諸島問題"
+    ],
+    "display_label": "日中平和条約 (1978), 尖閣諸島問題",
+    "source": "jps_and_ndla"
+  },
+  "KH897": {
+    "status": 404,
+    "code": "KH897",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KH897",
+    "labels": [],
+    "display_label": "",
+    "source": "jps_and_ndla"
+  },
+  "KH358": {
+    "status": 200,
+    "code": "KH358",
+    "uri": "http://id.ndl.go.jp/class/ndlc/KH358",
+    "labels": [
+      "日本文学--個人作品集--Mit--その他"
+    ],
+    "display_label": "日本文学--個人作品集--Mit--その他",
+    "source": "jps_ndlc"
+  }
+}

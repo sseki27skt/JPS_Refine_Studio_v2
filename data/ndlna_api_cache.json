@@ -5,5 +5,3797 @@
     "prefLabel": "",
     "yomi": "",
     "type": "unknown"
+  },
+  "00560947": {
+    "status": 200,
+    "label": "仏教",
+    "prefLabel": "仏教",
+    "yomi": "ブッキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560947"
+  },
+  "00562497": {
+    "status": 200,
+    "label": "ギター",
+    "prefLabel": "ギター",
+    "yomi": "ギター",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562497"
+  },
+  "00568825": {
+    "status": 200,
+    "label": "音楽",
+    "prefLabel": "音楽",
+    "yomi": "オンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568825"
+  },
+  "00568864": {
+    "status": 200,
+    "label": "音楽家",
+    "prefLabel": "音楽家",
+    "yomi": "オンガクカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568864"
+  },
+  "00569107": {
+    "status": 200,
+    "label": "ピアノ",
+    "prefLabel": "ピアノ",
+    "yomi": "ピアノ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569107"
+  },
+  "00569892": {
+    "status": 200,
+    "label": "流行歌",
+    "prefLabel": "流行歌",
+    "yomi": "リュウコウカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569892"
+  },
+  "01041082": {
+    "status": 200,
+    "label": "平曲",
+    "prefLabel": "平曲",
+    "yomi": "ヘイキョク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01041082"
+  },
+  "00890024": {
+    "status": 200,
+    "label": "楽譜--データ処理",
+    "prefLabel": "楽譜--データ処理",
+    "yomi": "ガクフ--データショリ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00890024"
+  },
+  "00983524": {
+    "status": 200,
+    "label": "童謡--日本",
+    "prefLabel": "童謡--日本",
+    "yomi": "ドウヨウ--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00983524"
+  },
+  "00586442": {
+    "status": 200,
+    "label": "学位論文--抄録",
+    "prefLabel": "学位論文--抄録",
+    "yomi": "ガクイロンブン--ショウロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00586442"
+  },
+  "00582804": {
+    "status": 200,
+    "label": "レコード--目録",
+    "prefLabel": "レコード--目録",
+    "yomi": "レコード--モクロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00582804"
+  },
+  "00560932": {
+    "status": 200,
+    "label": "舞楽",
+    "prefLabel": "舞楽",
+    "yomi": "ブガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560932"
+  },
+  "00561739": {
+    "status": 200,
+    "label": "童謡",
+    "prefLabel": "童謡",
+    "yomi": "ドウヨウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561739"
+  },
+  "00562095": {
+    "status": 200,
+    "label": "雅楽 (日本)",
+    "prefLabel": "雅楽 (日本)",
+    "yomi": "ガガク (ニホン)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562095"
+  },
+  "00564000": {
+    "status": 200,
+    "label": "囲碁",
+    "prefLabel": "囲碁",
+    "yomi": "イゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564000"
+  },
+  "00568827": {
+    "status": 200,
+    "label": "楽典",
+    "prefLabel": "楽典",
+    "yomi": "ガクテン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568827"
+  },
+  "00568844": {
+    "status": 200,
+    "label": "音楽 (日本)",
+    "prefLabel": "音楽 (日本)",
+    "yomi": "オンガク (ニホン)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568844"
+  },
+  "00616596": {
+    "status": 200,
+    "label": "録音テープ--目録",
+    "prefLabel": "録音テープ--目録",
+    "yomi": "ロクオンテープ--モクロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00616596"
+  },
+  "00579908": {
+    "status": 200,
+    "label": "コンパクトディスク--目録",
+    "prefLabel": "コンパクトディスク--目録",
+    "yomi": "コンパクトディスク--モクロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00579908"
+  },
+  "00584540": {
+    "status": 200,
+    "label": "音楽--書目",
+    "prefLabel": "音楽--書目",
+    "yomi": "オンガク--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584540"
+  },
+  "00584590": {
+    "status": 200,
+    "label": "音楽 (西洋)--歴史",
+    "prefLabel": "音楽 (西洋)--歴史",
+    "yomi": "オンガク (セイヨウ)--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584590"
+  },
+  "00562195": {
+    "status": 200,
+    "label": "楽譜",
+    "prefLabel": "楽譜",
+    "yomi": "ガクフ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562195"
+  },
+  "00568851": {
+    "status": 200,
+    "label": "音楽 (西洋)",
+    "prefLabel": "音楽 (西洋)",
+    "yomi": "オンガク (セイヨウ)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568851"
+  },
+  "00572018": {
+    "status": 200,
+    "label": "将棋",
+    "prefLabel": "将棋",
+    "yomi": "ショウギ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572018"
+  },
+  "00572079": {
+    "status": 200,
+    "label": "唱歌",
+    "prefLabel": "唱歌",
+    "yomi": "ショウカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572079"
+  },
+  "00572247": {
+    "status": 200,
+    "label": "声明",
+    "prefLabel": "声明",
+    "yomi": "ショウミョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572247"
+  },
+  "00574945": {
+    "status": 200,
+    "label": "蔵書印",
+    "prefLabel": "蔵書印",
+    "yomi": "ゾウショイン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574945"
+  },
+  "031489156": {
+    "status": 200,
+    "label": "茶譜--評釈",
+    "prefLabel": "茶譜--評釈",
+    "yomi": "チャフ--ヒョウシャク",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/031489156"
+  },
+  "00560933": {
+    "status": 200,
+    "label": "舞楽面",
+    "prefLabel": "舞楽面",
+    "yomi": "ブガクメン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560933"
+  },
+  "00569813": {
+    "status": 200,
+    "label": "ルネサンス音楽",
+    "prefLabel": "ルネサンス音楽",
+    "yomi": "ルネサンスオンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569813"
+  },
+  "00570055": {
+    "status": 200,
+    "label": "作曲家",
+    "prefLabel": "作曲家",
+    "yomi": "サッキョクカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570055"
+  },
+  "00565258": {
+    "status": 200,
+    "label": "歌謡",
+    "prefLabel": "歌謡",
+    "yomi": "カヨウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565258"
+  },
+  "00565366": {
+    "status": 200,
+    "label": "ポピュラー音楽",
+    "prefLabel": "ポピュラー音楽",
+    "yomi": "ポピュラーオンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565366"
+  },
+  "00568868": {
+    "status": 200,
+    "label": "音楽教育",
+    "prefLabel": "音楽教育",
+    "yomi": "オンガクキョウイク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568868"
+  },
+  "00574987": {
+    "status": 200,
+    "label": "ジャズ",
+    "prefLabel": "ジャズ",
+    "yomi": "ジャズ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574987"
+  },
+  "00271791": {
+    "status": 200,
+    "label": "親鸞, 1173-1262",
+    "prefLabel": "親鸞, 1173-1262",
+    "yomi": "シンラン, 1173-1262",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00271791"
+  },
+  "00271993": {
+    "status": 200,
+    "label": "宗純, 1394-1481",
+    "prefLabel": "宗純, 1394-1481",
+    "yomi": "シュウジュン, 1394-1481",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00271993"
+  },
+  "00117347": {
+    "status": 200,
+    "label": "野田, 暉行, 1940-2022",
+    "prefLabel": "野田, 暉行, 1940-2022",
+    "yomi": "ノダ, テルユキ, 1940-2022",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00117347"
+  },
+  "00053589": {
+    "status": 200,
+    "label": "中島, 雅楽之都, 1896-1979",
+    "prefLabel": "中島, 雅楽之都, 1896-1979",
+    "yomi": "ナカジマ, ウタシト, 1896-1979",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00053589"
+  },
+  "00939577": {
+    "status": 200,
+    "label": "唱歌--歴史",
+    "prefLabel": "唱歌--歴史",
+    "yomi": "ショウカ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00939577"
+  },
+  "01021635": {
+    "status": 200,
+    "label": "音楽家--歴史--20世紀",
+    "prefLabel": "音楽家--歴史--20世紀",
+    "yomi": "オンガクカ--レキシ--20セイキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01021635"
+  },
+  "01034777": {
+    "status": 200,
+    "label": "歌曲--日本--歴史--明治以後",
+    "prefLabel": "歌曲--日本--歴史--明治以後",
+    "yomi": "カキョク--ニホン--レキシ--メイジイゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01034777"
+  },
+  "00614425": {
+    "status": 200,
+    "label": "民謡--長野県",
+    "prefLabel": "民謡--長野県",
+    "yomi": "ミンヨウ--ナガノケン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00614425"
+  },
+  "00586576": {
+    "status": 200,
+    "label": "楽譜--書目",
+    "prefLabel": "楽譜--書目",
+    "yomi": "ガクフ--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00586576"
+  },
+  "00586577": {
+    "status": 200,
+    "label": "楽譜--歴史",
+    "prefLabel": "楽譜--歴史",
+    "yomi": "ガクフ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00586577"
+  },
+  "00587498": {
+    "status": 200,
+    "label": "稀書--図集",
+    "prefLabel": "稀書--図集",
+    "yomi": "キショ--ズシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00587498"
+  },
+  "00568850": {
+    "status": 200,
+    "label": "音楽--沖縄県",
+    "prefLabel": "音楽--沖縄県",
+    "yomi": "オンガク--オキナワケン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568850"
+  },
+  "00568854": {
+    "status": 200,
+    "label": "音楽 (西洋)--歴史--19世紀",
+    "prefLabel": "音楽 (西洋)--歴史--19世紀",
+    "yomi": "オンガク (セイヨウ)--レキシ--19セイキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568854"
+  },
+  "00583822": {
+    "status": 200,
+    "label": "映画--書目",
+    "prefLabel": "映画--書目",
+    "yomi": "エイガ--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00583822"
+  },
+  "00603517": {
+    "status": 200,
+    "label": "茶道--歴史",
+    "prefLabel": "茶道--歴史",
+    "yomi": "チャドウ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00603517"
+  },
+  "00604176": {
+    "status": 200,
+    "label": "中国語--音韻",
+    "prefLabel": "中国語--音韻",
+    "yomi": "チュウゴクゴ--オンイン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00604176"
+  },
+  "00435950": {
+    "status": 200,
+    "label": "Chopin, Frédéric, 1810-1849",
+    "prefLabel": "Chopin, Frédéric, 1810-1849",
+    "yomi": "Chopin, Frederic, 1810-1849",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00435950"
+  },
+  "01070851": {
+    "status": 200,
+    "label": "音楽家--日本",
+    "prefLabel": "音楽家--日本",
+    "yomi": "オンガクカ--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01070851"
+  },
+  "00562997": {
+    "status": 200,
+    "label": "発声法",
+    "prefLabel": "発声法",
+    "yomi": "ハッセイホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562997"
+  },
+  "00568870": {
+    "status": 200,
+    "label": "音楽理論",
+    "prefLabel": "音楽理論",
+    "yomi": "オンガクリロン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568870"
+  },
+  "00605580": {
+    "status": 200,
+    "label": "天台宗--仏会",
+    "prefLabel": "天台宗--仏会",
+    "yomi": "テンダイシュウ--ブツエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00605580"
+  },
+  "00612265": {
+    "status": 200,
+    "label": "仏教--記念論文集",
+    "prefLabel": "仏教--記念論文集",
+    "yomi": "ブッキョウ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00612265"
+  },
+  "00584235": {
+    "status": 200,
+    "label": "演劇--書目",
+    "prefLabel": "演劇--書目",
+    "yomi": "エンゲキ--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584235"
+  },
+  "00584535": {
+    "status": 200,
+    "label": "音楽--研究・指導",
+    "prefLabel": "音楽--研究・指導",
+    "yomi": "オンガク--ケンキュウシドウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584535"
+  },
+  "00584607": {
+    "status": 200,
+    "label": "音楽家--人名辞典",
+    "prefLabel": "音楽家--人名辞典",
+    "yomi": "オンガクカ--ジンメイジテン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584607"
+  },
+  "00584612": {
+    "status": 200,
+    "label": "音楽家--名簿",
+    "prefLabel": "音楽家--名簿",
+    "yomi": "オンガクカ--メイボ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584612"
+  },
+  "001288289": {
+    "status": 200,
+    "label": "雅楽 (日本)--歴史",
+    "prefLabel": "雅楽 (日本)--歴史",
+    "yomi": "ガガク (ニホン)--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001288289"
+  },
+  "00560953": {
+    "status": 200,
+    "label": "仏教--日本--歴史",
+    "prefLabel": "仏教--日本--歴史",
+    "yomi": "ブッキョウ--ニホン--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560953"
+  },
+  "00568406": {
+    "status": 200,
+    "label": "日本語--古語",
+    "prefLabel": "日本語--古語",
+    "yomi": "ニホンゴ--コゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568406"
+  },
+  "00563105": {
+    "status": 200,
+    "label": "編曲",
+    "prefLabel": "編曲",
+    "yomi": "ヘンキョク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00563105"
+  },
+  "00570054": {
+    "status": 200,
+    "label": "作曲法",
+    "prefLabel": "作曲法",
+    "yomi": "サッキョクホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570054"
+  },
+  "00573884": {
+    "status": 200,
+    "label": "中国思想",
+    "prefLabel": "中国思想",
+    "yomi": "チュウゴクシソウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00573884"
+  },
+  "00574948": {
+    "status": 200,
+    "label": "蔵書目録",
+    "prefLabel": "蔵書目録",
+    "yomi": "ゾウショモクロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574948"
+  },
+  "00574995": {
+    "status": 200,
+    "label": "浄土",
+    "prefLabel": "浄土",
+    "yomi": "ジョウド",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574995"
+  },
+  "00574998": {
+    "status": 200,
+    "label": "浄土宗",
+    "prefLabel": "浄土宗",
+    "yomi": "ジョウドシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574998"
+  },
+  "00840998": {
+    "status": 200,
+    "label": "エレキギター",
+    "prefLabel": "エレキギター",
+    "yomi": "エレキギター",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00840998"
+  },
+  "01037040": {
+    "status": 200,
+    "label": "エレクトリックベース",
+    "prefLabel": "エレクトリックベース",
+    "yomi": "エレクトリック ベース",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01037040"
+  },
+  "00450717": {
+    "status": 200,
+    "label": "Mozart, Wolfgang Amadeus, 1756-1791",
+    "prefLabel": "Mozart, Wolfgang Amadeus, 1756-1791",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00450717"
+  },
+  "00560859": {
+    "status": 200,
+    "label": "盆石",
+    "prefLabel": "盆石",
+    "yomi": "ボンセキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560859"
+  },
+  "00564873": {
+    "status": 200,
+    "label": "管弦楽",
+    "prefLabel": "管弦楽",
+    "yomi": "カンゲンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564873"
+  },
+  "00567391": {
+    "status": 200,
+    "label": "舞衣裳",
+    "prefLabel": "舞衣裳",
+    "yomi": "マイイショウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567391"
+  },
+  "00569106": {
+    "status": 200,
+    "label": "ピアニスト",
+    "prefLabel": "ピアニスト",
+    "yomi": "ピアニスト",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569106"
+  },
+  "001271983": {
+    "status": 200,
+    "label": "記譜法--データ処理",
+    "prefLabel": "記譜法--データ処理",
+    "yomi": "キフホウ--データ ショリ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001271983"
+  },
+  "01175274": {
+    "status": 200,
+    "label": "ピアノ--コード",
+    "prefLabel": "ピアノ--コード",
+    "yomi": "ピアノ--コード",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01175274"
+  },
+  "001215807": {
+    "status": 200,
+    "label": "和楽器",
+    "prefLabel": "和楽器",
+    "yomi": "ワガッキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001215807"
+  },
+  "00561188": {
+    "status": 200,
+    "label": "打楽器",
+    "prefLabel": "打楽器",
+    "yomi": "ダガッキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561188"
+  },
+  "00562163": {
+    "status": 200,
+    "label": "楽器",
+    "prefLabel": "楽器",
+    "yomi": "ガッキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562163"
+  },
+  "00562204": {
+    "status": 200,
+    "label": "学生歌",
+    "prefLabel": "学生歌",
+    "yomi": "ガクセイカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562204"
+  },
+  "00562288": {
+    "status": 200,
+    "label": "芸術",
+    "prefLabel": "芸術",
+    "yomi": "ゲイジュツ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562288"
+  },
+  "00564789": {
+    "status": 200,
+    "label": "歌曲",
+    "prefLabel": "歌曲",
+    "yomi": "カキョク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564789"
+  },
+  "00565007": {
+    "status": 200,
+    "label": "漢字",
+    "prefLabel": "漢字",
+    "yomi": "カンジ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565007"
+  },
+  "00568376": {
+    "status": 200,
+    "label": "日本語",
+    "prefLabel": "日本語",
+    "yomi": "ニホンゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568376"
+  },
+  "00571028": {
+    "status": 200,
+    "label": "真言宗",
+    "prefLabel": "真言宗",
+    "yomi": "シンゴンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571028"
+  },
+  "00572945": {
+    "status": 200,
+    "label": "哲学",
+    "prefLabel": "哲学",
+    "yomi": "テツガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572945"
+  },
+  "01038169": {
+    "status": 200,
+    "label": "デスクトップミュージック",
+    "prefLabel": "デスクトップミュージック",
+    "yomi": "デスクトップミュージック",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01038169"
+  },
+  "01079671": {
+    "status": 200,
+    "label": "作詞法",
+    "prefLabel": "作詞法",
+    "yomi": "サクシホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01079671"
+  },
+  "01170701": {
+    "status": 200,
+    "label": "校歌",
+    "prefLabel": "校歌",
+    "yomi": "コウカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01170701"
+  },
+  "00565339": {
+    "status": 200,
+    "label": "系譜",
+    "prefLabel": "系譜",
+    "yomi": "ケイフ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565339"
+  },
+  "00947580": {
+    "status": 200,
+    "label": "流行歌--日本",
+    "prefLabel": "流行歌--日本",
+    "yomi": "リュウコウカ--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00947580"
+  },
+  "00912449": {
+    "status": 200,
+    "label": "仏教--論文集",
+    "prefLabel": "仏教--論文集",
+    "yomi": "ブッキョウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00912449"
+  },
+  "00961819": {
+    "status": 200,
+    "label": "音楽 (西洋)--楽曲解説",
+    "prefLabel": "音楽 (西洋)--楽曲解説",
+    "yomi": "オンガク (セイヨウ)--ガッキョクカイセツ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00961819"
+  },
+  "00614373": {
+    "status": 200,
+    "label": "民謡--沖縄県",
+    "prefLabel": "民謡--沖縄県",
+    "yomi": "ミンヨウ--オキナワケン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00614373"
+  },
+  "00940934": {
+    "status": 200,
+    "label": "芸能--日本",
+    "prefLabel": "芸能--日本",
+    "yomi": "ゲイノウ--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00940934"
+  },
+  "00609166": {
+    "status": 200,
+    "label": "日本語--歴史",
+    "prefLabel": "日本語--歴史",
+    "yomi": "ニホンゴ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00609166"
+  },
+  "00609174": {
+    "status": 200,
+    "label": "日本思想--歴史--史料",
+    "prefLabel": "日本思想--歴史--史料",
+    "yomi": "ニホンシソウ--レキシ--シリョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00609174"
+  },
+  "00633190": {
+    "status": 200,
+    "label": "群書類従",
+    "prefLabel": "群書類従",
+    "yomi": "グンショ ルイジュウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00633190"
+  },
+  "00264490": {
+    "status": 200,
+    "label": "創価学会",
+    "prefLabel": "創価学会",
+    "yomi": "ソウカ ガッカイ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00264490"
+  },
+  "00561844": {
+    "status": 200,
+    "label": "英語学",
+    "prefLabel": "英語学",
+    "yomi": "エイゴガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561844"
+  },
+  "00562290": {
+    "status": 200,
+    "label": "芸術 (日本)",
+    "prefLabel": "芸術 (日本)",
+    "yomi": "ゲイジュツ (ニホン)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562290"
+  },
+  "00564458": {
+    "status": 200,
+    "label": "神楽",
+    "prefLabel": "神楽",
+    "yomi": "カグラ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564458"
+  },
+  "00568564": {
+    "status": 200,
+    "label": "日蓮宗",
+    "prefLabel": "日蓮宗",
+    "yomi": "ニチレンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568564"
+  },
+  "00611308": {
+    "status": 200,
+    "label": "美術--図集",
+    "prefLabel": "美術--図集",
+    "yomi": "ビジュツ--ズシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00611308"
+  },
+  "00611416": {
+    "status": 200,
+    "label": "美術 (日本)--歴史",
+    "prefLabel": "美術 (日本)--歴史",
+    "yomi": "ビジュツ (ニホン)--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00611416"
+  },
+  "00656903": {
+    "status": 200,
+    "label": "言語--中央アジア--論文集",
+    "prefLabel": "言語--中央アジア--論文集",
+    "yomi": "ゲンゴ--チュウオウアジア--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00656903"
+  },
+  "00571176": {
+    "status": 200,
+    "label": "神話--日本",
+    "prefLabel": "神話--日本",
+    "yomi": "シンワ--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571176"
+  },
+  "00571486": {
+    "status": 200,
+    "label": "曹洞宗--仏会",
+    "prefLabel": "曹洞宗--仏会",
+    "yomi": "ソウトウシュウ--ブツエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571486"
+  },
+  "00581518": {
+    "status": 200,
+    "label": "ビデオソフト--目録",
+    "prefLabel": "ビデオソフト--目録",
+    "yomi": "ビデオソフト--モクロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00581518"
+  },
+  "00584552": {
+    "status": 200,
+    "label": "音楽--中国",
+    "prefLabel": "音楽--中国",
+    "yomi": "オンガク--チュウゴク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584552"
+  },
+  "00584586": {
+    "status": 200,
+    "label": "音楽 (西洋)--書目",
+    "prefLabel": "音楽 (西洋)--書目",
+    "yomi": "オンガク (セイヨウ)--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584586"
+  },
+  "00584599": {
+    "status": 200,
+    "label": "音楽 (日本)--歴史",
+    "prefLabel": "音楽 (日本)--歴史",
+    "yomi": "オンガク (ニホン)--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584599"
+  },
+  "00584605": {
+    "status": 200,
+    "label": "音楽家--ヨーロッパ",
+    "prefLabel": "音楽家--ヨーロッパ",
+    "yomi": "オンガクカ--ヨーロッパ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584605"
+  },
+  "00598537": {
+    "status": 200,
+    "label": "神道--歴史",
+    "prefLabel": "神道--歴史",
+    "yomi": "シントウ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00598537"
+  },
+  "00568378": {
+    "status": 200,
+    "label": "日本語--文法",
+    "prefLabel": "日本語--文法",
+    "yomi": "ニホンゴ--ブンポウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568378"
+  },
+  "00568390": {
+    "status": 200,
+    "label": "日本語--方言",
+    "prefLabel": "日本語--方言",
+    "yomi": "ニホンゴ--ホウゲン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568390"
+  },
+  "00562431": {
+    "status": 200,
+    "label": "下座音楽",
+    "prefLabel": "下座音楽",
+    "yomi": "ゲザオンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562431"
+  },
+  "00565733": {
+    "status": 200,
+    "label": "記譜法",
+    "prefLabel": "記譜法",
+    "yomi": "キフホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565733"
+  },
+  "00567689": {
+    "status": 200,
+    "label": "民謡",
+    "prefLabel": "民謡",
+    "yomi": "ミンヨウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567689"
+  },
+  "00570082": {
+    "status": 200,
+    "label": "三味線",
+    "prefLabel": "三味線",
+    "yomi": "サミセン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570082"
+  },
+  "00571937": {
+    "status": 200,
+    "label": "尺八",
+    "prefLabel": "尺八",
+    "yomi": "シャクハチ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571937"
+  },
+  "00572243": {
+    "status": 200,
+    "label": "書目",
+    "prefLabel": "書目",
+    "yomi": "ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572243"
+  },
+  "00572937": {
+    "status": 200,
+    "label": "鉄道唱歌",
+    "prefLabel": "鉄道唱歌",
+    "yomi": "テツドウショウカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572937"
+  },
+  "00432003": {
+    "status": 200,
+    "label": "Bach, Johann Sebastian, 1685-1750",
+    "prefLabel": "Bach, Johann Sebastian, 1685-1750",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00432003"
+  },
+  "00566052": {
+    "status": 200,
+    "label": "記事索引",
+    "prefLabel": "記事索引",
+    "yomi": "キジサクイン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00566052"
+  },
+  "01152901": {
+    "status": 200,
+    "label": "童謡--日本--歴史--明治以後",
+    "prefLabel": "童謡--日本--歴史--明治以後",
+    "yomi": "ドウヨウ--ニホン--レキシ--メイジイゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01152901"
+  },
+  "00562009": {
+    "status": 200,
+    "label": "演奏",
+    "prefLabel": "演奏",
+    "yomi": "エンソウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562009"
+  },
+  "00564452": {
+    "status": 200,
+    "label": "オペラ",
+    "prefLabel": "オペラ",
+    "yomi": "オペラ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564452"
+  },
+  "00570092": {
+    "status": 200,
+    "label": "讃美歌",
+    "prefLabel": "讃美歌",
+    "yomi": "サンビカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570092"
+  },
+  "00571150": {
+    "status": 200,
+    "label": "真宗",
+    "prefLabel": "真宗",
+    "yomi": "シンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571150"
+  },
+  "00269337": {
+    "status": 200,
+    "label": "道元, 1200-1253",
+    "prefLabel": "道元, 1200-1253",
+    "yomi": "ドウゲン, 1200-1253",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00269337"
+  },
+  "00646445": {
+    "status": 200,
+    "label": "法華経",
+    "prefLabel": "法華経",
+    "yomi": "ホケキョウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00646445"
+  },
+  "00547826": {
+    "status": 200,
+    "label": "全音楽譜出版社",
+    "prefLabel": "全音楽譜出版社",
+    "yomi": "ゼンオン ガクフ シュッパンシャ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00547826"
+  },
+  "00271234": {
+    "status": 200,
+    "label": "日蓮, 1222-1282",
+    "prefLabel": "日蓮, 1222-1282",
+    "yomi": "ニチレン, 1222-1282",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00271234"
+  },
+  "00951019": {
+    "status": 200,
+    "label": "芸術行政--日本--歴史--明治以後",
+    "prefLabel": "芸術行政--日本--歴史--明治以後",
+    "yomi": "ゲイジュツギョウセイ--ニホン--レキシ--メイジイゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00951019"
+  },
+  "00961602": {
+    "status": 200,
+    "label": "出版目録--日本",
+    "prefLabel": "出版目録--日本",
+    "yomi": "シュッパンモクロク--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00961602"
+  },
+  "00614448": {
+    "status": 200,
+    "label": "民謡--日本",
+    "prefLabel": "民謡--日本",
+    "yomi": "ミンヨウ--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00614448"
+  },
+  "00589988": {
+    "status": 200,
+    "label": "芸能--書目",
+    "prefLabel": "芸能--書目",
+    "yomi": "ゲイノウ--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00589988"
+  },
+  "00568855": {
+    "status": 200,
+    "label": "音楽 (西洋)--歴史--20世紀",
+    "prefLabel": "音楽 (西洋)--歴史--20世紀",
+    "yomi": "オンガク (セイヨウ)--レキシ--20セイキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568855"
+  },
+  "00269429": {
+    "status": 200,
+    "label": "源信, 942-1017",
+    "prefLabel": "源信, 942-1017",
+    "yomi": "ゲンシン, 942-1017",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00269429"
+  },
+  "00054756": {
+    "status": 200,
+    "label": "西田, 幾多郎, 1870-1945",
+    "prefLabel": "西田, 幾多郎, 1870-1945",
+    "yomi": "ニシダ, キタロウ, 1870-1945",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00054756"
+  },
+  "00562258": {
+    "status": 200,
+    "label": "合唱",
+    "prefLabel": "合唱",
+    "yomi": "ガッショウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562258"
+  },
+  "00566333": {
+    "status": 200,
+    "label": "国語学",
+    "prefLabel": "国語学",
+    "yomi": "コクゴガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00566333"
+  },
+  "00570900": {
+    "status": 200,
+    "label": "詩吟",
+    "prefLabel": "詩吟",
+    "yomi": "シギン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570900"
+  },
+  "00608683": {
+    "status": 200,
+    "label": "宗教--日本--歴史",
+    "prefLabel": "宗教--日本--歴史",
+    "yomi": "シュウキョウ--ニホン--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00608683"
+  },
+  "00611407": {
+    "status": 200,
+    "label": "美術 (日本)--図集",
+    "prefLabel": "美術 (日本)--図集",
+    "yomi": "ビジュツ (ニホン)--ズシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00611407"
+  },
+  "00571151": {
+    "status": 200,
+    "label": "真宗--仏会",
+    "prefLabel": "真宗--仏会",
+    "yomi": "シンシュウ--ブツエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571151"
+  },
+  "00584526": {
+    "status": 200,
+    "label": "音楽--フランス--歴史",
+    "prefLabel": "音楽--フランス--歴史",
+    "yomi": "オンガク--フランス--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584526"
+  },
+  "00584581": {
+    "status": 200,
+    "label": "音楽--ドイツ--歴史",
+    "prefLabel": "音楽--ドイツ--歴史",
+    "yomi": "オンガク--ドイツ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584581"
+  },
+  "00594219": {
+    "status": 200,
+    "label": "視聴覚資料--目録",
+    "prefLabel": "視聴覚資料--目録",
+    "yomi": "シチョウカクシリョウ--モクロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00594219"
+  },
+  "001299487": {
+    "status": 200,
+    "label": "音楽家--キャリアデザイン",
+    "prefLabel": "音楽家--キャリアデザイン",
+    "yomi": "オンガクカ--キャリア デザイン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001299487"
+  },
+  "00560971": {
+    "status": 200,
+    "label": "仏教哲学",
+    "prefLabel": "仏教哲学",
+    "yomi": "ブッキョウテツガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560971"
+  },
+  "00564106": {
+    "status": 200,
+    "label": "インド思想",
+    "prefLabel": "インド思想",
+    "yomi": "インドシソウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564106"
+  },
+  "00571406": {
+    "status": 200,
+    "label": "箏曲",
+    "prefLabel": "箏曲",
+    "yomi": "ソウキョク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571406"
+  },
+  "00432740": {
+    "status": 200,
+    "label": "Beethoven, Ludwig van, 1770-1827",
+    "prefLabel": "Beethoven, Ludwig van, 1770-1827",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00432740"
+  },
+  "01148430": {
+    "status": 200,
+    "label": "神楽--東京都",
+    "prefLabel": "神楽--東京都",
+    "yomi": "カグラ--トウキョウト",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01148430"
+  },
+  "01120815": {
+    "status": 200,
+    "label": "神楽--岡山県",
+    "prefLabel": "神楽--岡山県",
+    "yomi": "Kagura--Okayamaken",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01120815"
+  },
+  "01125237": {
+    "status": 200,
+    "label": "神楽--島根県--浜田市",
+    "prefLabel": "神楽--島根県--浜田市",
+    "yomi": "Kagura--Shimaneken--Hamadashi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01125237"
+  },
+  "001295044": {
+    "status": 200,
+    "label": "真宗--北陸地方--歴史--近代--伝記",
+    "prefLabel": "真宗--北陸地方--歴史--近代--伝記",
+    "yomi": "シンシュウ--ホクリク チホウ--レキシ--キンダイ--デンキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001295044"
+  },
+  "00568077": {
+    "status": 200,
+    "label": "念仏信仰",
+    "prefLabel": "念仏信仰",
+    "yomi": "ネンブツシンコウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568077"
+  },
+  "00056321": {
+    "status": 200,
+    "label": "能海, 寛, 1868-1903",
+    "prefLabel": "能海, 寛, 1868-1903",
+    "yomi": "Nomi, Yutaka, 1868-1903",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00056321"
+  },
+  "031281930": {
+    "status": 200,
+    "label": "大谷, 籌子, 1882-1911",
+    "prefLabel": "大谷, 籌子, 1882-1911",
+    "yomi": "Otani, Kazuko, 1882-1911",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/031281930"
+  },
+  "01182259": {
+    "status": 200,
+    "label": "勝如, 1911-2002",
+    "prefLabel": "勝如, 1911-2002",
+    "yomi": "Shonyo, 1911-2002",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/01182259"
+  },
+  "00659956": {
+    "status": 200,
+    "label": "真宗--歴史--記念論文集",
+    "prefLabel": "真宗--歴史--記念論文集",
+    "yomi": "Shinshu--Rekishi--Kinenronbunshu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00659956"
+  },
+  "00063212": {
+    "status": 200,
+    "label": "大谷, 光瑞, 1876-1948",
+    "prefLabel": "大谷, 光瑞, 1876-1948",
+    "yomi": "Ootani, Kozui, 1876-1948",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00063212"
+  },
+  "00598410": {
+    "status": 200,
+    "label": "真宗--伝記",
+    "prefLabel": "真宗--伝記",
+    "yomi": "Shinshu--Denki",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00598410"
+  },
+  "00598414": {
+    "status": 200,
+    "label": "真宗--歴史",
+    "prefLabel": "真宗--歴史",
+    "yomi": "シンシュウ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00598414"
+  },
+  "001347199": {
+    "status": 200,
+    "label": "新型コロナウイルス感染症",
+    "prefLabel": "新型コロナウイルス感染症",
+    "yomi": "シンガタ コロナウイルス カンセンショウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001347199"
+  },
+  "00562212": {
+    "status": 200,
+    "label": "学術",
+    "prefLabel": "学術",
+    "yomi": "Gakujutsu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00562212"
+  },
+  "00571866": {
+    "status": 200,
+    "label": "社会科学",
+    "prefLabel": "社会科学",
+    "yomi": "Shakaikagaku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571866"
+  },
+  "00574765": {
+    "status": 200,
+    "label": "人文科学",
+    "prefLabel": "人文科学",
+    "yomi": "Jinbunkagaku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574765"
+  },
+  "00776550": {
+    "status": 200,
+    "label": "九州帝国大学法文学部",
+    "prefLabel": "九州帝国大学法文学部",
+    "yomi": "キュウシュウ テイコク ダイガク ホウブン ガクブ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00776550"
+  },
+  "001116586": {
+    "status": 200,
+    "label": "デジタルアーカイブ--データ処理--会議録",
+    "prefLabel": "デジタルアーカイブ--データ処理--会議録",
+    "yomi": "Dejitaru akaibu--Deta shori--Kaigiroku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001116586"
+  },
+  "00987790": {
+    "status": 200,
+    "label": "学者--日本",
+    "prefLabel": "学者--日本",
+    "yomi": "Gakusha--Nihon",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00987790"
+  },
+  "00802617": {
+    "status": 200,
+    "label": "人文科学--データ処理--会議録",
+    "prefLabel": "人文科学--データ処理--会議録",
+    "yomi": "Jinbunkagaku--Detashori--Kaigiroku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00802617"
+  },
+  "00875683": {
+    "status": 200,
+    "label": "人文科学--論文集",
+    "prefLabel": "人文科学--論文集",
+    "yomi": "ジンブンカガク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00875683"
+  },
+  "00719253": {
+    "status": 200,
+    "label": "人文科学--研究・指導--名簿",
+    "prefLabel": "人文科学--研究・指導--名簿",
+    "yomi": "ジンブンカガク--ケンキュウシドウ--メイボ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00719253"
+  },
+  "00560659": {
+    "status": 200,
+    "label": "美学",
+    "prefLabel": "美学",
+    "yomi": "ビガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560659"
+  },
+  "00589933": {
+    "status": 200,
+    "label": "芸術--辞書",
+    "prefLabel": "芸術--辞書",
+    "yomi": "ゲイジュツ--ジショ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00589933"
+  },
+  "00598539": {
+    "status": 200,
+    "label": "神道美術--図集",
+    "prefLabel": "神道美術--図集",
+    "yomi": "シントウビジュツ--ズシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00598539"
+  },
+  "00574994": {
+    "status": 200,
+    "label": "情動",
+    "prefLabel": "情動",
+    "yomi": "ジョウドウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574994"
+  },
+  "00734523": {
+    "status": 200,
+    "label": "樋川, 雅楽登志, 1905-",
+    "prefLabel": "樋川, 雅楽登志, 1905-",
+    "yomi": "ヒカワ, ウタトシ, 1905-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00734523"
+  },
+  "001267536": {
+    "status": 200,
+    "label": "音楽家--アメリカ合衆国",
+    "prefLabel": "音楽家--アメリカ合衆国",
+    "yomi": "オンガクカ--アメリカ ガッシュウコク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001267536"
+  },
+  "00953650": {
+    "status": 200,
+    "label": "法華経--論文集",
+    "prefLabel": "法華経--論文集",
+    "yomi": "ホケキョウ--ロンブンシュウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00953650"
+  },
+  "00568566": {
+    "status": 200,
+    "label": "日蓮宗--教義",
+    "prefLabel": "日蓮宗--教義",
+    "yomi": "ニチレンシュウ--キョウギ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568566"
+  },
+  "00302606": {
+    "status": 200,
+    "label": "四天王寺 (大阪市)",
+    "prefLabel": "四天王寺 (大阪市)",
+    "yomi": "シテンノウジ (オオサカシ)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00302606"
+  },
+  "001177964": {
+    "status": 200,
+    "label": "舞楽面--図集",
+    "prefLabel": "舞楽面--図集",
+    "yomi": "Bugakumen--Zushu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001177964"
+  },
+  "001185585": {
+    "status": 200,
+    "label": "神楽--南九州地方--歴史",
+    "prefLabel": "神楽--南九州地方--歴史",
+    "yomi": "Kagura--Minamikyushu chiho--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001185585"
+  },
+  "001185708": {
+    "status": 200,
+    "label": "舞楽面--歴史",
+    "prefLabel": "舞楽面--歴史",
+    "yomi": "Bugakumen--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001185708"
+  },
+  "033878918": {
+    "status": 200,
+    "label": "神楽--島根県--出雲市",
+    "prefLabel": "神楽--島根県--出雲市",
+    "yomi": "Kagura--Shimaneken--Izumoshi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/033878918"
+  },
+  "00612124": {
+    "status": 200,
+    "label": "舞楽--歴史",
+    "prefLabel": "舞楽--歴史",
+    "yomi": "Bugaku--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00612124"
+  },
+  "00661632": {
+    "status": 200,
+    "label": "音律--歴史",
+    "prefLabel": "音律--歴史",
+    "yomi": "オンリツ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00661632"
+  },
+  "00565813": {
+    "status": 200,
+    "label": "近代建築--20世紀",
+    "prefLabel": "近代建築--20世紀",
+    "yomi": "Kindaikenchiku--20seiki",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565813"
+  },
+  "00575880": {
+    "status": 200,
+    "label": "音律",
+    "prefLabel": "音律",
+    "yomi": "Onritsu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00575880"
+  },
+  "00081285": {
+    "status": 200,
+    "label": "田辺, 隆太郎, 1893-1953",
+    "prefLabel": "田辺, 隆太郎, 1893-1953",
+    "yomi": "タナベ, リュウタロウ, 1893-1953",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00081285"
+  },
+  "00092881": {
+    "status": 200,
+    "label": "山口, 幸洋, 1936-",
+    "prefLabel": "山口, 幸洋, 1936-",
+    "yomi": "ヤマグチ, ユキヒロ, 1936-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00092881"
+  },
+  "00133963": {
+    "status": 200,
+    "label": "坂輪, 宣敬, 1937-",
+    "prefLabel": "坂輪, 宣敬, 1937-",
+    "yomi": "サカワ, センキョウ, 1937-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00133963"
+  },
+  "00150103": {
+    "status": 200,
+    "label": "多田, 孝正, 1938-2017",
+    "prefLabel": "多田, 孝正, 1938-2017",
+    "yomi": "タダ, コウショウ, 1938-2017",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00150103"
+  },
+  "00043708": {
+    "status": 200,
+    "label": "峰島, 旭雄, 1927-2013",
+    "prefLabel": "峰島, 旭雄, 1927-2013",
+    "yomi": "ミネシマ, ヒデオ, 1927-2013",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00043708"
+  },
+  "00036824": {
+    "status": 200,
+    "label": "久保田, 正文, 1896-1986",
+    "prefLabel": "久保田, 正文, 1896-1986",
+    "yomi": "クボタ, ショウブン, 1896-1986",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00036824"
+  },
+  "00973860": {
+    "status": 200,
+    "label": "日本語教育--論文集",
+    "prefLabel": "日本語教育--論文集",
+    "yomi": "ニホンゴキョウイク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00973860"
+  },
+  "01001938": {
+    "status": 200,
+    "label": "仏教美術--論文集",
+    "prefLabel": "仏教美術--論文集",
+    "yomi": "ブッキョウビジュツ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01001938"
+  },
+  "01005425": {
+    "status": 200,
+    "label": "東洋思想--論文集",
+    "prefLabel": "東洋思想--論文集",
+    "yomi": "トウヨウシソウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01005425"
+  },
+  "01076357": {
+    "status": 200,
+    "label": "仏教芸術--論文集",
+    "prefLabel": "仏教芸術--論文集",
+    "yomi": "ブッキョウゲイジュツ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01076357"
+  },
+  "00888552": {
+    "status": 200,
+    "label": "美術--記念論文集",
+    "prefLabel": "美術--記念論文集",
+    "yomi": "ビジュツ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00888552"
+  },
+  "00907323": {
+    "status": 200,
+    "label": "仏教--アジア (東部)--歴史--論文集",
+    "prefLabel": "仏教--アジア (東部)--歴史--論文集",
+    "yomi": "ブッキョウ--アジア (トウブ)--レキシ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00907323"
+  },
+  "00930372": {
+    "status": 200,
+    "label": "真宗--論文集",
+    "prefLabel": "真宗--論文集",
+    "yomi": "シンシュウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00930372"
+  },
+  "00951924": {
+    "status": 200,
+    "label": "宗教社会学--論文集",
+    "prefLabel": "宗教社会学--論文集",
+    "yomi": "シュウキョウシャカイガク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00951924"
+  },
+  "00954818": {
+    "status": 200,
+    "label": "日蓮宗--歴史--論文集",
+    "prefLabel": "日蓮宗--歴史--論文集",
+    "yomi": "ニチレンシュウ--レキシ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00954818"
+  },
+  "00984622": {
+    "status": 200,
+    "label": "インド思想--論文集",
+    "prefLabel": "インド思想--論文集",
+    "yomi": "インドシソウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00984622"
+  },
+  "00987529": {
+    "status": 200,
+    "label": "仏教哲学--論文集",
+    "prefLabel": "仏教哲学--論文集",
+    "yomi": "ブッキョウテツガク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00987529"
+  },
+  "00651595": {
+    "status": 200,
+    "label": "哲学--論文集",
+    "prefLabel": "哲学--論文集",
+    "yomi": "テツガク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00651595"
+  },
+  "00651909": {
+    "status": 200,
+    "label": "社会学--論文集",
+    "prefLabel": "社会学--論文集",
+    "yomi": "シャカイガク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00651909"
+  },
+  "00760518": {
+    "status": 200,
+    "label": "真言宗--記念論文集",
+    "prefLabel": "真言宗--記念論文集",
+    "yomi": "シンゴンシュウ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00760518"
+  },
+  "00828877": {
+    "status": 200,
+    "label": "仏教--インド--記念論文集",
+    "prefLabel": "仏教--インド--記念論文集",
+    "yomi": "ブッキョウ--インド--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00828877"
+  },
+  "00840286": {
+    "status": 200,
+    "label": "阿毘達磨--記念論文集",
+    "prefLabel": "阿毘達磨--記念論文集",
+    "yomi": "アビダツマ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00840286"
+  },
+  "00840287": {
+    "status": 200,
+    "label": "仏教--教義--記念論文集",
+    "prefLabel": "仏教--教義--記念論文集",
+    "yomi": "ブッキョウ--キョウギ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00840287"
+  },
+  "00840288": {
+    "status": 200,
+    "label": "三論宗--記念論文集",
+    "prefLabel": "三論宗--記念論文集",
+    "yomi": "サンロンシュウ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00840288"
+  },
+  "00843564": {
+    "status": 200,
+    "label": "仏教哲学--記念論文集",
+    "prefLabel": "仏教哲学--記念論文集",
+    "yomi": "ブッキョウテツガク--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00843564"
+  },
+  "00852176": {
+    "status": 200,
+    "label": "仏教--歴史--記念論文集",
+    "prefLabel": "仏教--歴史--記念論文集",
+    "yomi": "ブッキョウ--レキシ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00852176"
+  },
+  "00588262": {
+    "status": 200,
+    "label": "教育学--記念論文集",
+    "prefLabel": "教育学--記念論文集",
+    "yomi": "キョウイクガク--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00588262"
+  },
+  "00592778": {
+    "status": 200,
+    "label": "国語学--記念論文集",
+    "prefLabel": "国語学--記念論文集",
+    "yomi": "コクゴガク--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00592778"
+  },
+  "00139670": {
+    "status": 200,
+    "label": "加藤, 精一, 1936-",
+    "prefLabel": "加藤, 精一, 1936-",
+    "yomi": "カトウ, セイイチ, 1936-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00139670"
+  },
+  "01027820": {
+    "status": 200,
+    "label": "禅宗--教義--論文集",
+    "prefLabel": "禅宗--教義--論文集",
+    "yomi": "ゼンシュウ--キョウギ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01027820"
+  },
+  "01027821": {
+    "status": 200,
+    "label": "禅宗--歴史--論文集",
+    "prefLabel": "禅宗--歴史--論文集",
+    "yomi": "ゼンシュウ--レキシ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01027821"
+  },
+  "01042689": {
+    "status": 200,
+    "label": "真言宗--論文集",
+    "prefLabel": "真言宗--論文集",
+    "yomi": "シンゴンシュウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01042689"
+  },
+  "01048439": {
+    "status": 200,
+    "label": "中国思想--歴史--論文集",
+    "prefLabel": "中国思想--歴史--論文集",
+    "yomi": "チュウゴクシソウ--レキシ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01048439"
+  },
+  "01055362": {
+    "status": 200,
+    "label": "曼荼羅--論文集",
+    "prefLabel": "曼荼羅--論文集",
+    "yomi": "マンダラ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01055362"
+  },
+  "01055518": {
+    "status": 200,
+    "label": "密教--論文集",
+    "prefLabel": "密教--論文集",
+    "yomi": "ミッキョウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01055518"
+  },
+  "01075378": {
+    "status": 200,
+    "label": "ジャイナ教--論文集",
+    "prefLabel": "ジャイナ教--論文集",
+    "yomi": "ジャイナキョウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01075378"
+  },
+  "01084216": {
+    "status": 200,
+    "label": "日蓮宗--論文集",
+    "prefLabel": "日蓮宗--論文集",
+    "yomi": "ニチレンシュウ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01084216"
+  },
+  "00612234": {
+    "status": 200,
+    "label": "仏教--アジア (東部)--歴史",
+    "prefLabel": "仏教--アジア (東部)--歴史",
+    "yomi": "ブッキョウ--アジア (トウブ)--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00612234"
+  },
+  "00650754": {
+    "status": 200,
+    "label": "禅--論文集",
+    "prefLabel": "禅--論文集",
+    "yomi": "ゼン--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00650754"
+  },
+  "00690542": {
+    "status": 200,
+    "label": "音楽--歴史--記念論文集",
+    "prefLabel": "音楽--歴史--記念論文集",
+    "yomi": "オンガク--レキシ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00690542"
+  },
+  "00694471": {
+    "status": 200,
+    "label": "英語学--論文集",
+    "prefLabel": "英語学--論文集",
+    "yomi": "エイゴガク--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00694471"
+  },
+  "00710063": {
+    "status": 200,
+    "label": "密教--記念論文集",
+    "prefLabel": "密教--記念論文集",
+    "yomi": "ミッキョウ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00710063"
+  },
+  "00729323": {
+    "status": 200,
+    "label": "日本語--方言--論文集",
+    "prefLabel": "日本語--方言--論文集",
+    "yomi": "ニホンゴ--ホウゲン--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00729323"
+  },
+  "00578997": {
+    "status": 200,
+    "label": "インド思想--記念論文集",
+    "prefLabel": "インド思想--記念論文集",
+    "yomi": "インドシソウ--キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00578997"
+  },
+  "00565822": {
+    "status": 200,
+    "label": "記念論文集",
+    "prefLabel": "記念論文集",
+    "yomi": "キネンロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565822"
+  },
+  "01135849": {
+    "status": 200,
+    "label": "音楽教育--日本",
+    "prefLabel": "音楽教育--日本",
+    "yomi": "オンガクキョウイク--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01135849"
+  },
+  "00941835": {
+    "status": 200,
+    "label": "教科書--日本",
+    "prefLabel": "教科書--日本",
+    "yomi": "Kyokasho--Nihon",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00941835"
+  },
+  "01222336": {
+    "status": 200,
+    "label": "音楽--日本--書目",
+    "prefLabel": "音楽--日本--書目",
+    "yomi": "Ongaku--Nihon--Shomoku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01222336"
+  },
+  "00569683": {
+    "status": 200,
+    "label": "論文作法",
+    "prefLabel": "論文作法",
+    "yomi": "ロンブン サクホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569683"
+  },
+  "00571304": {
+    "status": 200,
+    "label": "視聴覚教材",
+    "prefLabel": "視聴覚教材",
+    "yomi": "シチョウカクキョウザイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571304"
+  },
+  "00617055": {
+    "status": 200,
+    "label": "日本語--数詞",
+    "prefLabel": "日本語--数詞",
+    "yomi": "Nihongo--Sushi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00617055"
+  },
+  "00568404": {
+    "status": 200,
+    "label": "日本語--研究・指導",
+    "prefLabel": "日本語--研究・指導",
+    "yomi": "ニホンゴ--ケンキュウシドウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568404"
+  },
+  "00568867": {
+    "status": 200,
+    "label": "音楽コンクール",
+    "prefLabel": "音楽コンクール",
+    "yomi": "オンガクコンクール",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568867"
+  },
+  "001294540": {
+    "status": 200,
+    "label": "音楽家--ドイツ",
+    "prefLabel": "音楽家--ドイツ",
+    "yomi": "オンガクカ--ドイツ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001294540"
+  },
+  "00561459": {
+    "status": 200,
+    "label": "電子音楽",
+    "prefLabel": "電子音楽",
+    "yomi": "デンシオンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561459"
+  },
+  "00566502": {
+    "status": 200,
+    "label": "呼吸",
+    "prefLabel": "呼吸",
+    "yomi": "コキュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00566502"
+  },
+  "00567882": {
+    "status": 200,
+    "label": "視覚障害者",
+    "prefLabel": "視覚障害者",
+    "yomi": "シカクショウガイシャ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567882"
+  },
+  "00568872": {
+    "status": 200,
+    "label": "音楽心理学",
+    "prefLabel": "音楽心理学",
+    "yomi": "オンガクシンリガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568872"
+  },
+  "01181003": {
+    "status": 200,
+    "label": "病跡学",
+    "prefLabel": "病跡学",
+    "yomi": "ビョウセキガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01181003"
+  },
+  "00853928": {
+    "status": 200,
+    "label": "梶本音楽事務所",
+    "prefLabel": "梶本音楽事務所",
+    "yomi": "カジモト オンガク ジムショ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00853928"
+  },
+  "00696950": {
+    "status": 200,
+    "label": "高橋, 信夫, 1907-1945",
+    "prefLabel": "高橋, 信夫, 1907-1945",
+    "yomi": "タカハシ, ノブオ, 1907-1945",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00696950"
+  },
+  "00323199": {
+    "status": 200,
+    "label": "国家社会主義ドイツ労働者党",
+    "prefLabel": "国家社会主義ドイツ労働者党",
+    "yomi": "コッカ シャカイ シュギ ドイツ ロウドウシャトウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00323199"
+  },
+  "00869624": {
+    "status": 200,
+    "label": "音楽--日本--歴史--昭和時代",
+    "prefLabel": "音楽--日本--歴史--昭和時代",
+    "yomi": "オンガク--ニホン--レキシ--ショウワジダイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00869624"
+  },
+  "00189889": {
+    "status": 200,
+    "label": "鮫島, 有美子, 1952-",
+    "prefLabel": "鮫島, 有美子, 1952-",
+    "yomi": "サメジマ, ユミコ, 1952-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00189889"
+  },
+  "001178706": {
+    "status": 200,
+    "label": "英語 (音楽用)",
+    "prefLabel": "英語 (音楽用)",
+    "yomi": "エイゴ (オンガクヨウ)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001178706"
+  },
+  "00582457": {
+    "status": 200,
+    "label": "ヨーロッパ--紀行",
+    "prefLabel": "ヨーロッパ--紀行",
+    "yomi": "ヨーロッパ--キコウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00582457"
+  },
+  "00584574": {
+    "status": 200,
+    "label": "音楽--イタリア--歴史",
+    "prefLabel": "音楽--イタリア--歴史",
+    "yomi": "オンガク--イタリア--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584574"
+  },
+  "00584608": {
+    "status": 200,
+    "label": "音楽家--肖像",
+    "prefLabel": "音楽家--肖像",
+    "yomi": "オンガクカ--ショウゾウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584608"
+  },
+  "00563451": {
+    "status": 200,
+    "label": "ホルン",
+    "prefLabel": "ホルン",
+    "yomi": "ホルン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00563451"
+  },
+  "00565518": {
+    "status": 200,
+    "label": "健康管理",
+    "prefLabel": "健康管理",
+    "yomi": "ケンコウカンリ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565518"
+  },
+  "00567206": {
+    "status": 200,
+    "label": "教会音楽",
+    "prefLabel": "教会音楽",
+    "yomi": "キョウカイオンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567206"
+  },
+  "00568871": {
+    "status": 200,
+    "label": "音楽療法",
+    "prefLabel": "音楽療法",
+    "yomi": "オンガクリョウホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568871"
+  },
+  "00933655": {
+    "status": 200,
+    "label": "Paperno, Dmitrii, 1929-",
+    "prefLabel": "Paperno, Dmitrii, 1929-",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00933655"
+  },
+  "00903490": {
+    "status": 200,
+    "label": "Legrand, Michel, 1932-2019",
+    "prefLabel": "Legrand, Michel, 1932-2019",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00903490"
+  },
+  "00910157": {
+    "status": 200,
+    "label": "Bacharach, Burt, 1928-2023",
+    "prefLabel": "Bacharach, Burt, 1928-2023",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00910157"
+  },
+  "00908037": {
+    "status": 200,
+    "label": "Puig-Roget, Henriette, 1910-1992",
+    "prefLabel": "Puig-Roget, Henriette, 1910-1992",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00908037"
+  },
+  "00967150": {
+    "status": 200,
+    "label": "Sun Ra, 1914-1993",
+    "prefLabel": "Sun Ra, 1914-1993",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00967150"
+  },
+  "00741358": {
+    "status": 200,
+    "label": "Jobim, Antonio Carlos, 1927-1994",
+    "prefLabel": "Jobim, Antonio Carlos, 1927-1994",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00741358"
+  },
+  "00627946": {
+    "status": 200,
+    "label": "Medici (家)",
+    "prefLabel": "Medici (家)",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00627946"
+  },
+  "00715770": {
+    "status": 200,
+    "label": "Donizetti, Gaetano, 1797-1848",
+    "prefLabel": "Donizetti, Gaetano, 1797-1848",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00715770"
+  },
+  "00449333": {
+    "status": 200,
+    "label": "McCartney, Paul, 1942-",
+    "prefLabel": "McCartney, Paul, 1942-",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00449333"
+  },
+  "00457913": {
+    "status": 200,
+    "label": "Strauss, Richard, 1864-1949",
+    "prefLabel": "Strauss, Richard, 1864-1949",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00457913"
+  },
+  "00865521": {
+    "status": 200,
+    "label": "データベース",
+    "prefLabel": "データベース",
+    "yomi": "データベース",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00865521"
+  },
+  "00561799": {
+    "status": 200,
+    "label": "英語--語彙",
+    "prefLabel": "英語--語彙",
+    "yomi": "Eigo--Goi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561799"
+  },
+  "00561809": {
+    "status": 200,
+    "label": "英語--会話",
+    "prefLabel": "英語--会話",
+    "yomi": "Eigo--Kaiwa",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561809"
+  },
+  "00583897": {
+    "status": 200,
+    "label": "英語--辞書--歴史",
+    "prefLabel": "英語--辞書--歴史",
+    "yomi": "Eigo--Jisho--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00583897"
+  },
+  "00572394": {
+    "status": 200,
+    "label": "宗教",
+    "prefLabel": "宗教",
+    "yomi": "シュウキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572394"
+  },
+  "00444804": {
+    "status": 200,
+    "label": "Johnson, Samuel, 1709-1784",
+    "prefLabel": "Johnson, Samuel, 1709-1784",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00444804"
+  },
+  "00640685": {
+    "status": 200,
+    "label": "大徳寺 (京都市)",
+    "prefLabel": "大徳寺 (京都市)",
+    "yomi": "Daitokuji (Kyotoshi)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00640685"
+  },
+  "00571434": {
+    "status": 200,
+    "label": "僧侶",
+    "prefLabel": "僧侶",
+    "yomi": "Soryo",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571434"
+  },
+  "00572817": {
+    "status": 200,
+    "label": "天台宗",
+    "prefLabel": "天台宗",
+    "yomi": "Tendaishu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572817"
+  },
+  "00798529": {
+    "status": 200,
+    "label": "東儀, 秀樹, 1959-",
+    "prefLabel": "東儀, 秀樹, 1959-",
+    "yomi": "トウギ, ヒデキ, 1959-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00798529"
+  },
+  "00623259": {
+    "status": 200,
+    "label": "佐々井, 秀嶺, 1935-",
+    "prefLabel": "佐々井, 秀嶺, 1935-",
+    "yomi": "ササイ, シュウレイ, 1935-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00623259"
+  },
+  "00027651": {
+    "status": 200,
+    "label": "加藤, 恕彦, 1937-1963",
+    "prefLabel": "加藤, 恕彦, 1937-1963",
+    "yomi": "カトウ, ヒロヒコ, 1937-1963",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00027651"
+  },
+  "001098580": {
+    "status": 200,
+    "label": "電子出版--日本",
+    "prefLabel": "電子出版--日本",
+    "yomi": "デンシ シュッパン--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001098580"
+  },
+  "001259535": {
+    "status": 200,
+    "label": "真言宗--声明",
+    "prefLabel": "真言宗--声明",
+    "yomi": "シンゴンシュウ--ショウミョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001259535"
+  },
+  "00561135": {
+    "status": 200,
+    "label": "舞踊",
+    "prefLabel": "舞踊",
+    "yomi": "ブヨウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561135"
+  },
+  "00561140": {
+    "status": 200,
+    "label": "舞踊 (日本)",
+    "prefLabel": "舞踊 (日本)",
+    "yomi": "ブヨウ (ニホン)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561140"
+  },
+  "00561435": {
+    "status": 200,
+    "label": "コンピュータ",
+    "prefLabel": "コンピュータ",
+    "yomi": "コンピュータ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561435"
+  },
+  "00570291": {
+    "status": 200,
+    "label": "声楽",
+    "prefLabel": "声楽",
+    "yomi": "セイガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570291"
+  },
+  "00571169": {
+    "status": 200,
+    "label": "神道",
+    "prefLabel": "神道",
+    "yomi": "シントウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571169"
+  },
+  "00572285": {
+    "status": 200,
+    "label": "書籍商",
+    "prefLabel": "書籍商",
+    "yomi": "ショセキショウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572285"
+  },
+  "00573711": {
+    "status": 200,
+    "label": "朝鮮語",
+    "prefLabel": "朝鮮語",
+    "yomi": "チョウセンゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00573711"
+  },
+  "00574597": {
+    "status": 200,
+    "label": "禅",
+    "prefLabel": "禅",
+    "yomi": "ゼン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574597"
+  },
+  "001353877": {
+    "status": 200,
+    "label": "教訓抄",
+    "prefLabel": "教訓抄",
+    "yomi": "キョウクンショウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/001353877"
+  },
+  "01038133": {
+    "status": 200,
+    "label": "無量寿経優婆提舎願生偈--評釈",
+    "prefLabel": "無量寿経優婆提舎願生偈--評釈",
+    "yomi": "ムリョウジュキョウ ウパダイシャ ガンショウゲ--ヒョウシャク",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/01038133"
+  },
+  "01038139": {
+    "status": 200,
+    "label": "観経疏--評釈",
+    "prefLabel": "観経疏--評釈",
+    "yomi": "カンギョウショ--ヒョウシャク",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/01038139"
+  },
+  "00990382": {
+    "status": 200,
+    "label": "オックスフォード英語辞典",
+    "prefLabel": "オックスフォード英語辞典",
+    "yomi": "オックスフォード エイゴ ジテン",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00990382"
+  },
+  "00622965": {
+    "status": 200,
+    "label": "孔子, 552-479B. C.",
+    "prefLabel": "孔子, 552-479B. C.",
+    "yomi": "コウシ, 552-479B. C.",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00622965"
+  },
+  "00075567": {
+    "status": 200,
+    "label": "鈴木, 鼓村, 1875-1931",
+    "prefLabel": "鈴木, 鼓村, 1875-1931",
+    "yomi": "スズキ, コソン, 1875-1931",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00075567"
+  },
+  "00271533": {
+    "status": 200,
+    "label": "隆琦, 1592-1673",
+    "prefLabel": "隆琦, 1592-1673",
+    "yomi": "リュウキ, 1592-1673",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00271533"
+  },
+  "00119148": {
+    "status": 200,
+    "label": "原, 笙子, 1933-2005",
+    "prefLabel": "原, 笙子, 1933-2005",
+    "yomi": "ハラ, ショウコ, 1933-2005",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00119148"
+  },
+  "00008871": {
+    "status": 200,
+    "label": "波多野, 精一, 1877-1950",
+    "prefLabel": "波多野, 精一, 1877-1950",
+    "yomi": "ハタノ, セイイチ, 1877-1950",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00008871"
+  },
+  "01217947": {
+    "status": 200,
+    "label": "仏教徒--インド",
+    "prefLabel": "仏教徒--インド",
+    "yomi": "ブッキョウト--インド",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01217947"
+  },
+  "00964538": {
+    "status": 200,
+    "label": "日本語--辞書--論文集",
+    "prefLabel": "日本語--辞書--論文集",
+    "yomi": "ニホンゴ--ジショ--ロンブンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00964538"
+  },
+  "00586711": {
+    "status": 200,
+    "label": "漢字--辞書",
+    "prefLabel": "漢字--辞書",
+    "yomi": "カンジ--ジショ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00586711"
+  },
+  "00590734": {
+    "status": 200,
+    "label": "古版--書目",
+    "prefLabel": "古版--書目",
+    "yomi": "コハン--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00590734"
+  },
+  "00604144": {
+    "status": 200,
+    "label": "音楽--中国--書目",
+    "prefLabel": "音楽--中国--書目",
+    "yomi": "オンガク--チュウゴク--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00604144"
+  },
+  "00604175": {
+    "status": 200,
+    "label": "中国語--音韻--歴史",
+    "prefLabel": "中国語--音韻--歴史",
+    "yomi": "チュウゴクゴ--オンイン--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00604175"
+  },
+  "00604236": {
+    "status": 200,
+    "label": "中国語--文法",
+    "prefLabel": "中国語--文法",
+    "yomi": "チュウゴクゴ--ブンポウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00604236"
+  },
+  "00604776": {
+    "status": 200,
+    "label": "朝鮮語--方言",
+    "prefLabel": "朝鮮語--方言",
+    "yomi": "チョウセンゴ--ホウゲン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00604776"
+  },
+  "00644978": {
+    "status": 200,
+    "label": "白山神社 (糸魚川市)",
+    "prefLabel": "白山神社 (糸魚川市)",
+    "yomi": "ハクサン ジンジャ (イトイガワシ)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00644978"
+  },
+  "00564852": {
+    "status": 200,
+    "label": "漢文",
+    "prefLabel": "漢文",
+    "yomi": "カンブン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564852"
+  },
+  "00573561": {
+    "status": 200,
+    "label": "鼓",
+    "prefLabel": "鼓",
+    "yomi": "ツズミ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00573561"
+  },
+  "00611390": {
+    "status": 200,
+    "label": "美術 (西洋)--歴史",
+    "prefLabel": "美術 (西洋)--歴史",
+    "yomi": "ビジュツ (セイヨウ)--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00611390"
+  },
+  "00611396": {
+    "status": 200,
+    "label": "美術--中国--歴史",
+    "prefLabel": "美術--中国--歴史",
+    "yomi": "ビジュツ--チュウゴク--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00611396"
+  },
+  "00612241": {
+    "status": 200,
+    "label": "仏教--インド",
+    "prefLabel": "仏教--インド",
+    "yomi": "ブッキョウ--インド",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00612241"
+  },
+  "00595827": {
+    "status": 200,
+    "label": "儒学--歴史",
+    "prefLabel": "儒学--歴史",
+    "yomi": "ジュガク--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00595827"
+  },
+  "00597475": {
+    "status": 200,
+    "label": "浄土宗--書目",
+    "prefLabel": "浄土宗--書目",
+    "yomi": "ジョウドシュウ--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00597475"
+  },
+  "00597477": {
+    "status": 200,
+    "label": "浄土宗--仏会",
+    "prefLabel": "浄土宗--仏会",
+    "yomi": "ジョウドシュウ--ブツエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00597477"
+  },
+  "001287488": {
+    "status": 200,
+    "label": "漢学--歴史--明治以後",
+    "prefLabel": "漢学--歴史--明治以後",
+    "yomi": "カンガク--レキシ--メイジ イゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001287488"
+  },
+  "001343749": {
+    "status": 200,
+    "label": "真宗--声明",
+    "prefLabel": "真宗--声明",
+    "yomi": "シンシュウ--ショウミョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001343749"
+  },
+  "001190766": {
+    "status": 200,
+    "label": "電子図書館--日本",
+    "prefLabel": "電子図書館--日本",
+    "yomi": "デンシ トショカン--ニホン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001190766"
+  },
+  "001244925": {
+    "status": 200,
+    "label": "天台宗--声明",
+    "prefLabel": "天台宗--声明",
+    "yomi": "テンダイシュウ--ショウミョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001244925"
+  },
+  "031709824": {
+    "status": 200,
+    "label": "刊本--日本--歴史--江戸時代--名簿",
+    "prefLabel": "刊本--日本--歴史--江戸時代--名簿",
+    "yomi": "カンポン--ニホン--レキシ--エド ジダイ--メイボ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/031709824"
+  },
+  "031709830": {
+    "status": 200,
+    "label": "刊本--日本--歴史--明治以後--名簿",
+    "prefLabel": "刊本--日本--歴史--明治以後--名簿",
+    "yomi": "カンポン--ニホン--レキシ--メイジ イゴ--メイボ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/031709830"
+  },
+  "00566846": {
+    "status": 200,
+    "label": "小唄",
+    "prefLabel": "小唄",
+    "yomi": "コウタ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00566846"
+  },
+  "00567545": {
+    "status": 200,
+    "label": "麻雀",
+    "prefLabel": "麻雀",
+    "yomi": "マージャン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567545"
+  },
+  "00568858": {
+    "status": 200,
+    "label": "音楽 (東洋)",
+    "prefLabel": "音楽 (東洋)",
+    "yomi": "オンガク (トウヨウ)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568858"
+  },
+  "00570026": {
+    "status": 200,
+    "label": "祭祀",
+    "prefLabel": "祭祀",
+    "yomi": "サイシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570026"
+  },
+  "00571841": {
+    "status": 200,
+    "label": "釈迦",
+    "prefLabel": "釈迦",
+    "yomi": "シャカ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571841"
+  },
+  "00572244": {
+    "status": 200,
+    "label": "書目--解題",
+    "prefLabel": "書目--解題",
+    "yomi": "ショモク--カイダイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572244"
+  },
+  "00574608": {
+    "status": 200,
+    "label": "禅宗",
+    "prefLabel": "禅宗",
+    "yomi": "ゼンシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574608"
+  },
+  "00576785": {
+    "status": 200,
+    "label": "箏",
+    "prefLabel": "箏",
+    "yomi": "ソウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00576785"
+  },
+  "00431383": {
+    "status": 200,
+    "label": "Ambedkar, Bhimrao Ramji, 1891-1956",
+    "prefLabel": "Ambedkar, Bhimrao Ramji, 1891-1956",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00431383"
+  },
+  "001261220": {
+    "status": 200,
+    "label": "天台宗--声明--歴史--中世",
+    "prefLabel": "天台宗--声明--歴史--中世",
+    "yomi": "テンダイシュウ--ショウミョウ--レキシ--チュウセイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001261220"
+  },
+  "00561042": {
+    "status": 200,
+    "label": "文章",
+    "prefLabel": "文章",
+    "yomi": "ブンショウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561042"
+  },
+  "00561675": {
+    "status": 200,
+    "label": "道教",
+    "prefLabel": "道教",
+    "yomi": "ドウキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561675"
+  },
+  "00564368": {
+    "status": 200,
+    "label": "歌舞伎",
+    "prefLabel": "歌舞伎",
+    "yomi": "カブキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564368"
+  },
+  "00569223": {
+    "status": 200,
+    "label": "プログラミング (コンピュータ)",
+    "prefLabel": "プログラミング (コンピュータ)",
+    "yomi": "プログラミング (コンピュータ)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569223"
+  },
+  "00570389": {
+    "status": 200,
+    "label": "生死",
+    "prefLabel": "生死",
+    "yomi": "セイシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570389"
+  },
+  "00570942": {
+    "status": 200,
+    "label": "視覚",
+    "prefLabel": "視覚",
+    "yomi": "シカク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570942"
+  },
+  "00571092": {
+    "status": 200,
+    "label": "神秘主義",
+    "prefLabel": "神秘主義",
+    "yomi": "シンピシュギ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571092"
+  },
+  "00572538": {
+    "status": 200,
+    "label": "太鼓",
+    "prefLabel": "太鼓",
+    "yomi": "タイコ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572538"
+  },
+  "00576136": {
+    "status": 200,
+    "label": "笛",
+    "prefLabel": "笛",
+    "yomi": "フエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00576136"
+  },
+  "01099801": {
+    "status": 200,
+    "label": "情報セキュリティ (コンピュータ)",
+    "prefLabel": "情報セキュリティ (コンピュータ)",
+    "yomi": "ジョウホウセキュリティ (コンピュータ)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01099801"
+  },
+  "00560108": {
+    "status": 200,
+    "label": "アイヌ語",
+    "prefLabel": "アイヌ語",
+    "yomi": "アイヌゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560108"
+  },
+  "00564167": {
+    "status": 200,
+    "label": "印譜",
+    "prefLabel": "印譜",
+    "yomi": "インプ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564167"
+  },
+  "00566850": {
+    "status": 200,
+    "label": "幸若舞",
+    "prefLabel": "幸若舞",
+    "yomi": "コウワカマイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00566850"
+  },
+  "01038136": {
+    "status": 200,
+    "label": "安楽集--評釈",
+    "prefLabel": "安楽集--評釈",
+    "yomi": "アンラクシュウ--ヒョウシャク",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/01038136"
+  },
+  "00270548": {
+    "status": 200,
+    "label": "狛, 近真, 1177-1242",
+    "prefLabel": "狛, 近真, 1177-1242",
+    "yomi": "コマ, チカザネ, 1177-1242",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00270548"
+  },
+  "00623871": {
+    "status": 200,
+    "label": "宗性, 1202-1278",
+    "prefLabel": "宗性, 1202-1278",
+    "yomi": "シュウショウ, 1202-1278",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00623871"
+  },
+  "00044681": {
+    "status": 200,
+    "label": "宮城, 道雄, 1894-1956",
+    "prefLabel": "宮城, 道雄, 1894-1956",
+    "yomi": "ミヤギ, ミチオ, 1894-1956",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00044681"
+  },
+  "00652732": {
+    "status": 200,
+    "label": "国際文化交流--歴史",
+    "prefLabel": "国際文化交流--歴史",
+    "yomi": "コクサイブンカコウリュウ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00652732"
+  },
+  "00609118": {
+    "status": 200,
+    "label": "日本語--語彙--歴史",
+    "prefLabel": "日本語--語彙--歴史",
+    "yomi": "ニホンゴ--ゴイ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00609118"
+  },
+  "00609172": {
+    "status": 200,
+    "label": "日本思想--伝記",
+    "prefLabel": "日本思想--伝記",
+    "yomi": "ニホンシソウ--デンキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00609172"
+  },
+  "00593733": {
+    "status": 200,
+    "label": "参考図書--書目",
+    "prefLabel": "参考図書--書目",
+    "yomi": "サンコウトショ--ショモク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00593733"
+  },
+  "00565008": {
+    "status": 200,
+    "label": "音韻 (漢字)",
+    "prefLabel": "音韻 (漢字)",
+    "yomi": "オンイン (カンジ)",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565008"
+  },
+  "00269424": {
+    "status": 200,
+    "label": "源空, 1133-1212",
+    "prefLabel": "源空, 1133-1212",
+    "yomi": "ゲンクウ, 1133-1212",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00269424"
+  },
+  "00570952": {
+    "status": 200,
+    "label": "指揮法",
+    "prefLabel": "指揮法",
+    "yomi": "シキホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570952"
+  },
+  "00573564": {
+    "status": 200,
+    "label": "茶花",
+    "prefLabel": "茶花",
+    "yomi": "チャバナ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00573564"
+  },
+  "00612123": {
+    "status": 200,
+    "label": "舞楽--歴史--史料",
+    "prefLabel": "舞楽--歴史--史料",
+    "yomi": "ブガク--レキシ--シリョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00612123"
+  },
+  "00612289": {
+    "status": 200,
+    "label": "仏教--中国--歴史",
+    "prefLabel": "仏教--中国--歴史",
+    "yomi": "ブッキョウ--チュウゴク--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00612289"
+  },
+  "00571029": {
+    "status": 200,
+    "label": "真言宗--仏会",
+    "prefLabel": "真言宗--仏会",
+    "yomi": "シンゴンシュウ--ブツエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571029"
+  },
+  "00584545": {
+    "status": 200,
+    "label": "音楽--叢書",
+    "prefLabel": "音楽--叢書",
+    "yomi": "オンガク--ソウショ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00584545"
+  },
+  "00597470": {
+    "status": 200,
+    "label": "浄土宗--経典",
+    "prefLabel": "浄土宗--経典",
+    "yomi": "ジョウドシュウ--キョウテン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00597470"
+  },
+  "00560769": {
+    "status": 200,
+    "label": "美術 (西洋)--歴史--19世紀",
+    "prefLabel": "美術 (西洋)--歴史--19世紀",
+    "yomi": "ビジュツ (セイヨウ)--レキシ--19セイキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560769"
+  },
+  "00563818": {
+    "status": 200,
+    "label": "女性--美術上",
+    "prefLabel": "女性--美術上",
+    "yomi": "ジョセイ--ビジュツジョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00563818"
+  },
+  "00568410": {
+    "status": 200,
+    "label": "日本語--音韻",
+    "prefLabel": "日本語--音韻",
+    "yomi": "ニホンゴ--オンイン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568410"
+  },
+  "001215877": {
+    "status": 200,
+    "label": "和楽器--図集",
+    "prefLabel": "和楽器--図集",
+    "yomi": "ワガッキ--ズシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001215877"
+  },
+  "031709811": {
+    "status": 200,
+    "label": "版画家--日本--歴史--明治以後--名簿",
+    "prefLabel": "版画家--日本--歴史--明治以後--名簿",
+    "yomi": "ハンガカ--ニホン--レキシ--メイジ イゴ--メイボ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/031709811"
+  },
+  "032100218": {
+    "status": 200,
+    "label": "雅楽 (日本)--歴史--江戸時代",
+    "prefLabel": "雅楽 (日本)--歴史--江戸時代",
+    "yomi": "ガガク (ニホン)--レキシ--エド ジダイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/032100218"
+  },
+  "00560965": {
+    "status": 200,
+    "label": "仏教美術",
+    "prefLabel": "仏教美術",
+    "yomi": "ブッキョウビジュツ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560965"
+  },
+  "00561114": {
+    "status": 200,
+    "label": "仏典",
+    "prefLabel": "仏典",
+    "yomi": "ブッテン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561114"
+  },
+  "00561118": {
+    "status": 200,
+    "label": "仏会",
+    "prefLabel": "仏会",
+    "yomi": "ブツエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561118"
+  },
+  "00565397": {
+    "status": 200,
+    "label": "経書",
+    "prefLabel": "経書",
+    "yomi": "ケイショ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565397"
+  },
+  "00567647": {
+    "status": 200,
+    "label": "密教",
+    "prefLabel": "密教",
+    "yomi": "ミッキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567647"
+  },
+  "00571485": {
+    "status": 200,
+    "label": "曹洞宗",
+    "prefLabel": "曹洞宗",
+    "yomi": "ソウトウシュウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571485"
+  },
+  "00572360": {
+    "status": 200,
+    "label": "修験道",
+    "prefLabel": "修験道",
+    "yomi": "シュゲンドウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572360"
+  },
+  "00572521": {
+    "status": 200,
+    "label": "対位法",
+    "prefLabel": "対位法",
+    "yomi": "タイイホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572521"
+  },
+  "00573718": {
+    "status": 200,
+    "label": "朝鮮思想",
+    "prefLabel": "朝鮮思想",
+    "yomi": "チョウセンシソウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00573718"
+  },
+  "00575077": {
+    "status": 200,
+    "label": "儒学",
+    "prefLabel": "儒学",
+    "yomi": "ジュガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00575077"
+  },
+  "00852638": {
+    "status": 200,
+    "label": "読経",
+    "prefLabel": "読経",
+    "yomi": "ドキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00852638"
+  },
+  "00636871": {
+    "status": 200,
+    "label": "書経",
+    "prefLabel": "書経",
+    "yomi": "ショキョウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00636871"
+  },
+  "00560698": {
+    "status": 200,
+    "label": "琵琶歌",
+    "prefLabel": "琵琶歌",
+    "yomi": "ビワウタ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560698"
+  },
+  "00561845": {
+    "status": 200,
+    "label": "英語教育",
+    "prefLabel": "英語教育",
+    "yomi": "エイゴキョウイク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561845"
+  },
+  "00565702": {
+    "status": 200,
+    "label": "器楽",
+    "prefLabel": "器楽",
+    "yomi": "キガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565702"
+  },
+  "00565950": {
+    "status": 200,
+    "label": "キリスト教",
+    "prefLabel": "キリスト教",
+    "yomi": "キリストキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565950"
+  },
+  "00568439": {
+    "status": 200,
+    "label": "日本思想",
+    "prefLabel": "日本思想",
+    "yomi": "ニホンシソウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568439"
+  },
+  "00569224": {
+    "status": 200,
+    "label": "プログラミング用言語",
+    "prefLabel": "プログラミング用言語",
+    "yomi": "プログラミングヨウゲンゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569224"
+  },
+  "00571148": {
+    "status": 200,
+    "label": "神職",
+    "prefLabel": "神職",
+    "yomi": "シンショク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571148"
+  },
+  "00572415": {
+    "status": 200,
+    "label": "宗教哲学",
+    "prefLabel": "宗教哲学",
+    "yomi": "シュウキョウテツガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00572415"
+  },
+  "01185937": {
+    "status": 200,
+    "label": "篠笛",
+    "prefLabel": "篠笛",
+    "yomi": "シノブエ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01185937"
+  },
+  "01038150": {
+    "status": 200,
+    "label": "選択本願念仏集--評釈",
+    "prefLabel": "選択本願念仏集--評釈",
+    "yomi": "センチャク ホンガン ネンブツシュウ--ヒョウシャク",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/01038150"
+  },
+  "00272646": {
+    "status": 200,
+    "label": "吉田, 松陰, 1830-1859",
+    "prefLabel": "吉田, 松陰, 1830-1859",
+    "yomi": "ヨシダ, ショウイン, 1830-1859",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00272646"
+  },
+  "00645279": {
+    "status": 200,
+    "label": "尾張藩",
+    "prefLabel": "尾張藩",
+    "yomi": "オワリハン",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00645279"
+  },
+  "00317972": {
+    "status": 200,
+    "label": "善導, 613-681",
+    "prefLabel": "善導, 613-681",
+    "yomi": "ゼンドウ, 613-681",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00317972"
+  },
+  "00614432": {
+    "status": 200,
+    "label": "民謡--栃木県",
+    "prefLabel": "民謡--栃木県",
+    "yomi": "ミンヨウ--トチギケン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00614432"
+  },
+  "00561804": {
+    "status": 200,
+    "label": "英語--発音",
+    "prefLabel": "英語--発音",
+    "yomi": "エイゴ--ハツオン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561804"
+  },
+  "00561812": {
+    "status": 200,
+    "label": "英語--慣用語",
+    "prefLabel": "英語--慣用語",
+    "yomi": "エイゴ--カンヨウゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561812"
+  },
+  "00583913": {
+    "status": 200,
+    "label": "英語--歴史",
+    "prefLabel": "英語--歴史",
+    "yomi": "エイゴ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00583913"
+  },
+  "00600430": {
+    "status": 200,
+    "label": "音楽家--西洋",
+    "prefLabel": "音楽家--西洋",
+    "yomi": "オンガクカ--セイヨウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00600430"
+  },
+  "00569964": {
+    "status": 200,
+    "label": "催馬楽",
+    "prefLabel": "催馬楽",
+    "yomi": "サイバラ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569964"
+  },
+  "00570999": {
+    "status": 200,
+    "label": "中国学",
+    "prefLabel": "中国学",
+    "yomi": "チュウゴクガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00570999"
+  },
+  "00573452": {
+    "status": 200,
+    "label": "東洋学",
+    "prefLabel": "東洋学",
+    "yomi": "トウヨウガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00573452"
+  },
+  "00574609": {
+    "status": 200,
+    "label": "禅宗--語録",
+    "prefLabel": "禅宗--語録",
+    "yomi": "ゼンシュウ--ゴロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574609"
+  },
+  "00577269": {
+    "status": 200,
+    "label": "真宗--感想・説教",
+    "prefLabel": "真宗--感想・説教",
+    "yomi": "シンシュウ--カンソウセッキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00577269"
+  },
+  "00568386": {
+    "status": 200,
+    "label": "日本語--語彙",
+    "prefLabel": "日本語--語彙",
+    "yomi": "ニホンゴ--ゴイ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568386"
+  },
+  "001215828": {
+    "status": 200,
+    "label": "和楽器--歴史",
+    "prefLabel": "和楽器--歴史",
+    "yomi": "ワガクキ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001215828"
+  },
+  "031702995": {
+    "status": 200,
+    "label": "版画家--日本--歴史--江戸時代--名簿",
+    "prefLabel": "版画家--日本--歴史--江戸時代--名簿",
+    "yomi": "ハンガカ--ニホン--レキシ--エド ジダイ--メイボ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/031702995"
+  },
+  "00560606": {
+    "status": 200,
+    "label": "弁証法",
+    "prefLabel": "弁証法",
+    "yomi": "ベンショウホウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560606"
+  },
+  "00560696": {
+    "status": 200,
+    "label": "琵琶",
+    "prefLabel": "琵琶",
+    "yomi": "ビワ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560696"
+  },
+  "00560970": {
+    "status": 200,
+    "label": "仏教音楽",
+    "prefLabel": "仏教音楽",
+    "yomi": "ブッキョウオンガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00560970"
+  },
+  "00564314": {
+    "status": 200,
+    "label": "一弦琴",
+    "prefLabel": "一弦琴",
+    "yomi": "イチゲンキン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00564314"
+  },
+  "00567003": {
+    "status": 200,
+    "label": "訓点",
+    "prefLabel": "訓点",
+    "yomi": "クンテン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00567003"
+  },
+  "00574304": {
+    "status": 200,
+    "label": "陽明学",
+    "prefLabel": "陽明学",
+    "yomi": "ヨウメイガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574304"
+  },
+  "00616881": {
+    "status": 200,
+    "label": "天理教",
+    "prefLabel": "天理教",
+    "yomi": "テンリキョウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00616881"
+  },
+  "00629980": {
+    "status": 200,
+    "label": "伊勢神宮 (伊勢市)",
+    "prefLabel": "伊勢神宮 (伊勢市)",
+    "yomi": "イセ ジングウ (イセシ)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00629980"
+  },
+  "001316260": {
+    "status": 200,
+    "label": "出版--日本--歴史--江戸末期",
+    "prefLabel": "出版--日本--歴史--江戸末期",
+    "yomi": "シュッパン--ニホン--レキシ--エド マッキ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001316260"
+  },
+  "001204565": {
+    "status": 200,
+    "label": "日蓮宗--寺院--中部地方",
+    "prefLabel": "日蓮宗--寺院--中部地方",
+    "yomi": "Nichirenshu--Jiin--Chubu chiho",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001204565"
+  },
+  "00841024": {
+    "status": 200,
+    "label": "インターネット",
+    "prefLabel": "インターネット",
+    "yomi": "Intanetto",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00841024"
+  },
+  "00271899": {
+    "status": 200,
+    "label": "鈴木, 牧之, 1770-1842",
+    "prefLabel": "鈴木, 牧之, 1770-1842",
+    "yomi": "スズキ, ボクシ, 1770-1842",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00271899"
+  },
+  "00627714": {
+    "status": 200,
+    "label": "北越雪譜",
+    "prefLabel": "北越雪譜",
+    "yomi": "Hokuetsu seppu",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00627714"
+  },
+  "00944444": {
+    "status": 200,
+    "label": "出版--日本--歴史--江戸中期",
+    "prefLabel": "出版--日本--歴史--江戸中期",
+    "yomi": "Shuppan--Nihon--Rekishi--Edochuki",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00944444"
+  },
+  "00658660": {
+    "status": 200,
+    "label": "大正琴",
+    "prefLabel": "大正琴",
+    "yomi": "Taishogoto",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00658660"
+  },
+  "00451263": {
+    "status": 200,
+    "label": "Bstan-ʼdzin-rgya-mtsho, 1935-",
+    "prefLabel": "Bstan-ʼdzin-rgya-mtsho, 1935-",
+    "yomi": "",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00451263"
+  },
+  "00597455": {
+    "status": 200,
+    "label": "情報処理--会議録",
+    "prefLabel": "情報処理--会議録",
+    "yomi": "ジョウホウショリ--カイギロク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00597455"
+  },
+  "00329261": {
+    "status": 200,
+    "label": "天理時報社",
+    "prefLabel": "天理時報社",
+    "yomi": "テンリ ジホウシャ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00329261"
+  },
+  "00566096": {
+    "status": 200,
+    "label": "講談",
+    "prefLabel": "講談",
+    "yomi": "コウダン",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00566096"
+  },
+  "00596316": {
+    "status": 200,
+    "label": "出版--歴史",
+    "prefLabel": "出版--歴史",
+    "yomi": "Shuppan--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00596316"
+  },
+  "00569263": {
+    "status": 200,
+    "label": "落語",
+    "prefLabel": "落語",
+    "yomi": "Rakugo",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00569263"
+  },
+  "00326362": {
+    "status": 200,
+    "label": "黒住教",
+    "prefLabel": "黒住教",
+    "yomi": "クロズミキョウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00326362"
+  },
+  "00629565": {
+    "status": 200,
+    "label": "阿弥陀経",
+    "prefLabel": "阿弥陀経",
+    "yomi": "アミダキョウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00629565"
+  },
+  "00565787": {
+    "status": 200,
+    "label": "紀行",
+    "prefLabel": "紀行",
+    "yomi": "キコウ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565787"
+  },
+  "00571035": {
+    "status": 200,
+    "label": "進化",
+    "prefLabel": "進化",
+    "yomi": "Shinka",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00571035"
+  },
+  "00574160": {
+    "status": 200,
+    "label": "和声学",
+    "prefLabel": "和声学",
+    "yomi": "Waseigaku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574160"
+  },
+  "00574844": {
+    "status": 200,
+    "label": "神社",
+    "prefLabel": "神社",
+    "yomi": "Jinja",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574844"
+  },
+  "00563837": {
+    "status": 200,
+    "label": "風俗歌",
+    "prefLabel": "風俗歌",
+    "yomi": "Fuzokuka",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00563837"
+  },
+  "00647215": {
+    "status": 200,
+    "label": "無量寿経",
+    "prefLabel": "無量寿経",
+    "yomi": "ムリョウジュキョウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00647215"
+  },
+  "00631453": {
+    "status": 200,
+    "label": "観無量寿仏経",
+    "prefLabel": "観無量寿仏経",
+    "yomi": "Kanmuryojubukkyo",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00631453"
+  },
+  "00082048": {
+    "status": 200,
+    "label": "田中, 智学, 1861-1939",
+    "prefLabel": "田中, 智学, 1861-1939",
+    "yomi": "Tanaka, Chigaku, 1861-1939",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00082048"
+  },
+  "00941878": {
+    "status": 200,
+    "label": "仏教--歴史--論文集",
+    "prefLabel": "仏教--歴史--論文集",
+    "yomi": "Bukkyo--Rekishi--Ronbunshu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00941878"
+  },
+  "00598846": {
+    "status": 200,
+    "label": "人類--歴史",
+    "prefLabel": "人類--歴史",
+    "yomi": "Jinrui--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00598846"
+  },
+  "00561539": {
+    "status": 200,
+    "label": "動物分類学",
+    "prefLabel": "動物分類学",
+    "yomi": "ドウブツブンルイガク",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561539"
+  },
+  "00565501": {
+    "status": 200,
+    "label": "剣舞",
+    "prefLabel": "剣舞",
+    "yomi": "ケンブ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00565501"
+  },
+  "00604603": {
+    "status": 200,
+    "label": "朝鮮--書目",
+    "prefLabel": "朝鮮--書目",
+    "yomi": "Chosen--Shomoku",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00604603"
+  },
+  "00723256": {
+    "status": 200,
+    "label": "道教--歴史--論文集",
+    "prefLabel": "道教--歴史--論文集",
+    "yomi": "Dokyo--Rekishi--Ronbunshu",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00723256"
+  },
+  "00568448": {
+    "status": 200,
+    "label": "日本思想--歴史--中世",
+    "prefLabel": "日本思想--歴史--中世",
+    "yomi": "Nihonshiso--Rekishi--Chusei",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00568448"
+  },
+  "00574163": {
+    "status": 200,
+    "label": "和紙",
+    "prefLabel": "和紙",
+    "yomi": "Washi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00574163"
+  },
+  "00561788": {
+    "status": 200,
+    "label": "英語",
+    "prefLabel": "英語",
+    "yomi": "エイゴ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00561788"
+  },
+  "00271631": {
+    "status": 200,
+    "label": "佐々木, 弘綱, 1828-1891",
+    "prefLabel": "佐々木, 弘綱, 1828-1891",
+    "yomi": "Sasaki, Hirotsuna, 1828-1891",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00271631"
+  },
+  "00563972": {
+    "status": 200,
+    "label": "イギリス文学",
+    "prefLabel": "イギリス文学",
+    "yomi": "Igirisubungaku",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00563972"
+  },
+  "00647841": {
+    "status": 200,
+    "label": "竜海院 (前橋市)",
+    "prefLabel": "竜海院 (前橋市)",
+    "yomi": "リュウカイイン (マエバシシ)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00647841"
+  },
+  "00627155": {
+    "status": 200,
+    "label": "開目抄",
+    "prefLabel": "開目抄",
+    "yomi": "カイモクショウ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00627155"
+  },
+  "00318968": {
+    "status": 200,
+    "label": "松村, 寿巌, 1943-",
+    "prefLabel": "松村, 寿巌, 1943-",
+    "yomi": "Matsumura, Jugon, 1943-",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00318968"
+  },
+  "01180318": {
+    "status": 200,
+    "label": "篳篥",
+    "prefLabel": "篳篥",
+    "yomi": "Hichiriki",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/01180318"
+  },
+  "001107822": {
+    "status": 200,
+    "label": "八王子市仏教会",
+    "prefLabel": "八王子市仏教会",
+    "yomi": "ハチオウジシ ブッキョウカイ",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/001107822"
+  },
+  "01052849": {
+    "status": 200,
+    "label": "芝, 祐靖, 1935-2019",
+    "prefLabel": "芝, 祐靖, 1935-2019",
+    "yomi": "シバ, スケヤス, 1935-2019",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/01052849"
+  },
+  "001267735": {
+    "status": 200,
+    "label": "静岡浅間神社 (静岡市)",
+    "prefLabel": "静岡浅間神社 (静岡市)",
+    "yomi": "Shizuoka sengen jinja (Shizuokashi)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/001267735"
+  },
+  "00844667": {
+    "status": 200,
+    "label": "永田, 法順, 1935-2010",
+    "prefLabel": "永田, 法順, 1935-2010",
+    "yomi": "Nagata, Hojun, 1935-2010",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00844667"
+  },
+  "00283107": {
+    "status": 200,
+    "label": "本興寺 (湖西市)",
+    "prefLabel": "本興寺 (湖西市)",
+    "yomi": "Honkoji (Kosaishi)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00283107"
+  },
+  "00653871": {
+    "status": 200,
+    "label": "真宗--教義--歴史",
+    "prefLabel": "真宗--教義--歴史",
+    "yomi": "シンシュウ--キョウギ--レキシ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00653871"
+  },
+  "00288122": {
+    "status": 200,
+    "label": "興福寺 (奈良市)",
+    "prefLabel": "興福寺 (奈良市)",
+    "yomi": "コウフクジ (ナラシ)",
+    "type": "ndlna",
+    "uri": "http://id.ndl.go.jp/auth/ndlna/00288122"
+  },
+  "00576218": {
+    "status": 200,
+    "label": "真宗--教義",
+    "prefLabel": "真宗--教義",
+    "yomi": "シンシュウ--キョウギ",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00576218"
+  },
+  "00598386": {
+    "status": 200,
+    "label": "真言宗--経典",
+    "prefLabel": "真言宗--経典",
+    "yomi": "Shingonshu--Kyoten",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/00598386"
+  },
+  "001273756": {
+    "status": 200,
+    "label": "祭礼--静岡市--歴史",
+    "prefLabel": "祭礼--静岡市--歴史",
+    "yomi": "Sairei--Shizuokashi--Rekishi",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001273756"
+  },
+  "001288301": {
+    "status": 200,
+    "label": "雅楽 (日本)--山形県",
+    "prefLabel": "雅楽 (日本)--山形県",
+    "yomi": "Gagaku (Nihon)--Yamagataken",
+    "type": "ndlsh",
+    "uri": "http://id.ndl.go.jp/auth/ndlsh/001288301"
   }
 }

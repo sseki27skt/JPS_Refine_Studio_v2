@@ -2,22 +2,22 @@
   {
     "short_label": "アクセス情報",
     "full_uri": "https://jpsearch.go.jp/term/type/アクセス情報",
-    "count": 30527570
+    "count": 30969501
   },
   {
     "short_label": "ソース情報",
     "full_uri": "https://jpsearch.go.jp/term/type/ソース情報",
-    "count": 30527531
+    "count": 30969461
   },
   {
     "short_label": "図書",
     "full_uri": "https://jpsearch.go.jp/term/type/図書",
-    "count": 9919129
+    "count": 10167475
   },
   {
     "short_label": "Agent",
     "full_uri": "https://jpsearch.go.jp/term/type/Agent",
-    "count": 4832224
+    "count": 4901608
   },
   {
     "short_label": "行政文書",
@@ -37,22 +37,22 @@
   {
     "short_label": "Manifest",
     "full_uri": "http://iiif.io/api/presentation/2#Manifest",
-    "count": 1749599
+    "count": 1750939
   },
   {
     "short_label": "雑誌",
     "full_uri": "https://jpsearch.go.jp/term/type/雑誌",
-    "count": 1738418
+    "count": 1737427
   },
   {
     "short_label": "記事",
     "full_uri": "https://jpsearch.go.jp/term/type/記事",
-    "count": 1358007
+    "count": 1356827
   },
   {
     "short_label": "古書・古文書",
     "full_uri": "https://jpsearch.go.jp/term/type/古書・古文書",
-    "count": 1177306
+    "count": 1228716
   },
   {
     "short_label": "記事・論文",
@@ -67,42 +67,42 @@
   {
     "short_label": "歴史資料",
     "full_uri": "https://jpsearch.go.jp/term/type/歴史資料",
-    "count": 504614
+    "count": 518406
   },
   {
     "short_label": "Keyword",
     "full_uri": "https://jpsearch.go.jp/term/type/Keyword",
-    "count": 460723
+    "count": 479390
   },
   {
     "short_label": "資料一般",
     "full_uri": "https://jpsearch.go.jp/term/type/資料一般",
-    "count": 424685
+    "count": 473203
   },
   {
     "short_label": "新聞",
     "full_uri": "https://jpsearch.go.jp/term/type/新聞",
-    "count": 353352
+    "count": 356420
   },
   {
     "short_label": "記録写真",
     "full_uri": "https://jpsearch.go.jp/term/type/記録写真",
-    "count": 331718
+    "count": 332572
   },
   {
     "short_label": "録音資料",
     "full_uri": "https://jpsearch.go.jp/term/type/録音資料",
-    "count": 306761
+    "count": 307195
+  },
+  {
+    "short_label": "地図資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/地図資料",
+    "count": 282081
   },
   {
     "short_label": "NIJL閲覧",
     "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#NIJL閲覧",
     "count": 279791
-  },
-  {
-    "short_label": "地図資料",
-    "full_uri": "https://jpsearch.go.jp/term/type/地図資料",
-    "count": 279660
   },
   {
     "short_label": "IIIFmf",
@@ -117,7 +117,7 @@
   {
     "short_label": "博物資料",
     "full_uri": "https://jpsearch.go.jp/term/type/博物資料",
-    "count": 229077
+    "count": 228718
   },
   {
     "short_label": "文章要素",
@@ -127,7 +127,7 @@
   {
     "short_label": "写真",
     "full_uri": "https://jpsearch.go.jp/term/type/写真",
-    "count": 221448
+    "count": 221491
   },
   {
     "short_label": "版画",
@@ -137,17 +137,17 @@
   {
     "short_label": "出版物",
     "full_uri": "https://jpsearch.go.jp/term/type/出版物",
-    "count": 197524
+    "count": 197676
   },
   {
     "short_label": "静止画資料",
     "full_uri": "https://jpsearch.go.jp/term/type/静止画資料",
-    "count": 192646
+    "count": 192737
   },
   {
     "short_label": "映像資料",
     "full_uri": "https://jpsearch.go.jp/term/type/映像資料",
-    "count": 179824
+    "count": 180162
   },
   {
     "short_label": "CreativeWork",
@@ -160,14 +160,14 @@
     "count": 174192
   },
   {
+    "short_label": "資料・情報",
+    "full_uri": "https://jpsearch.go.jp/term/type/資料・情報",
+    "count": 172520
+  },
+  {
     "short_label": "アニメーション",
     "full_uri": "https://jpsearch.go.jp/term/type/アニメーション",
     "count": 172160
-  },
-  {
-    "short_label": "資料・情報",
-    "full_uri": "https://jpsearch.go.jp/term/type/資料・情報",
-    "count": 171899
   },
   {
     "short_label": "構成要素",
@@ -182,22 +182,27 @@
   {
     "short_label": "文書資料",
     "full_uri": "https://jpsearch.go.jp/term/type/文書資料",
-    "count": 131197
+    "count": 135186
   },
   {
     "short_label": "電子資料",
     "full_uri": "https://jpsearch.go.jp/term/type/電子資料",
-    "count": 120663
+    "count": 120821
   },
   {
     "short_label": "PDF",
     "full_uri": "https://jpsearch.go.jp/term/nctype/PDF",
-    "count": 114048
+    "count": 114448
+  },
+  {
+    "short_label": "標本",
+    "full_uri": "https://jpsearch.go.jp/term/type/標本",
+    "count": 101287
   },
   {
     "short_label": "記述情報",
     "full_uri": "https://jpsearch.go.jp/term/type/記述情報",
-    "count": 94879
+    "count": 98210
   },
   {
     "short_label": "ORG閲覧",
@@ -212,12 +217,12 @@
   {
     "short_label": "考古",
     "full_uri": "https://jpsearch.go.jp/term/type/考古",
-    "count": 79475
+    "count": 79483
   },
   {
     "short_label": "絵画",
     "full_uri": "https://jpsearch.go.jp/term/type/絵画",
-    "count": 79313
+    "count": 79417
   },
   {
     "short_label": "法人文書",
@@ -225,19 +230,19 @@
     "count": 76384
   },
   {
+    "short_label": "個人・団体の文書資料",
+    "full_uri": "https://jpsearch.go.jp/term/type/個人・団体の文書資料",
+    "count": 69058
+  },
+  {
     "short_label": "展覧会",
     "full_uri": "https://jpsearch.go.jp/term/type/展覧会",
-    "count": 67977
+    "count": 68989
   },
   {
     "short_label": "HTML",
     "full_uri": "https://jpsearch.go.jp/term/nctype/HTML",
-    "count": 61370
-  },
-  {
-    "short_label": "標本",
-    "full_uri": "https://jpsearch.go.jp/term/type/標本",
-    "count": 61287
+    "count": 61371
   },
   {
     "short_label": "ゲーム",
@@ -262,12 +267,7 @@
   {
     "short_label": "絵葉書",
     "full_uri": "https://jpsearch.go.jp/term/type/絵葉書",
-    "count": 48473
-  },
-  {
-    "short_label": "和古書",
-    "full_uri": "https://jpsearch.go.jp/term/type/和古書",
-    "count": 43897
+    "count": 49322
   },
   {
     "short_label": "ORG_Site",
@@ -282,7 +282,7 @@
   {
     "short_label": "書跡",
     "full_uri": "https://jpsearch.go.jp/term/type/書跡",
-    "count": 36752
+    "count": 36723
   },
   {
     "short_label": "収録作品",
@@ -292,7 +292,7 @@
   {
     "short_label": "絵画等",
     "full_uri": "https://jpsearch.go.jp/term/type/絵画等",
-    "count": 33107
+    "count": 33109
   },
   {
     "short_label": "硬貨",
@@ -302,7 +302,12 @@
   {
     "short_label": "Place",
     "full_uri": "https://jpsearch.go.jp/term/type/Place",
-    "count": 31446
+    "count": 31578
+  },
+  {
+    "short_label": "Role",
+    "full_uri": "https://jpsearch.go.jp/term/type/Role",
+    "count": 26459
   },
   {
     "short_label": "寄贈寄託文書",
@@ -310,24 +315,19 @@
     "count": 25853
   },
   {
-    "short_label": "Role",
-    "full_uri": "https://jpsearch.go.jp/term/type/Role",
-    "count": 25487
-  },
-  {
     "short_label": "Person",
     "full_uri": "https://jpsearch.go.jp/term/type/Person",
-    "count": 22560
+    "count": 22563
   },
   {
     "short_label": "建築",
     "full_uri": "https://jpsearch.go.jp/term/type/建築",
-    "count": 20555
+    "count": 21446
   },
   {
     "short_label": "金工",
     "full_uri": "https://jpsearch.go.jp/term/type/金工",
-    "count": 20535
+    "count": 20669
   },
   {
     "short_label": "MFA検索",
@@ -342,12 +342,17 @@
   {
     "short_label": "Excel",
     "full_uri": "https://jpsearch.go.jp/term/nctype/Excel",
-    "count": 19759
+    "count": 19760
   },
   {
     "short_label": "Time",
     "full_uri": "https://jpsearch.go.jp/term/type/Time",
-    "count": 19245
+    "count": 19300
+  },
+  {
+    "short_label": "陶磁",
+    "full_uri": "https://jpsearch.go.jp/term/type/陶磁",
+    "count": 18925
   },
   {
     "short_label": "データセット",
@@ -355,29 +360,24 @@
     "count": 18826
   },
   {
-    "short_label": "陶磁",
-    "full_uri": "https://jpsearch.go.jp/term/type/陶磁",
-    "count": 18483
-  },
-  {
     "short_label": "楽譜",
     "full_uri": "https://jpsearch.go.jp/term/type/楽譜",
-    "count": 18238
+    "count": 18241
   },
   {
     "short_label": "政府刊行物",
     "full_uri": "https://jpsearch.go.jp/term/type/政府刊行物",
-    "count": 16390
+    "count": 16699
   },
   {
     "short_label": "工芸",
     "full_uri": "https://jpsearch.go.jp/term/type/工芸",
-    "count": 16084
+    "count": 16205
   },
   {
     "short_label": "書写資料",
     "full_uri": "https://jpsearch.go.jp/term/type/書写資料",
-    "count": 15573
+    "count": 15574
   },
   {
     "short_label": "メディア芸術",
@@ -387,7 +387,7 @@
   {
     "short_label": "端物印刷物",
     "full_uri": "https://jpsearch.go.jp/term/type/端物印刷物",
-    "count": 14339
+    "count": 14200
   },
   {
     "short_label": "仮IIIFマニフェスト",
@@ -407,7 +407,7 @@
   {
     "short_label": "染織",
     "full_uri": "https://jpsearch.go.jp/term/type/染織",
-    "count": 12039
+    "count": 12126
   },
   {
     "short_label": "Concept",
@@ -417,7 +417,7 @@
   {
     "short_label": "彫刻",
     "full_uri": "https://jpsearch.go.jp/term/type/彫刻",
-    "count": 10157
+    "count": 10243
   },
   {
     "short_label": "CSV",
@@ -427,7 +427,7 @@
   {
     "short_label": "漆工",
     "full_uri": "https://jpsearch.go.jp/term/type/漆工",
-    "count": 9625
+    "count": 9773
   },
   {
     "short_label": "ORGimg",
@@ -455,19 +455,14 @@
     "count": 7861
   },
   {
+    "short_label": "装飾・工芸",
+    "full_uri": "https://jpsearch.go.jp/term/type/装飾・工芸",
+    "count": 7550
+  },
+  {
     "short_label": "書簡",
     "full_uri": "https://jpsearch.go.jp/term/type/書簡",
     "count": 7232
-  },
-  {
-    "short_label": "装飾・工芸",
-    "full_uri": "https://jpsearch.go.jp/term/type/装飾・工芸",
-    "count": 7202
-  },
-  {
-    "short_label": "個人・団体の文書資料",
-    "full_uri": "https://jpsearch.go.jp/term/type/個人・団体の文書資料",
-    "count": 6920
   },
   {
     "short_label": "ORG_IMG",
@@ -482,7 +477,7 @@
   {
     "short_label": "刀剣",
     "full_uri": "https://jpsearch.go.jp/term/type/刀剣",
-    "count": 4605
+    "count": 4609
   },
   {
     "short_label": "ORG画像",
@@ -522,7 +517,7 @@
   {
     "short_label": "Collection",
     "full_uri": "http://schema.org/Collection",
-    "count": 3082
+    "count": 3145
   },
   {
     "short_label": "ORG検索",
@@ -540,11 +535,6 @@
     "count": 2797
   },
   {
-    "short_label": "Report",
-    "full_uri": "http://schema.org/Report",
-    "count": 2649
-  },
-  {
     "short_label": "ORGsearch",
     "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#ORGsearch",
     "count": 2642
@@ -555,19 +545,34 @@
     "count": 2576
   },
   {
+    "short_label": "Report",
+    "full_uri": "http://schema.org/Report",
+    "count": 2506
+  },
+  {
+    "short_label": "和古書",
+    "full_uri": "https://jpsearch.go.jp/term/type/和古書",
+    "count": 2431
+  },
+  {
     "short_label": "Image",
     "full_uri": "https://jpsearch.go.jp/term/nctype/Image",
-    "count": 2335
+    "count": 2341
   },
   {
     "short_label": "ポスター",
     "full_uri": "https://jpsearch.go.jp/term/type/ポスター",
-    "count": 2103
+    "count": 2109
   },
   {
     "short_label": "建造物・建築",
     "full_uri": "https://jpsearch.go.jp/term/type/建造物・建築",
     "count": 2035
+  },
+  {
+    "short_label": "風俗・祭事",
+    "full_uri": "https://jpsearch.go.jp/term/type/風俗・祭事",
+    "count": 2020
   },
   {
     "short_label": "音楽",
@@ -593,11 +598,6 @@
     "short_label": "水彩",
     "full_uri": "https://jpsearch.go.jp/term/type/水彩",
     "count": 1392
-  },
-  {
-    "short_label": "風俗・祭事",
-    "full_uri": "https://jpsearch.go.jp/term/type/風俗・祭事",
-    "count": 1374
   },
   {
     "short_label": "3",
@@ -682,7 +682,7 @@
   {
     "short_label": "拓本",
     "full_uri": "https://jpsearch.go.jp/term/type/拓本",
-    "count": 424
+    "count": 419
   },
   {
     "short_label": "古典籍DB.",
@@ -752,7 +752,7 @@
   {
     "short_label": "面",
     "full_uri": "https://jpsearch.go.jp/term/type/面",
-    "count": 257
+    "count": 259
   },
   {
     "short_label": "ARC近代DB",
@@ -945,6 +945,11 @@
     "count": 97
   },
   {
+    "short_label": "武器",
+    "full_uri": "https://jpsearch.go.jp/term/type/武器",
+    "count": 96
+  },
+  {
     "short_label": "画帖閲覧",
     "full_uri": "https://jpsearch.go.jp/term/nctype/OAR_arc#画帖閲覧",
     "count": 90
@@ -953,11 +958,6 @@
     "short_label": "epub",
     "full_uri": "https://jpsearch.go.jp/term/nctype/epub",
     "count": 84
-  },
-  {
-    "short_label": "武器",
-    "full_uri": "https://jpsearch.go.jp/term/type/武器",
-    "count": 83
   },
   {
     "short_label": "JASS演奏",
