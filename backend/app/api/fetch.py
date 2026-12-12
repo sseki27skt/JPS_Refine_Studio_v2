@@ -54,6 +54,7 @@ def start_fetch(ws_id: str, req: StartFetchRequest):
             ndc_codes=req.ndc_codes,
             exclude_ndc_codes=req.exclude_ndc_codes,
             blacklist_rdf_types=req.blacklist_rdf_types,
+            data_entities_only=req.data_entities_only,
             title_regex=req.title_regex,
             desc_regex=req.desc_regex,
             domain_definition=req.domain_definition,

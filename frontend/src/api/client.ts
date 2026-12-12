@@ -14,8 +14,11 @@ import {
   FetchParams,
   FetchPreset,
   ClusterItem,
+  AboutClustersRecalcResponse,
   TypeStatsItem,
   SuffixClusterItem,
+  NgramRankingsResponse,
+  MetadataFacetStatsResponse,
   RdfTypeCatalogItem,
   RdfTypeSampleItem,
   PrismaReportResponse,
@@ -137,7 +140,19 @@ export const api = {
 
   // ルール管理 & クラスタリング
   getTypeRules: (wsId: string) =>
-    fetchJson<{ rules: { NG: string[]; OK: string[] }; stats: TypeStatsItem[] }>(`/workspaces/${wsId}/rules/type`),
+    fetchJson<{
+      rules: { NG: string[]; OK: string[] };
+      stats: TypeStatsItem[];
+      summary?: { total_records: number; excluded_records: number; remaining_records: number };
+    }>(`/workspaces/${wsId}/rules/type`),
+  getTypeSummary: (wsId: string, NG: string[]) =>
+    fetchJson<{ total_records: number; excluded_records: number; remaining_records: number }>(
+      `/workspaces/${wsId}/rules/type/summary`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ NG, OK: [] })
+      }
+    ),
   saveTypeRules: (wsId: string, NG: string[], OK: string[] = []) =>
     fetchJson<{ message: string }>(`/workspaces/${wsId}/rules/type`, {
       method: 'PUT',
@@ -150,6 +165,11 @@ export const api = {
       body: JSON.stringify({ rules })
     }),
   getAboutClusters: (wsId: string) => fetchJson<ClusterItem[]>(`/workspaces/${wsId}/rules/about/clusters`),
+  recalcAboutClusters: (wsId: string, ngTerms: string[], excludeNgramNg: boolean = false) =>
+    fetchJson<AboutClustersRecalcResponse>(`/workspaces/${wsId}/rules/about/clusters`, {
+      method: 'POST',
+      body: JSON.stringify({ ng_terms: ngTerms, exclude_ngram_ng: excludeNgramNg })
+    }),
   getNgramRules: (wsId: string) => fetchJson<Record<string, string>>(`/workspaces/${wsId}/rules/ngram`),
   saveNgramRules: (wsId: string, rules: Record<string, string>) =>
     fetchJson<{ message: string }>(`/workspaces/${wsId}/rules/ngram`, {
@@ -157,7 +177,47 @@ export const api = {
       body: JSON.stringify({ rules })
     }),
   getNgramRankings: (wsId: string) =>
-    fetchJson<{ rankings: Record<string, { word: string; count: number }[]>; suffix_clusters: SuffixClusterItem[] }>(`/workspaces/${wsId}/rules/ngram/rankings`),
+    fetchJson<NgramRankingsResponse>(`/workspaces/${wsId}/rules/ngram/rankings`),
+  recalcNgramRankings: (
+    wsId: string,
+    ngTerms: string[],
+    minN: number = 2,
+    maxN: number = 9,
+    filterNoise: boolean = true,
+    dedupeSubphrases: boolean = true
+  ) =>
+    fetchJson<NgramRankingsResponse>(`/workspaces/${wsId}/rules/ngram/rankings`, {
+      method: 'POST',
+      body: JSON.stringify({
+        ng_terms: ngTerms,
+        min_n: minN,
+        max_n: maxN,
+        filter_noise: filterNoise,
+        dedupe_subphrases: dedupeSubphrases
+      })
+    }),
+  getFacetRules: (wsId: string) => fetchJson<Record<string, string>>(`/workspaces/${wsId}/rules/facet`),
+  saveFacetRules: (wsId: string, rules: Record<string, string>) =>
+    fetchJson<{ message: string }>(`/workspaces/${wsId}/rules/facet`, {
+      method: 'PUT',
+      body: JSON.stringify({ rules })
+    }),
+  getFacetStats: (wsId: string) =>
+    fetchJson<MetadataFacetStatsResponse>(`/workspaces/${wsId}/rules/facet/stats`),
+  recalcFacetStats: (
+    wsId: string,
+    ngRules: string[],
+    excludeAboutNg: boolean = true,
+    excludeNgramNg: boolean = true
+  ) =>
+    fetchJson<MetadataFacetStatsResponse>(`/workspaces/${wsId}/rules/facet/stats`, {
+      method: 'POST',
+      body: JSON.stringify({
+        ng_rules: ngRules,
+        exclude_about_ng: excludeAboutNg,
+        exclude_ngram_ng: excludeNgramNg
+      })
+    }),
 
   // ★ ルール影響レコード完全一覧 (ページネーション & 衝突警告)
   queryImpactRecords: (wsId: string, body: {
@@ -201,6 +261,7 @@ export const api = {
     ndc_codes?: string[];
     exclude_ndc_codes?: string[];
     blacklist_rdf_types?: string[];
+    data_entities_only?: boolean;
     title_regex?: string;
     desc_regex?: string;
     domain_definition?: string;

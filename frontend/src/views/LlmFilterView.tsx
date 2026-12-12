@@ -19,7 +19,7 @@ interface LlmFilterViewProps {
 }
 
 const PROVIDER_DEFAULTS: Record<string, { model: string; apiBase: string }> = {
-  gemini: { model: 'gemini-2.5-flash', apiBase: '' },
+  gemini: { model: 'gemini-4-hydrogen', apiBase: '' },
   openrouter: { model: 'google/gemini-2.0-flash-001', apiBase: 'https://openrouter.ai/api/v1' },
   local: { model: 'local-model', apiBase: 'http://localhost:1234/v1' },
 };
@@ -35,7 +35,7 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
   const [domainDefinition, setDomainDefinition] = useState('');
   const [provider, setProvider] = useState('gemini');
   const [apiBase, setApiBase] = useState('');
-  const [model, setModel] = useState('gemini-2.5-flash');
+  const [model, setModel] = useState('gemini-4-hydrogen');
   const [apiKey, setApiKey] = useState('');
   const [maxWorkers, setMaxWorkers] = useState(4);
   const [limit, setLimit] = useState(0);
@@ -265,11 +265,20 @@ export const LlmFilterView: React.FC<LlmFilterViewProps> = ({ workspaceId, onJob
               </label>
               <input
                 type="text"
+                list={provider === 'gemini' ? 'gemini-model-presets-filter' : undefined}
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={isJobRunning}
               />
+              {provider === 'gemini' && (
+                <datalist id="gemini-model-presets-filter">
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (汎用デフォルト・無料枠あり)</option>
+                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (最速・低コスト・無料枠あり)</option>
+                  <option value="gemini-4-neon">Gemini 4 Neon (高速・高精度・有料枠)</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon (最強推論・有料枠)</option>
+                </datalist>
+              )}
             </div>
 
             <div>

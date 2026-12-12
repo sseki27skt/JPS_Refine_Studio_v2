@@ -12,7 +12,7 @@ class QueryExpandRequest(BaseModel):
     provider: str = "gemini"
     api_base: Optional[str] = None
     api_key: Optional[str] = None
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-4-hydrogen"
 
 
 class QueryExpandResponse(BaseModel):
@@ -22,6 +22,9 @@ class QueryExpandResponse(BaseModel):
     domain_definition: str
     title_regex: str
     desc_regex: str
+    is_fallback: bool = False
+    fallback_reason: Optional[str] = None
+    used_model: Optional[str] = None
 
 
 class RdfTypeCatalogItem(BaseModel):
@@ -43,6 +46,7 @@ class FetchParams(BaseModel):
     ndc_codes: List[str] = []
     exclude_ndc_codes: List[str] = []
     blacklist_rdf_types: List[str] = []
+    data_entities_only: bool = True
     title_regex: Optional[str] = None
     desc_regex: Optional[str] = None
     domain_definition: Optional[str] = None
@@ -69,6 +73,7 @@ class StartFetchRequest(BaseModel):
     ndc_codes: List[str] = []
     exclude_ndc_codes: List[str] = []
     blacklist_rdf_types: List[str] = []
+    data_entities_only: bool = True
     title_regex: Optional[str] = None
     desc_regex: Optional[str] = None
     domain_definition: Optional[str] = None
@@ -81,7 +86,7 @@ class StartLlmRequest(BaseModel):
     provider: str = "gemini"
     api_base: Optional[str] = None
     api_key: Optional[str] = ""
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-4-hydrogen"
     max_workers: int = 2
     limit: Optional[int] = None
     stage2: bool = False  # Stage 2 (判定不能nullに対する再推論) かどうか

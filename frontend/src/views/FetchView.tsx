@@ -11,7 +11,8 @@ import { WorkspaceMeta, RdfTypeCatalogItem, RdfTypeSampleItem, FetchPreset } fro
 import { NdcSelector } from '../components/NdcSelector';
 import {
   DownloadCloud, Sparkles, Play, Settings, Save, Bookmark, Trash2,
-  Filter, ExternalLink, RefreshCw, X, Eye, Layers, Search
+  Filter, ExternalLink, RefreshCw, X, Eye, Layers, Search,
+  ChevronDown, ChevronRight
 } from 'lucide-react';
 
 const RECOMMENDED_NOISE_TYPES = [
@@ -37,6 +38,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
   const [ndcCodes, setNdcCodes] = useState<string[]>([]);
   const [excludeNdcCodes, setExcludeNdcCodes] = useState<string[]>([]);
   const [blacklistRdfTypes, setBlacklistRdfTypes] = useState<string[]>([]);
+  const [dataEntitiesOnly, setDataEntitiesOnly] = useState(true);
   const [titleRegex, setTitleRegex] = useState('');
   const [descRegex, setDescRegex] = useState('');
   const [domainDef, setDomainDef] = useState('');
@@ -57,16 +59,18 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
 
   const [isExpanding, setIsExpanding] = useState(false);
   const [isStartingFetch, setIsStartingFetch] = useState(false);
+  const [warningMessage, setWarningMessage] = useState<string | null>(null);
+  const [showIncludeNdc, setShowIncludeNdc] = useState(false);
   const [showLlmConfig, setShowLlmConfig] = useState(false);
   const [llmProvider, setLlmProvider] = useState('gemini');
-  const [llmModel, setLlmModel] = useState('gemini-2.5-flash');
+  const [llmModel, setLlmModel] = useState('gemini-4-hydrogen');
   const [llmApiBase, setLlmApiBase] = useState('');
   const [llmApiKey, setLlmApiKey] = useState('');
 
   const handleLlmProviderChange = (nextProv: string) => {
     setLlmProvider(nextProv);
     if (nextProv === 'gemini') {
-      setLlmModel('gemini-2.5-flash');
+      setLlmModel('gemini-4-hydrogen');
       setLlmApiBase('');
     } else if (nextProv === 'openrouter') {
       setLlmModel('google/gemini-2.0-flash-001');
@@ -99,6 +103,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
           setNdcCodes(saved.ndc_codes || []);
           setExcludeNdcCodes(saved.exclude_ndc_codes || []);
           setBlacklistRdfTypes(saved.blacklist_rdf_types || []);
+          setDataEntitiesOnly(saved.data_entities_only !== false);
           setTitleRegex(saved.title_regex || '');
           setDescRegex(saved.desc_regex || '');
           setDomainDef(saved.domain_definition || '');
@@ -108,6 +113,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
           setNdcCodes([]);
           setExcludeNdcCodes([]);
           setBlacklistRdfTypes([]);
+          setDataEntitiesOnly(true);
           setTitleRegex('');
           setDescRegex('');
           setDomainDef(workspace.research_theme || '');
@@ -183,6 +189,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
     ndc_codes: ndcCodes,
     exclude_ndc_codes: excludeNdcCodes,
     blacklist_rdf_types: blacklistRdfTypes,
+    data_entities_only: dataEntitiesOnly,
     title_regex: titleRegex.trim() || null,
     desc_regex: descRegex.trim() || null,
     domain_definition: domainDef.trim() || null
@@ -211,6 +218,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
     setNdcCodes(p.ndc_codes || []);
     setExcludeNdcCodes(p.exclude_ndc_codes || []);
     setBlacklistRdfTypes(p.blacklist_rdf_types || []);
+    setDataEntitiesOnly(p.data_entities_only !== false);
     setTitleRegex(p.title_regex || '');
     setDescRegex(p.desc_regex || '');
     setDomainDef(p.domain_definition || '');
@@ -250,6 +258,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
     if (!theme.trim()) return;
     setIsExpanding(true);
     setStatusMessage(null);
+    setWarningMessage(null);
     try {
       const existing = keywordsText.split(/[,、\n]+/).map(w => w.trim()).filter(Boolean);
       const res = await api.expandQuery(workspace.id, {
@@ -266,9 +275,16 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
       setTitleRegex(res.title_regex || '');
       setDescRegex(res.desc_regex || '');
       setDomainDef(res.domain_definition || '');
-      setStatusMessage('LLMによるクエリ拡張が完了しました。');
+      if (res.is_fallback) {
+        setWarningMessage(
+          `LLM拡張に失敗しフォールバック結果が適用されました: ${res.fallback_reason || '詳細不明'}`
+        );
+      } else {
+        const modelInfo = res.used_model ? `（モデル: ${res.used_model}）` : '';
+        setStatusMessage(`LLMによるクエリ拡張が完了しました${modelInfo}。`);
+      }
     } catch (err: any) {
-      alert(`クエリ拡張失敗: ${err.message}`);
+      setWarningMessage(`クエリ拡張に失敗しました: ${err.message}`);
     } finally {
       setIsExpanding(false);
     }
@@ -291,6 +307,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
         ndc_codes: ndcCodes,
         exclude_ndc_codes: excludeNdcCodes,
         blacklist_rdf_types: blacklistRdfTypes,
+        data_entities_only: dataEntitiesOnly,
         title_regex: titleRegex.trim() || undefined,
         desc_regex: descRegex.trim() || undefined,
         domain_definition: domainDef.trim() || undefined,
@@ -372,6 +389,12 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
         </div>
       )}
 
+      {warningMessage && (
+        <div className="px-4 py-2.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs font-medium break-all">
+          {warningMessage}
+        </div>
+      )}
+
       {/* テーマ入力 & LLM拡張パネル */}
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
@@ -385,7 +408,7 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
             className="text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 bg-slate-50"
           >
             <Settings className="w-3.5 h-3.5" />
-            {showLlmConfig ? 'LLM接続設定を閉じる' : `LLM接続設定 (${llmProvider})`}
+            {showLlmConfig ? 'LLM接続設定を閉じる' : `LLM接続設定 (${llmProvider}: ${llmModel})`}
           </button>
         </div>
 
@@ -407,10 +430,19 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
               <label className="font-semibold text-slate-700 block">モデル名</label>
               <input
                 type="text"
+                list={llmProvider === 'gemini' ? 'gemini-model-presets-fetch' : undefined}
                 value={llmModel}
                 onChange={(e) => setLlmModel(e.target.value)}
                 className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono"
               />
+              {llmProvider === 'gemini' && (
+                <datalist id="gemini-model-presets-fetch">
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (汎用デフォルト・無料枠あり)</option>
+                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (最速・低コスト・無料枠あり)</option>
+                  <option value="gemini-4-neon">Gemini 4 Neon (高速・高精度・有料枠)</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon (最強推論・有料枠)</option>
+                </datalist>
+              )}
             </div>
             <div className="space-y-1">
               <label className="font-semibold text-slate-700 block">API キー（省略時は環境変数）</label>
@@ -488,24 +520,52 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
             <p className="text-[11px] text-slate-400">Step 3 のセマンティック推論時に依拠する定義文。</p>
           </div>
 
-          <div>
+          <div className="md:col-span-2 space-y-3">
             <NdcSelector
-              title="OK対象 NDC分類コード"
-              description="検索対象として積極的に包含するNDC分類コードを選択します。"
-              selectedCodes={ndcCodes}
-              onChange={setNdcCodes}
-              variant="primary"
-            />
-          </div>
-
-          <div>
-            <NdcSelector
-              title="事前除外 NDCコード"
-              description="明らかにドメイン外となる分野（自然科学・工学等）をSPARQL時点で除外します。"
+              title="事前除外 NDCコード (NG候補)"
+              description="キーワードに偶発ヒットしやすい異分野（医学・工学・系譜等）をSPARQL時点で事前除外します。LLM拡張でも除外候補を自動生成します。"
               selectedCodes={excludeNdcCodes}
               onChange={setExcludeNdcCodes}
               variant="danger"
             />
+
+            <div className="border border-slate-200 rounded-lg bg-slate-50/70">
+              <button
+                type="button"
+                onClick={() => setShowIncludeNdc(v => !v)}
+                className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition-colors rounded-lg"
+              >
+                <div className="flex items-center gap-2">
+                  {showIncludeNdc ? (
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                  ) : (
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                  )}
+                  <span className="text-xs font-semibold text-slate-700">
+                    詳細オプション: 特定 NDC 分類の無条件全件追加取得（任意・通常は空欄を推奨）
+                  </span>
+                  {ndcCodes.length > 0 && (
+                    <span className="px-2 py-0.5 bg-amber-100 border border-amber-200 text-amber-800 text-[10px] font-bold rounded-full">
+                      指定中: {ndcCodes.length} 件
+                    </span>
+                  )}
+                </div>
+                <span className="text-[11px] text-slate-400">
+                  {showIncludeNdc ? '閉じる' : '開く'}
+                </span>
+              </button>
+              {showIncludeNdc && (
+                <div className="px-3.5 pb-3.5 pt-1 border-t border-slate-200/80">
+                  <NdcSelector
+                    title="追加で全件収集する NDC分類コード（キーワード不一致も含む）"
+                    description="ここに指定した NDC 配下の資料はキーワード一致なしで全件追加取得されます。広い2桁分類を入れると大量取得になるため、狭い細分類（3桁等）を丸ごと取りたい場合のみ手動指定してください。"
+                    selectedCodes={ndcCodes}
+                    onChange={setNdcCodes}
+                    variant="primary"
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="space-y-1.5">
@@ -697,19 +757,35 @@ export const FetchView: React.FC<Props> = ({ workspace, onJobStarted }) => {
 
         {/* 実行ボタン */}
         <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
-            <label className="inline-flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={resume}
-                onChange={(e) => setResume(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600"
-              />
-              既存の中断データ・URIリストから再開する（レジューム）
-            </label>
-            <p className="text-[11px] text-slate-500">
-              ※ 検索条件を変更して最初から再収集する場合はチェックを外してください。
-            </p>
+          <div className="space-y-2">
+            <div>
+              <label className="inline-flex items-center gap-2 text-xs text-slate-800 font-semibold cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={dataEntitiesOnly}
+                  onChange={(e) => setDataEntitiesOnly(e.target.checked)}
+                  className="rounded border-slate-300 text-blue-600"
+                />
+                資料エンティティ（jpsearch.go.jp/data/）のみを取得対象にする（推奨）
+              </label>
+              <p className="text-[11px] text-slate-500 pl-6">
+                語彙定義（ndcvocab等）・NDL典拠・コレクション名・外部リンクノードを最初から除外します。
+              </p>
+            </div>
+            <div>
+              <label className="inline-flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={resume}
+                  onChange={(e) => setResume(e.target.checked)}
+                  className="rounded border-slate-300 text-blue-600"
+                />
+                既存の中断データ・URIリストから再開する（レジューム）
+              </label>
+              <p className="text-[11px] text-slate-500 pl-6">
+                ※ 検索条件を変更して最初から再収集する場合はチェックを外してください。
+              </p>
+            </div>
           </div>
           <button
             onClick={handleStartFetch}

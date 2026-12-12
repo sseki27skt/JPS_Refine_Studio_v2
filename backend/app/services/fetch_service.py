@@ -14,6 +14,7 @@ from ..config import PRESETS_DIR
 from .workspace_service import workspace_service
 from .job_manager import job_manager
 from ..modules.llm_query_expander import (
+    DATA_ENTITY_URI_PREFIX,
     expand_query_with_llm,
     generate_sparql_queries,
     optimize_keywords_for_regex
@@ -49,7 +50,7 @@ def _resolve_api_key(provider: str, api_key: Optional[str]) -> str:
         return api_key.strip()
     prov = (provider or "").lower()
     if prov == "gemini":
-        return os.environ.get("GEMINI_API_KEY", "")
+        return os.environ.get("GEMINI_API_KEY", "") or os.environ.get("GOOGLE_API_KEY", "")
     if prov == "openrouter":
         return os.environ.get("OPENROUTER_API_KEY", "")
     if prov == "openai":
@@ -104,6 +105,7 @@ class FetchService:
                 ndc_codes=data.get("ndc_codes", []),
                 exclude_ndc_codes=data.get("exclude_ndc_codes", []),
                 blacklist_rdf_types=data.get("blacklist_rdf_types", []),
+                data_entities_only=data.get("data_entities_only", True),
                 title_regex=data.get("title_regex"),
                 desc_regex=data.get("desc_regex"),
                 domain_definition=data.get("domain_definition"),
@@ -177,7 +179,7 @@ class FetchService:
         provider: str = "gemini",
         api_base: Optional[str] = None,
         api_key: Optional[str] = None,
-        model: str = "gemini-2.5-flash"
+        model: str = "gemini-4-hydrogen"
     ) -> QueryExpandResponse:
         """LLMによるクエリ拡張"""
         existing = [k.strip() for k in (existing_keywords or []) if k and k.strip()]
@@ -204,8 +206,17 @@ class FetchService:
                 seen.add(k_str)
                 merged_keywords.append(k_str)
 
-        title_regex = exp.get("title_regex") or "|".join(optimize_keywords_for_regex(merged_keywords))
-        desc_regex = exp.get("desc_regex") or title_regex
+        if merged_keywords:
+            title_regex = "|".join(optimize_keywords_for_regex(merged_keywords))
+            multi_char_merged = [k for k in merged_keywords if len(k) >= 2]
+            desc_regex = (
+                "|".join(optimize_keywords_for_regex(multi_char_merged))
+                if multi_char_merged
+                else title_regex
+            )
+        else:
+            title_regex = exp.get("title_regex") or ""
+            desc_regex = exp.get("desc_regex") or title_regex
 
         return QueryExpandResponse(
             keywords=merged_keywords,
@@ -213,7 +224,10 @@ class FetchService:
             exclude_ndc_codes=exp.get("exclude_ndc_codes", []),
             domain_definition=exp.get("domain_definition", ""),
             title_regex=title_regex,
-            desc_regex=desc_regex
+            desc_regex=desc_regex,
+            is_fallback=bool(exp.get("is_fallback", False)),
+            fallback_reason=exp.get("fallback_reason"),
+            used_model=exp.get("used_model"),
         )
 
     def get_type_catalog(self, force_refresh: bool = False) -> List[Dict[str, Any]]:
@@ -232,6 +246,7 @@ class FetchService:
         ndc_codes: Optional[List[str]] = None,
         exclude_ndc_codes: Optional[List[str]] = None,
         blacklist_rdf_types: Optional[List[str]] = None,
+        data_entities_only: bool = True,
         title_regex: Optional[str] = None,
         desc_regex: Optional[str] = None,
         domain_definition: Optional[str] = None,
@@ -264,6 +279,7 @@ class FetchService:
                 ndc_codes=ndc_codes,
                 exclude_ndc_codes=exclude_ndc_codes,
                 blacklist_rdf_types=blacklist_rdf_types,
+                data_entities_only=data_entities_only,
                 title_regex=effective_title_regex,
                 desc_regex=effective_desc_regex,
                 domain_definition=domain_definition
@@ -280,6 +296,7 @@ class FetchService:
                 "ndc_codes": ndc_codes,
                 "exclude_ndc_codes": exclude_ndc_codes,
                 "blacklist_rdf_types": blacklist_rdf_types,
+                "data_entities_only": data_entities_only,
                 "title_regex": effective_title_regex,
                 "desc_regex": effective_desc_regex,
                 "domain_definition": domain_definition or ""
@@ -315,6 +332,8 @@ class FetchService:
             if resume and os.path.exists(target_uris_csv) and os.path.getsize(target_uris_csv) > 0:
                 with open(target_uris_csv, 'r', encoding='utf-8') as f:
                     uris = [line.strip() for line in f if line.strip() and not line.startswith("uri")]
+                if data_entities_only:
+                    uris = [u for u in uris if u.startswith(DATA_ENTITY_URI_PREFIX)]
                 if progress_callback:
                     progress_callback(len(uris), len(uris), f"既存の対象URIリストをロードしました ({len(uris):,} 件)")
             else:
@@ -326,6 +345,8 @@ class FetchService:
                     if should_stop and should_stop():
                         return
                     res_uris, _ = fetch_uris_with_query_func(q_func, pattern_name=pattern_name)
+                    if data_entities_only:
+                        res_uris = [u for u in res_uris if u.startswith(DATA_ENTITY_URI_PREFIX)]
                     uris_set.update(res_uris)
                     if progress_callback:
                         progress_callback(
@@ -395,7 +416,7 @@ class FetchService:
         provider: str = "gemini",
         api_base: Optional[str] = None,
         api_key: Optional[str] = "",
-        model: str = "gemini-2.5-flash",
+        model: str = "gemini-4-hydrogen",
         max_workers: int = 2,
         limit: Optional[int] = None,
         stage2: bool = False

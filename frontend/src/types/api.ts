@@ -51,6 +51,7 @@ export interface RecordItem {
   title: string;
   description: string;
   about_list: string[];
+  about_labels?: Record<string, string>;
   type_list: string[];
   provider?: string;
   published_year?: number | null;
@@ -67,6 +68,8 @@ export interface RecordItem {
   reasons?: string;
   type_status?: string | null;
   type_reason?: string | null;
+  facet_status?: string | null;
+  facet_reason?: string | null;
   about_status?: string | null;
   about_reason?: string | null;
   ngram_status?: string | null;
@@ -123,9 +126,13 @@ export interface TypeStatsItem {
 
 export interface ClusterSubItem {
   id: string;
+  code?: string;
   name: string;
+  label?: string;
   count: number;
+  remaining_count?: number;
   keywords: string[];
+  sub_clusters?: ClusterSubItem[];
 }
 
 export interface ClusterItem {
@@ -134,8 +141,25 @@ export interface ClusterItem {
   category: string;
   keywords: string[];
   total_count: number;
+  remaining_count?: number;
   resolved_label?: string | null;
   sub_clusters?: ClusterSubItem[] | null;
+  keyword_labels?: Record<string, string>;
+  keyword_counts?: Record<string, number>;
+  keyword_remaining_counts?: Record<string, number>;
+  keyword_covered_by?: Record<string, string>;
+  keyword_aliases?: Record<string, string[]>;
+}
+
+export interface AboutClustersSummary {
+  active_records: number;
+  remaining_records: number;
+  excluded_by_about: number;
+}
+
+export interface AboutClustersRecalcResponse {
+  clusters: ClusterItem[];
+  summary: AboutClustersSummary;
 }
 
 export interface RuleImpactResponse {
@@ -154,6 +178,9 @@ export interface QueryExpandResponse {
   domain_definition: string;
   title_regex: string;
   desc_regex: string;
+  is_fallback?: boolean;
+  fallback_reason?: string | null;
+  used_model?: string | null;
 }
 
 export interface RdfTypeCatalogItem {
@@ -175,6 +202,7 @@ export interface FetchParams {
   ndc_codes: string[];
   exclude_ndc_codes: string[];
   blacklist_rdf_types?: string[];
+  data_entities_only?: boolean;
   title_regex?: string | null;
   desc_regex?: string | null;
   domain_definition?: string | null;
@@ -189,12 +217,65 @@ export interface FetchPreset {
   created_at?: string | null;
 }
 
+export interface NgramRankItem {
+  word: string;
+  length?: number;
+  count: number;
+  remaining_count?: number;
+  covered_by?: string | null;
+  collapsed_count?: number;
+}
+
+export interface NgramRankingsSummary {
+  active_titles: number;
+  remaining_titles: number;
+  excluded_by_ngrams: number;
+  collapsed_fragments?: number;
+}
+
 export interface SuffixClusterItem {
   cluster_id: string;
   name: string;
   suffix: string;
   total_count: number;
-  items: { word: string; count: number }[];
+  remaining_count?: number;
+  items: NgramRankItem[];
+}
+
+export interface NgramRankingsResponse {
+  rankings: Record<string, NgramRankItem[]>;
+  maximal_phrases?: NgramRankItem[];
+  suffix_clusters: SuffixClusterItem[];
+  summary?: NgramRankingsSummary;
+}
+
+export type FacetAxis =
+  | 'category'
+  | 'genre'
+  | 'source_db'
+  | 'provider'
+  | 'collection'
+  | 'relation_type';
+
+export interface MetadataFacetItem {
+  axis: FacetAxis;
+  value: string;
+  rule_key: string;
+  count: number;
+  remaining_count: number;
+  covered_by?: string | null;
+  sub_label?: string;
+}
+
+export interface MetadataFacetStatsSummary {
+  active_records: number;
+  remaining_records: number;
+  excluded_by_facets: number;
+}
+
+export interface MetadataFacetStatsResponse {
+  facets: Record<FacetAxis, MetadataFacetItem[]>;
+  summary: MetadataFacetStatsSummary;
 }
 
 export interface PrismaFlowStats {

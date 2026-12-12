@@ -399,12 +399,139 @@ def fetch_uris_with_query_func(
     return collected_uris, is_success
 
 
+def _fetch_single_uri_layered(
+    uri: str,
+    session: requests.Session,
+    timeout_sec: int = 45
+) -> tuple:
+    """
+    単体URIで3階層一括CONSTRUCTが失敗した場合の「階層別3段階CONSTRUCT完全取得」フォールバック。
+    親(Level 1)・子(Level 2)・孫(Level 3)を個別CONSTRUCTで順番に取得し、
+    全3階層が揃った場合のみ完全取得(is_partial=False)とする。
+    一部階層でも失敗した場合は is_partial=True としてマークし、サイレント欠損を防ぐ。
+    """
+    headers = {'Content-Type': 'application/x-www-form-urlencoded'}
+    start_time = time.time()
+    uri_escaped = uri.replace("\\", "\\\\").replace('"', '\\"')
+
+    layer_queries = [
+        (
+            "L1(親直下)",
+            f"""
+            CONSTRUCT {{ <{uri}> ?p ?o . }}
+            WHERE {{ <{uri}> ?p ?o . }}
+            """
+        ),
+        (
+            "L2(子ノード)",
+            f"""
+            CONSTRUCT {{ ?node ?p2 ?o2 . }}
+            WHERE {{
+                <{uri}> ?linkProp ?node .
+                FILTER (ISBLANK(?node) || (ISURI(?node) && STRSTARTS(STR(?node), "{uri_escaped}")))
+                ?node ?p2 ?o2 .
+            }}
+            """
+        ),
+        (
+            "L3(孫ノード)",
+            f"""
+            CONSTRUCT {{ ?subnode ?p3 ?o3 . }}
+            WHERE {{
+                <{uri}> ?linkProp ?node .
+                FILTER (ISBLANK(?node) || (ISURI(?node) && STRSTARTS(STR(?node), "{uri_escaped}")))
+                ?node ?linkProp2 ?subnode .
+                FILTER (ISBLANK(?subnode) || (ISURI(?subnode) && STRSTARTS(STR(?subnode), "{uri_escaped}")))
+                ?subnode ?p3 ?o3 .
+            }}
+            """
+        ),
+    ]
+
+    all_bindings = []
+    all_layers_ok = True
+    any_layer_ok = False
+
+    logger.info(f"-> 単体階層別3段階CONSTRUCT取得へ移行: <{uri}>")
+    for layer_name, q in layer_queries:
+        layer_ok = False
+        for attempt in range(1, 3):
+            try:
+                res = session.post(
+                    ENDPOINT,
+                    data={'query': q, 'format': 'json'},
+                    headers=headers,
+                    timeout=timeout_sec
+                )
+                if res.status_code == 200:
+                    bindings = res.json().get('results', {}).get('bindings', [])
+                    all_bindings.extend(bindings)
+                    layer_ok = True
+                    any_layer_ok = True
+                    break
+                elif res.status_code in [504, 502, 503]:
+                    logger.warning(f"[階層取得 {layer_name} 負荷検知 Status {res.status_code}] <{uri}> (試行 {attempt}/2)")
+                    time.sleep(2.0 * attempt)
+                else:
+                    logger.warning(f"[階層取得 {layer_name} エラー Status {res.status_code}] <{uri}> (試行 {attempt}/2)")
+                    time.sleep(1.5)
+            except Exception as e:
+                logger.error(f"[階層取得 {layer_name} 例外] <{uri}> (試行 {attempt}/2): {e}")
+                time.sleep(2.0)
+
+        if not layer_ok:
+            all_layers_ok = False
+            logger.warning(f"[階層取得未完了] {layer_name} の取得に失敗しました: <{uri}>（partial/failedとして自動修復対象にします）")
+            # L1 が取れない場合、L2/L3 のみ残しても不完全なため打ち切る
+            if layer_name == "L1(親直下)":
+                break
+        else:
+            time.sleep(0.3)
+
+    total_elapsed = time.time() - start_time
+    if all_layers_ok and any_layer_ok:
+        return all_bindings, {
+            "is_clean": False,
+            "split_count": 1,
+            "elapsed": total_elapsed,
+            "success": True,
+            "partial_uris": set(),
+            "failed_uris": set(),
+        }
+    elif any_layer_ok:
+        return all_bindings, {
+            "is_clean": False,
+            "split_count": 1,
+            "elapsed": total_elapsed,
+            "success": False,
+            "partial_uris": {uri},
+            "failed_uris": set(),
+        }
+    else:
+        return [], {
+            "is_clean": False,
+            "split_count": 1,
+            "elapsed": total_elapsed,
+            "success": False,
+            "partial_uris": set(),
+            "failed_uris": {uri},
+        }
+
+
 def fetch_deep_graph_with_stats(uris: list, session: requests.Session = None, timeout_sec: int = 45) -> tuple:
     """
-    CONSTRUCTクエリで親・子・孫ノードを一括取得し、取得統計情報（成否・所要時間・分割回数）を返します。
+    UNION型CONSTRUCTクエリで親・子・孫ノードの3階層トリプルを直積なしで一括取得し、
+    取得統計情報（成否・所要時間・分割回数・未完了URI集合）を返します。
     """
     if not uris:
-        return [], {"is_clean": True, "split_count": 0, "elapsed": 0.0, "success": True}
+        return [], {
+            "is_clean": True,
+            "split_count": 0,
+            "elapsed": 0.0,
+            "success": True,
+            "partial_uris": set(),
+            "failed_uris": set(),
+        }
 
     if session is None:
         session = get_robust_session()
@@ -416,7 +543,7 @@ def fetch_deep_graph_with_stats(uris: list, session: requests.Session = None, ti
     PREFIX schema: <http://schema.org/>
     PREFIX jps: <https://jpsearch.go.jp/term/property/>
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    
+
     CONSTRUCT {{
         ?s ?p ?o .
         ?node ?p2 ?o2 .
@@ -424,18 +551,18 @@ def fetch_deep_graph_with_stats(uris: list, session: requests.Session = None, ti
     }}
     WHERE {{
         VALUES ?s {{ {uris_str} }}
-        
-        ?s ?p ?o .
-        
-        OPTIONAL {{
+        {{
+            ?s ?p ?o .
+        }} UNION {{
             ?s ?linkProp ?node .
             FILTER (ISBLANK(?node) || (ISURI(?node) && STRSTARTS(STR(?node), STR(?s))))
             ?node ?p2 ?o2 .
-            
-            OPTIONAL {{
-                ?o2 ?p3 ?o3 .
-                FILTER (ISBLANK(?o2) || (ISURI(?o2) && STRSTARTS(STR(?o2), STR(?s))))
-            }}
+        }} UNION {{
+            ?s ?linkProp ?node .
+            FILTER (ISBLANK(?node) || (ISURI(?node) && STRSTARTS(STR(?node), STR(?s))))
+            ?node ?linkProp2 ?subnode .
+            FILTER (ISBLANK(?subnode) || (ISURI(?subnode) && STRSTARTS(STR(?subnode), STR(?s))))
+            ?subnode ?p3 ?o3 .
         }}
     }}
     """
@@ -450,7 +577,14 @@ def fetch_deep_graph_with_stats(uris: list, session: requests.Session = None, ti
             elapsed = time.time() - start_time
             if response.status_code == 200:
                 bindings = response.json().get('results', {}).get('bindings', [])
-                return bindings, {"is_clean": True, "split_count": 0, "elapsed": elapsed, "success": True}
+                return bindings, {
+                    "is_clean": True,
+                    "split_count": 0,
+                    "elapsed": elapsed,
+                    "success": True,
+                    "partial_uris": set(),
+                    "failed_uris": set(),
+                }
             elif response.status_code in [504, 502, 503]:
                 logger.warning(f"[504負荷検知] 全 {len(uris)} 件のグラフ取得で遅延発生。3秒クールダウン後に小分け分割へ移行します...")
                 print(f"\n[504負荷検知] 全 {len(uris)} 件のグラフ取得で遅延発生。3秒クールダウン後に小分け分割へ移行します...")
@@ -478,32 +612,16 @@ def fetch_deep_graph_with_stats(uris: list, session: requests.Session = None, ti
         res2, s2 = fetch_deep_graph_with_stats(uris[mid:], session=session, timeout_sec=timeout_sec)
         total_elapsed = time.time() - start_time
         return res1 + res2, {
-            "is_clean": False, 
-            "split_count": 1 + s1.get("split_count", 0) + s2.get("split_count", 0), 
-            "elapsed": total_elapsed, 
-            "success": s1.get("success", False) or s2.get("success", False)
+            "is_clean": False,
+            "split_count": 1 + s1.get("split_count", 0) + s2.get("split_count", 0),
+            "elapsed": total_elapsed,
+            "success": s1.get("success", False) and s2.get("success", False),
+            "partial_uris": set(s1.get("partial_uris", set())) | set(s2.get("partial_uris", set())),
+            "failed_uris": set(s1.get("failed_uris", set())) | set(s2.get("failed_uris", set())),
         }
 
-    # 1件単体でも失敗した場合の簡易フォールバック（直下トリプルのみ取得）
-    try:
-        logger.info(f"-> 単体直下トリプル簡易取得フォールバック: <{uris[0]}>")
-        time.sleep(2.0)
-        simple_query = f"""
-        CONSTRUCT {{ <{uris[0]}> ?p ?o . }}
-        WHERE {{ <{uris[0]}> ?p ?o . }}
-        """
-        res = session.post(ENDPOINT, data={'query': simple_query, 'format': 'json'}, headers=headers, timeout=20)
-        total_elapsed = time.time() - start_time
-        if res.status_code == 200:
-            return res.json().get('results', {}).get('bindings', []), {
-                "is_clean": False, "split_count": 1, "elapsed": total_elapsed, "success": True
-            }
-    except Exception as e:
-        logger.error(f"[簡易取得フォールバック失敗]: {e}")
-        pass
-
-    total_elapsed = time.time() - start_time
-    return [], {"is_clean": False, "split_count": 1, "elapsed": total_elapsed, "success": False}
+    # 1件単体でも3階層一括が失敗した場合: 階層別3段階CONSTRUCTで全トリプル網羅を試行
+    return _fetch_single_uri_layered(uris[0], session=session, timeout_sec=max(timeout_sec, 45))
 
 
 def fetch_deep_graph(uris: list, session: requests.Session = None, timeout_sec: int = 45) -> list:
@@ -514,15 +632,23 @@ def fetch_deep_graph(uris: list, session: requests.Session = None, timeout_sec: 
     return bindings
 
 
-def parse_dynamic_graph(bindings: list, target_uris: list) -> list:
+def parse_dynamic_graph(bindings: list, target_uris: list, partial_uris: set = None) -> list:
     """
     取得したCONSTRUCTトリプルからツリー型ネスト構造を構築 (BuildMetadata.py 準拠)
+    - partial_uris に含まれるURIは一部階層が欠落しているため status="partial" として記録し、
+      完全取得("success")と厳格に区別して自動修復・レジューム対象にします。
     """
+    partial_set = set(partial_uris or ())
     graph = defaultdict(lambda: defaultdict(list))
+    seen_triples = set()
     for b in bindings:
         s = b['s']['value']
         p = b['p']['value']
         o = b['o']['value']
+        triple_key = (s, p, o)
+        if triple_key in seen_triples:
+            continue
+        seen_triples.add(triple_key)
         graph[s][p].append(o)
     
     results = []
@@ -561,7 +687,7 @@ def parse_dynamic_graph(bindings: list, target_uris: list) -> list:
             return node_data
 
         structured_data = node_to_dict(uri)
-        structured_data["status"] = "success"
+        structured_data["status"] = "partial" if uri in partial_set else "success"
         results.append(structured_data)
         
     return results
@@ -570,16 +696,18 @@ def parse_dynamic_graph(bindings: list, target_uris: list) -> list:
 def check_metadata_completeness(target_uris: list, jsonl_path: str) -> dict:
     """
     指定されたURIリストとJSONLファイルの取得状況を照合し、
-    正常取得、失敗(status:failed)、未取得(missing)のURI一覧と統計情報を返します。
+    正常取得(success)、部分欠損(partial)、失敗(failed)、未取得(missing)のURI一覧と統計情報を返します。
     """
     unique_targets = sorted(list(set(target_uris)))
     if not os.path.exists(jsonl_path):
         return {
             "total_target": len(unique_targets),
             "valid_count": 0,
+            "partial_count": 0,
             "failed_count": 0,
             "missing_count": len(unique_targets),
             "valid_uris": [],
+            "partial_uris": [],
             "failed_uris": [],
             "missing_uris": unique_targets,
             "need_retry_uris": unique_targets,
@@ -595,11 +723,16 @@ def check_metadata_completeness(target_uris: list, jsonl_path: str) -> dict:
                 item = json.loads(line)
                 uid = item.get("@id", item.get("id", item.get("uri", "")))
                 if uid:
+                    # すでに完全取得(success)済みのレコードを partial/failed で劣化上書きしない
+                    prev = records_map.get(uid)
+                    if prev and prev.get("status") == "success" and item.get("status") != "success":
+                        continue
                     records_map[uid] = item
             except Exception:
                 continue
 
     valid_uris = []
+    partial_uris = []
     failed_uris = []
     missing_uris = []
 
@@ -608,22 +741,28 @@ def check_metadata_completeness(target_uris: list, jsonl_path: str) -> dict:
             missing_uris.append(uri)
         else:
             item = records_map[uri]
-            if item.get("status") == "failed" or len(item.keys()) <= 2:
+            st = item.get("status")
+            if st == "partial":
+                partial_uris.append(uri)
+            elif st == "failed" or len(item.keys()) <= 2:
                 failed_uris.append(uri)
             else:
                 valid_uris.append(uri)
 
-    is_complete = (len(missing_uris) == 0 and len(failed_uris) == 0)
+    need_retry = partial_uris + failed_uris + missing_uris
+    is_complete = len(need_retry) == 0
 
     return {
         "total_target": len(unique_targets),
         "valid_count": len(valid_uris),
+        "partial_count": len(partial_uris),
         "failed_count": len(failed_uris),
         "missing_count": len(missing_uris),
         "valid_uris": valid_uris,
+        "partial_uris": partial_uris,
         "failed_uris": failed_uris,
         "missing_uris": missing_uris,
-        "need_retry_uris": failed_uris + missing_uris,
+        "need_retry_uris": need_retry,
         "is_complete": is_complete
     }
 
@@ -662,6 +801,9 @@ def verify_and_repair_metadata(
                     item = json.loads(line)
                     uid = item.get("@id", item.get("id", item.get("uri", "")))
                     if uid:
+                        prev = records_map.get(uid)
+                        if prev and prev.get("status") == "success" and item.get("status") != "success":
+                            continue
                         records_map[uid] = item
                 except Exception:
                     continue
@@ -687,12 +829,16 @@ def verify_and_repair_metadata(
                     break
 
             chunk = need_retry[i:i + repair_batch_size]
-            bindings, _ = fetch_deep_graph_with_stats(chunk, session=session, timeout_sec=60)
-            items = parse_dynamic_graph(bindings, chunk)
+            bindings, repair_stats = fetch_deep_graph_with_stats(chunk, session=session, timeout_sec=60)
+            items = parse_dynamic_graph(bindings, chunk, partial_uris=repair_stats.get("partial_uris"))
 
             for item in items:
                 uid = item.get("@id", item.get("id", item.get("uri", "")))
                 if uid:
+                    prev = records_map.get(uid)
+                    # 既存の完全取得レコードを未完了レコードで上書きしない
+                    if prev and prev.get("status") == "success" and item.get("status") != "success":
+                        continue
                     records_map[uid] = item
                     if item.get("status") == "success":
                         recovered_this_round += 1
@@ -759,7 +905,7 @@ def build_metadata_for_uris(
                     try:
                         rec = json.loads(line)
                         u = rec.get("@id", rec.get("id", rec.get("uri", "")))
-                        if u and rec.get("status") != "failed":
+                        if u and rec.get("status") not in ("failed", "partial") and len(rec.keys()) > 2:
                             existing_uris.add(u)
                     except Exception:
                         pass
@@ -821,7 +967,7 @@ def build_metadata_for_uris(
 
             chunk_uris = pending_uris[idx:idx + curr_batch_size]
             bindings, stats = fetch_deep_graph_with_stats(chunk_uris, session=session)
-            items = parse_dynamic_graph(bindings, chunk_uris)
+            items = parse_dynamic_graph(bindings, chunk_uris, partial_uris=stats.get("partial_uris"))
 
             for item in items:
                 out_f.write(json.dumps(item, ensure_ascii=False) + "\n")
@@ -875,11 +1021,20 @@ def build_metadata_for_uris(
         return processed_count
 
     # 自動検証 ＆ 欠損修復フェーズ
+    final_report = None
     if auto_repair:
         logger.info("--- [自動完全性検証 ＆ 欠損リカバリーフェーズ開始] ---")
         print("\n--- [自動完全性検証 ＆ 欠損リカバリーフェーズ開始] ---")
         update_job_status(stage="auto_repair", status_file=status_file)
-        verify_and_repair_metadata(unique_uris, output_jsonl_path, max_repair_rounds=3, status_file=status_file)
+        final_report = verify_and_repair_metadata(unique_uris, output_jsonl_path, max_repair_rounds=3, status_file=status_file)
+        if not final_report.get("is_complete"):
+            logger.warning(
+                f"[欠損修復後サマリ] 未完了URIが残存しています: "
+                f"valid={final_report['valid_count']:,}, partial={final_report['partial_count']:,}, "
+                f"failed={final_report['failed_count']:,}, missing={final_report['missing_count']:,}"
+            )
+    else:
+        final_report = check_metadata_completeness(unique_uris, output_jsonl_path)
 
     # DuckDB 同期フェーズ
     if duckdb_manager:
@@ -894,7 +1049,12 @@ def build_metadata_for_uris(
         manifest = get_acquisition_manifest(m_file)
         if manifest:
             metrics = manifest.get("metrics", {})
-            metrics["success_count"] = total_count
+            metrics["success_count"] = final_report["valid_count"] if final_report else total_count
+            if final_report:
+                metrics["partial_count"] = final_report["partial_count"]
+                metrics["failed_count"] = final_report["failed_count"]
+                metrics["missing_count"] = final_report["missing_count"]
+                metrics["is_complete"] = final_report["is_complete"]
             metrics["completed_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
             manifest["metrics"] = metrics
             save_acquisition_manifest(manifest, m_file)

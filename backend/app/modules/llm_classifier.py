@@ -13,8 +13,10 @@ import urllib.parse
 import requests
 try:
     from .logger import logger
+    from .gemini_client import DEFAULT_GEMINI_MODEL, call_gemini_json, resolve_gemini_api_key
 except (ImportError, ValueError):
     from logger import logger
+    from gemini_client import DEFAULT_GEMINI_MODEL, call_gemini_json, resolve_gemini_api_key
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 try:
@@ -232,7 +234,7 @@ def run_llm_semantic_classification(
     provider: str = "gemini",
     api_base: str = "http://localhost:1234/v1",
     api_key: str = "",
-    model: str = "gemini-2.5-flash",
+    model: str = DEFAULT_GEMINI_MODEL,
     limit: int = None,
     max_workers: int = 4,
     progress_callback=None,
@@ -474,7 +476,7 @@ def run_stage2_llm_classification(
     provider: str = "gemini",
     api_base: str = "http://localhost:1234/v1",
     api_key: str = "",
-    model: str = "gemini-2.5-flash",
+    model: str = DEFAULT_GEMINI_MODEL,
     max_workers: int = 2,
     progress_callback=None,
     should_stop=None
@@ -650,42 +652,25 @@ def run_stage2_llm_classification(
 def _classify_single_item(system_prompt: str, user_prompt: str, provider: str, api_base: str, api_key: str, model: str, max_retries: int = 3) -> dict:
     """単一アイテムのLLM判定リクエスト (429自動リトライ付き)"""
     if provider.lower() == "gemini":
-        gemini_key = api_key or os.environ.get("GEMINI_API_KEY", "")
+        gemini_key = resolve_gemini_api_key(api_key)
         if not gemini_key:
             return {"is_target": None, "reason": "Gemini APIキー未設定"}
 
-        target_model = model if model and model != "local-model" else "gemini-2.5-flash"
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:generateContent?key={gemini_key}"
-
-        payload = {
-            "contents": [{
-                "role": "user",
-                "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]
-            }],
-            "generationConfig": {
-                "temperature": 0.0,
-                "responseMimeType": "application/json"
-            }
-        }
-
-        for attempt in range(max_retries):
-            try:
-                res = requests.post(url, json=payload, timeout=30)
-                if res.status_code == 200:
-                    text_content = res.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    return _parse_json_response(text_content)
-                elif res.status_code == 429:
-                    wait_sec = 2 ** (attempt + 1)
-                    time.sleep(wait_sec)
-                    continue
-                else:
-                    return {"is_target": None, "reason": f"Gemini API Status Code: {res.status_code}"}
-            except Exception as e:
-                if attempt == max_retries - 1:
-                    return {"is_target": None, "reason": f"Gemini API Error: {e}"}
-                time.sleep(1)
-
-        return {"is_target": None, "reason": "Gemini API Rate limit (429)"}
+        try:
+            text_content, _ = call_gemini_json(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                api_key=gemini_key,
+                model=model or DEFAULT_GEMINI_MODEL,
+                temperature=0.0,
+                thinking_level="low",
+                max_output_tokens=2048,
+                timeout=60.0,
+                max_retries=max_retries,
+            )
+            return _parse_json_response(text_content)
+        except Exception as e:
+            return {"is_target": None, "reason": f"Gemini API Error: {e}"}
 
     else:
         req_headers = {"Content-Type": "application/json"}

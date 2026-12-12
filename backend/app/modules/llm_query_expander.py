@@ -11,34 +11,37 @@ from collections import defaultdict
 import requests
 try:
     from .logger import logger
+    from .gemini_client import DEFAULT_GEMINI_MODEL, call_gemini_json, resolve_gemini_api_key
 except (ImportError, ValueError):
     from logger import logger
+    from gemini_client import DEFAULT_GEMINI_MODEL, call_gemini_json, resolve_gemini_api_key
 
 DEFAULT_LLM_URL = os.environ.get("LLM_API_BASE", "http://localhost:1234/v1")
 DEFAULT_MODEL = os.environ.get("LLM_MODEL", "local-model")
+DATA_ENTITY_URI_PREFIX = "https://jpsearch.go.jp/data/"
 
 # 日本十進分類法 (NDC) 二次区分マスター辞書 (00-99)
 NDC_MASTER = {
-    "00": "00:総記", "01": "01:図書館・図書館情報学", "02": "02:図書・書誌学", "03": "03:百科事典", "04": "04:一般論文集",
-    "05": "05:逐次刊行物", "06": "06:団体・博物館", "07": "07:ジャーナリズム・新聞", "08": "08:叢書・全集", "09": "09:貴重書・郷土資料",
-    "10": "10:哲学", "11": "11:哲学各論", "12": "12:東洋哲学", "13": "13:西洋哲学", "14": "14:心理学",
+    "00": "00:総記", "01": "01:図書館・図書館学", "02": "02:図書・書誌学", "03": "03:百科事典", "04": "04:一般論文集・一般講演集",
+    "05": "05:逐次刊行物", "06": "06:団体", "07": "07:ジャーナリズム・新聞", "08": "08:叢書・全集・選集", "09": "09:貴重書・郷土資料・その他の特別コレクション",
+    "10": "10:哲学", "11": "11:哲学各論", "12": "12:東洋思想", "13": "13:西洋哲学", "14": "14:心理学",
     "15": "15:倫理学・道徳", "16": "16:宗教", "17": "17:神道", "18": "18:仏教", "19": "19:キリスト教",
-    "20": "20:歴史・文化史", "21": "21:日本史", "22": "22:アジア史", "23": "23:ヨーロッパ史", "24": "24:アフリカ史",
-    "25": "25:北アメリカ史", "26": "26:南アメリカ史", "27": "27:オセアニア史", "28": "28:伝記", "29": "29:地理・地誌・紀行",
+    "20": "20:歴史", "21": "21:日本史", "22": "22:アジア史・東洋史", "23": "23:ヨーロッパ史・西洋史", "24": "24:アフリカ史",
+    "25": "25:北アメリカ史", "26": "26:南アメリカ史", "27": "27:オセアニア史・両極地方史", "28": "28:伝記", "29": "29:地理・地誌・紀行",
     "30": "30:社会科学", "31": "31:政治", "32": "32:法律", "33": "33:経済", "34": "34:財政",
-    "35": "35:統計", "36": "36:社会", "37": "37:教育", "38": "38:風俗習慣・民俗学", "39": "39:国防・軍事",
-    "40": "40:自然科学", "41": "41:数学", "42": "42:物理学", "43": "43:化学", "44": "44:天文学",
-    "45": "45:地球科学", "46": "46:生物科学", "47": "47:植物学", "48": "48:動物学", "49": "49:医学・薬学",
-    "50": "50:技術・工学", "51": "51:建設・土木", "52": "52:建築学", "53": "53:機械工学", "54": "54:電気工学",
-    "55": "55:海洋・軍事工学", "56": "56:金属・鉱山", "57": "57:化学工業", "58": "58:製造工業", "59": "59:家政学",
-    "60": "60:産業", "61": "61:農業", "62": "62:園芸", "63": "63:蚕糸業", "64": "64:畜産業",
-    "65": "65:林業", "66": "66:水産業", "67": "67:商業", "68": "68:運輸・交通・観光", "69": "69:通信事業",
-    "70": "70:芸術・美術", "71": "71:彫刻", "72": "72:絵画・書道", "73": "73:版画・印章・印譜", "74": "74:写真・印刷",
-    "75": "75:工芸", "76": "76:音楽・舞踊", "77": "77:演劇・映画・大衆芸能", "78": "78:スポーツ", "79": "79:諸芸・娯楽",
-    "80": "80:言語", "81": "81:日本語", "82": "82:中国語・東洋諸語", "83": "83:英語", "84": "84:ドイツ語",
-    "85": "85:フランス語", "86": "86:スペイン・ポルトガル語", "87": "87:イタリア語", "88": "88:ロシア語", "89": "89:その他言語",
-    "90": "90:文学", "91": "91:日本文学", "92": "92:中国文学・東洋文学", "93": "93:英米文学", "94": "94:ドイツ文学",
-    "95": "95:フランス文学", "96": "96:スペイン文学", "97": "97:イタリア文学", "98": "98:ロシア文学", "99": "99:その他文学"
+    "35": "35:統計", "36": "36:社会", "37": "37:教育", "38": "38:風俗習慣・民俗学・民族学", "39": "39:国防・軍事",
+    "40": "40:自然科学", "41": "41:数学", "42": "42:物理学", "43": "43:化学", "44": "44:天文学・宇宙科学",
+    "45": "45:地球科学・地学", "46": "46:生物科学・一般生物学", "47": "47:植物学", "48": "48:動物学", "49": "49:医学・薬学",
+    "50": "50:技術・工学", "51": "51:建設工学・土木工事", "52": "52:建築学", "53": "53:機械工学・原子力工学", "54": "54:電気工学・電子工学",
+    "55": "55:海洋工学・船舶工学・兵器", "56": "56:金属工学・鉱山工学", "57": "57:化学工業", "58": "58:製造工業", "59": "59:家政学・生活科学",
+    "60": "60:産業", "61": "61:農業", "62": "62:園芸", "63": "63:蚕糸業", "64": "64:畜産業・獣医学",
+    "65": "65:林業", "66": "66:水産業", "67": "67:商業", "68": "68:運輸・交通", "69": "69:通信事業",
+    "70": "70:芸術・美術", "71": "71:彫刻", "72": "72:絵画・書道", "73": "73:版画", "74": "74:写真・印刷",
+    "75": "75:工芸", "76": "76:音楽・舞踊", "77": "77:演劇・映画", "78": "78:スポーツ・体育", "79": "79:諸芸・娯楽",
+    "80": "80:言語", "81": "81:日本語", "82": "82:中国語・その他の東洋の諸言語", "83": "83:英語", "84": "84:ドイツ語",
+    "85": "85:フランス語", "86": "86:スペイン語", "87": "87:イタリア語", "88": "88:ロシア語", "89": "89:その他の諸言語",
+    "90": "90:文学", "91": "91:日本文学", "92": "92:中国文学・その他の東洋文学", "93": "93:英米文学", "94": "94:ドイツ文学",
+    "95": "95:フランス文学", "96": "96:スペイン文学", "97": "97:イタリア文学", "98": "98:ロシア・ソヴィエト文学", "99": "99:その他の諸文学"
 }
 
 # Japan Search 主要 rdf:type マスター辞書 (件数上位抜粋)
@@ -608,6 +611,51 @@ def _safe_json_loads(text_content: str) -> dict:
         return json.loads(cleaned_escaped, strict=False)
 
 
+KEYWORD_CATEGORY_ORDER = (
+    "core_terms",
+    "broad_stems",
+    "narrower_terms",
+    "historical_terms",
+    "variants",
+    "material_bibliographic",
+    "related_domains",
+)
+
+QUERY_EXPANSION_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "theme": {"type": "string"},
+        "domain_definition": {"type": "string"},
+        "keywords_by_category": {
+            "type": "object",
+            "properties": {
+                cat: {"type": "array", "items": {"type": "string"}}
+                for cat in KEYWORD_CATEGORY_ORDER
+            },
+            "required": list(KEYWORD_CATEGORY_ORDER),
+        },
+        "relevant_ndc_codes": {"type": "array", "items": {"type": "string"}},
+        "exclude_ndc_codes": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": [
+        "theme",
+        "domain_definition",
+        "keywords_by_category",
+        "relevant_ndc_codes",
+        "exclude_ndc_codes",
+    ],
+}
+
+
+def _format_ndc_table_for_prompt() -> str:
+    """NDC_MASTER からプロンプト埋め込み用の二次区分一覧表文字列を生成します。"""
+    rows = []
+    for main_digit in range(10):
+        entries = [NDC_MASTER[f"{main_digit}{sub_digit}"] for sub_digit in range(10)]
+        rows.append(", ".join(entries))
+    return "\n".join(rows)
+
+
 def expand_query_with_llm(
     theme_prompt: str, 
     provider: str = "local", 
@@ -617,79 +665,96 @@ def expand_query_with_llm(
 ) -> dict:
     """
     ユーザーが指定したテーマに基づき、Japan Searchからの再現率（Recall）最大化を目的とした検索クエリ拡張パラメータをLLMを用いて自動生成します。
-    対象ドメインに関連する異体字・旧字体・専門用語・周辺概念を体系的に抽出します。
-    検索キーワード一覧 (keywords) を基盤に、正規表現パターン (title_regex, desc_regex) を自動生成します。
+    7つの拡張軸（コア概念・広義語幹・下位概念・歴史的呼称・表記ゆれ・資料形態・隣接分野）に沿って体系的にキーワードを抽出し、
+    Python側でフラット化・NDC整合・正規表現パターン (title_regex, desc_regex) の自動生成を行います。
     """
+    ndc_table_text = _format_ndc_table_for_prompt()
     system_prompt = (
-        "あなたは日本の文化資源・人文学データの専門ライブラリアンおよびデータアナリストです。\n"
-        "ユーザーが指定したテーマ・関心領域に基づき、Japan Searchから対象となり得る資料を【漏れなく網羅的（Recall最大化）】に収集するための検索パラメータを生成してください。\n\n"
-        "【最重要方針】:\n"
-        "1. 後段のフィルタリング工程でノイズは除外するため、現段階ではノイズ（無関係な資料）の混入を全く気にする必要はありません。\n"
-        "2. 対象テーマが含まれる可能性が少しでもある全ての【旧字体・異体字、派生語、専門用語、流派・楽器・形態名、関連周辺単語】を20〜40個以上徹底的に出力してください。\n"
-        "3. キーワードは単一の長い文章ではなく、「譜」「楽譜」「樂譜」「音譜」「調子本」「謡本」「聲明譜」のように個別の単語リスト (keywords) として出力してください。\n"
-        "4. title_regex および desc_regex には、keywords リストに含まれるすべてのキーワードを '|'（パイプ）で結合した REGEX パターンを出力してください。\n"
-        "5. 対象テーマに関連するNDC（日本十進分類法）分類コードを、下記「NDC 二次区分一覧表」を参照して【2桁の分類記号（二次区分）】（例: [\"76\", \"77\", \"18\"]）で漏れなく特定し、ndc_codes リストに出力してください。\n"
-        "6. 【最重要: 除外(Negative) NDCの特定】対象テーマの単語（例: 「譜」「音」「曲」等）に文字列として偶発的にヒットしやすいものの、明らかにドメイン外・異分野となるNDCコード（例: 教科書 \"375\", 医学 \"49\", 家政学 \"59\", 建築 \"51\", 家譜・系図 \"288\" 等）を特定し、exclude_ndc_codes リストに出力してください。\n\n"
-        "【NDC (日本十進分類法) 二次区分一覧表】:\n"
-        "00:総記, 01:図書館・図書館情報学, 02:図書・書誌学, 03:百科事典, 04:一般論文集, 05:逐次刊行物, 06:団体・博物館, 07:ジャーナリズム・新聞, 08:叢書・全集, 09:貴重書・郷土資料\n"
-        "10:哲学, 11:哲学各論, 12:東洋哲学, 13:西洋哲学, 14:心理学, 15:倫理学・道徳, 16:宗教, 17:神道, 18:仏教, 19:キリスト教\n"
-        "20:歴史・文化史, 21:日本史, 22:アジア史, 23:ヨーロッパ史, 24:アフリカ史, 25:北アメリカ史, 26:南アメリカ史, 27:オセアニア史, 28:伝記, 29:地理・地誌・紀行\n"
-        "30:社会科学, 31:政治, 32:法律, 33:経済, 34:財政, 35:統計, 36:社会, 37:教育, 38:風俗習慣・民俗学, 39:国防・軍事\n"
-        "40:自然科学, 41:数学, 42:物理学, 43:化学, 44:天文学, 45:地球科学, 46:生物科学, 47:植物学, 48:動物学, 49:医学・薬学\n"
-        "50:技術・工学, 51:建設・土木, 52:建築学, 53:機械工学, 54:電気工学, 55:海洋・軍事工学, 56:金属・鉱山, 57:化学工業, 58:製造工業, 59:家政学\n"
-        "60:産業, 61:農業, 62:園芸, 63:蚕糸業, 64:畜産業, 65:林業, 66:水産業, 67:商業, 68:運輸・交通・観光, 69:通信事業\n"
-        "70:芸術・美術, 71:彫刻, 72:絵画・書道, 73:版画・印章・印譜, 74:写真・印刷, 75:工芸, 76:音楽・舞踊, 77:演劇・映画・大衆芸能, 78:スポーツ, 79:諸芸・娯楽\n"
-        "80:言語, 81:日本語, 82:中国語・東洋諸語, 83:英語, 84:ドイツ語, 85:フランス語, 86:スペイン・ポルトガル語, 87:イタリア語, 88:ロシア語, 89:その他言語\n"
-        "90:文学, 91:日本文学, 92:中国文学・東洋文学, 93:英米文学, 94:ドイツ文学, 95:フランス文学, 96:スペイン文学, 97:イタリア文学, 98:ロシア文学, 99:その他文学\n\n"
-        "必ず以下の純粋で有効なJSONフォーマットのみを出力してください（コメントや説明文は不要です）：\n"
+        "# 役割\n"
+        "あなたは情報検索（Information Retrieval）および日本のデジタルアーカイブ（Japan Search、国立国会図書館、国書データベース等）のメタデータ構造に精通した専門ライブラリアンです。\n\n"
+        "# 目的\n"
+        "ユーザーが指定したテーマに関連する資料を Japan Search から取りこぼしなく網羅的に収集するための「検索キーワード群」「NDC分類設定」「後段判定用ドメイン定義」を JSON 形式で生成してください。\n\n"
+        "# 最重要ルール\n"
+        "1. 【キーワード生成：再現率（Recall）最優先】\n"
+        "   - 後段のフィルタリング工程でノイズを除去するため、適合率（Precision）の低下やある程度のノイズ混入は気にせず、取りこぼし（偽陰性）を防ぐことを最優先してください。\n"
+        "   - 現代の標準語だけでなく、歴史的呼称、旧字体・異体字、略称、目録作成者による表記ゆれまで網羅してください。\n"
+        "   - 「既存の参考キーワード」が提示された場合は、それらを踏まえて不足している軸の語を優先的に補完してください。\n"
+        "   - キーワードは文章ではなく、検索にそのまま使える簡潔な単語・複合語にしてください。\n"
+        "   - テーマの性質上、該当語が存在しない軸は無理に捏造せず空配列 [] としてください。\n"
+        "2. 【ドメイン定義生成：判定境界の明確化】\n"
+        "   - domain_definition は後段の AI 精査で「合格／除外」を判定する基準文です。対象に含める資料の範囲と、文字列が似ていても除外すべき典型例を簡潔かつ明確に記述してください。\n"
+        "3. 【事前除外 NDC（NG候補）の慎重な特定】\n"
+        "   - 下表「NDC 二次区分一覧表」を参照し、まず対象テーマの資料が含まれ得る2桁分類を relevant_ndc_codes に整理してください（誤除外防止のための内部確認用）。\n"
+        "   - その上で、生成したキーワードに文字列として偶発的にヒットしやすいが明らかに異分野である NDC コード（2桁または3桁）のみを、事前除外候補として exclude_ndc_codes に出力してください。\n"
+        "   - 取りこぼし（偽陰性）を防ぐため、少しでも関連資料が含まれ得る分野や判断に迷う分類は絶対に exclude_ndc_codes に入れないでください。\n"
+        "   - relevant_ndc_codes に含めた分類（およびその下位分類）は、絶対に exclude_ndc_codes に含めないでください。\n\n"
+        "# キーワード展開の7つの軸（該当がある軸は目安 3〜12 語、カテゴリ内外で重複排除）\n"
+        "1. core_terms（コア概念・同義語・別称）\n"
+        "   - 現代の標準名称、学術用語、一般的な別名・略称。\n"
+        "2. broad_stems（広義語・上位概念・特徴的な語幹）\n"
+        "   - タイトルの一部として含まれ得る広義語・上位概念・短い語幹。\n"
+        "   - 1文字語については、あらゆる分野に頻出する汎用漢字（例：「書」「図」「史」「記」「集」「録」「本」等）の単体出力は避け、その1字自体が対象ドメインを強く特徴づける場合のみ出力してください（該当する1文字が複数認められる場合は複数出力して構いません）。\n"
+        "3. narrower_terms（下位概念・構成要素・具体名）\n"
+        "   - テーマに含まれる具体的な種別、道具・技法、流派・組織、代表的な作品名・固有名詞。\n"
+        "4. historical_terms（歴史的呼称・古語・異名）\n"
+        "   - 過去（近世以前や近代など）に用いられた当時の呼称・古称・当て字・旧名。\n"
+        "5. variants（表記ゆれ・旧字体・異体字・文字種変換）\n"
+        "   - 旧字体・異体字、ひらがな、カタカナ、送り仮名や漢字表記のゆれを優先して網羅してください。\n"
+        "   - 英語・ローマ字表記は原則不要ですが、外来語由来の概念や英語表記が資料名に頻出するテーマなど、必要な場合のみ最小限を含めてください。\n"
+        "6. material_bibliographic（対象テーマ特有の資料形態・書誌語）\n"
+        "   - 当該分野の書名・件名・注記に特有の資料形態や書誌的な語。\n"
+        "   - 全分野に共通する汎用的な物理形態語（「写本」「刊本」「折本」「巻子」「目録」「文書」「資料」等）の単体出力は避け、必要であればテーマ固有語と結合した複合語として出力してください。\n"
+        "7. related_domains（関連領域・隣接分野の語）\n"
+        "   - 直接の名称は含まないが、同じ資料群に収録・分類されやすい隣接概念・周辺ジャンル。\n\n"
+        "# NDC (日本十進分類法) 二次区分一覧表\n"
+        f"{ndc_table_text}\n\n"
+        "# 出力形式\n"
+        "解説・前置き・コードブロック記法は不要です。以下の純粋な JSON オブジェクトのみを出力してください。\n"
         "{\n"
-        '  "theme": "テーマ名",\n'
-        '  "domain_definition": "資料判定用ドメイン定義文",\n'
-        '  "keywords": ["譜", "楽譜", "樂譜", "音譜", "譜面", "曲譜", "音律", "調子本", "謡本", "舞譜", "琴譜", "笛譜", "三味線譜", "聲明譜"],\n'
-        '  "ndc_codes": ["76", "77", "18"],\n'
-        '  "exclude_ndc_codes": ["375", "49", "59", "288", "51"],\n'
-        '  "title_regex": "譜|楽譜|樂譜|音譜|譜面|曲譜|音律|調子本|謡本|舞譜|琴譜|笛譜|三味線譜|聲明譜",\n'
-        '  "desc_regex": "譜|楽譜|樂譜|音譜|譜面|曲譜|音律|調子本|謡本|舞譜|琴譜|笛譜|三味線譜|聲明譜"\n'
+        '  "theme": "正規化したテーマ名",\n'
+        '  "domain_definition": "対象に含める資料の定義と、類似語でも除外すべき対象を明記した判定基準文",\n'
+        '  "keywords_by_category": {\n'
+        '    "core_terms": ["語1", "語2"],\n'
+        '    "broad_stems": ["語3"],\n'
+        '    "narrower_terms": ["語4", "語5"],\n'
+        '    "historical_terms": ["語6"],\n'
+        '    "variants": ["語7", "語8"],\n'
+        '    "material_bibliographic": ["語9"],\n'
+        '    "related_domains": ["語10"]\n'
+        '  },\n'
+        '  "relevant_ndc_codes": ["関連し得る2桁コード（誤除外防止用）"],\n'
+        '  "exclude_ndc_codes": ["事前除外する2桁または3桁コード"]\n'
         "}\n"
     )
 
     user_prompt = f"対象テーマ: {theme_prompt}"
 
-    # --- 1. Google Gemini API 呼び出しロジック ---
+    # --- 1. Google Gemini API 呼び出しロジック (google-genai SDK / Interactions API) ---
     if provider.lower() == "gemini":
-        gemini_key = api_key or os.environ.get("GEMINI_API_KEY", "")
+        gemini_key = resolve_gemini_api_key(api_key)
         if not gemini_key:
-            return _build_fallback_result(theme_prompt, "Gemini APIキーが設定されていません。")
-
-        target_model = model if model and model != "local-model" else "gemini-2.5-flash"
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:generateContent?key={gemini_key}"
-        
-        payload = {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]
-                }
-            ],
-            "generationConfig": {
-                "temperature": 0.3,
-                "responseMimeType": "application/json"
-            }
-        }
+            return _build_fallback_result(theme_prompt, "Gemini APIキーが設定されていません（GEMINI_API_KEY または入力欄を確認してください）。")
 
         try:
-            res = requests.post(url, json=payload, timeout=30)
-            if res.status_code == 200:
-                resp_json = json.loads(res.text, strict=False)
-                text_content = resp_json["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = _safe_json_loads(text_content)
-                parsed["is_fallback"] = False
-                parsed["fallback_reason"] = None
-                return _sanitize_and_sync_result(parsed)
-            else:
-                return _build_fallback_result(theme_prompt, f"Gemini API エラー (Status {res.status_code}): {res.text[:200]}")
+            text_content, used_model = call_gemini_json(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                api_key=gemini_key,
+                model=model or DEFAULT_GEMINI_MODEL,
+                json_schema=QUERY_EXPANSION_JSON_SCHEMA,
+                temperature=0.3,
+                thinking_level="low",
+                max_output_tokens=8192,
+                timeout=120.0,
+                max_retries=3,
+            )
+            parsed = _safe_json_loads(text_content)
+            parsed["is_fallback"] = False
+            parsed["fallback_reason"] = None
+            parsed["used_model"] = used_model
+            return _sanitize_and_sync_result(parsed)
         except Exception as e:
-            return _build_fallback_result(theme_prompt, f"Gemini API 接続例外: {e}")
+            return _build_fallback_result(theme_prompt, f"Gemini API エラー: {e}")
 
     # --- 2. Local LLM / OpenAI 互換 API 呼び出しロジック ---
     else:
@@ -722,6 +787,7 @@ def expand_query_with_llm(
                 parsed = _safe_json_loads(content)
                 parsed["is_fallback"] = False
                 parsed["fallback_reason"] = None
+                parsed["used_model"] = model
                 return _sanitize_and_sync_result(parsed)
             else:
                 return _build_fallback_result(theme_prompt, f"APIエラー Status {res.status_code}: {res.text[:200]}")
@@ -786,30 +852,142 @@ def regex_to_bif_contains(regex_str: str) -> str:
     return " OR ".join([f"'{k}'" for k in kws])
 
 
+def _normalize_ndc_code_list(raw_codes) -> list[str]:
+    """NDCコード入力（listまたはstr）から数字コード（例: '76', '375', '768.2'）を安全に抽出・正規化します。"""
+    if isinstance(raw_codes, str):
+        raw_entries = [raw_codes]
+    elif isinstance(raw_codes, list):
+        raw_entries = [str(entry) for entry in raw_codes if entry is not None]
+    else:
+        return []
+
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for entry in raw_entries:
+        stripped = entry.strip()
+        if not stripped:
+            continue
+        # "76:音楽・舞踊" のようなラベル形式は先にコロン前を取得
+        if ":" in stripped and re.match(r"^\d+(?:\.\d+)?\s*:", stripped):
+            candidates = [stripped.split(":", 1)[0].strip()]
+        else:
+            candidates = [
+                tok.split(":", 1)[0].strip()
+                for tok in re.split(r"[\n,、・/／\s]+", stripped)
+                if tok.strip()
+            ]
+        for code in candidates:
+            if re.match(r"^\d+(?:\.\d+)?$", code) and code not in seen:
+                seen.add(code)
+                normalized.append(code)
+    return normalized
+
+
 def _sanitize_and_sync_result(result: dict) -> dict:
-    """keywords から title_regex および desc_regex を自動連動・確認・補正（包含関係の最適化含む）"""
-    if "keywords" in result and isinstance(result["keywords"], list):
-        kws = [str(k).strip() for k in result["keywords"] if str(k).strip()]
-        result["keywords"] = kws
-        
-        # keywords から包含関係を除外した最適化済み REGEX パターンを作成
-        optimized_kws = optimize_keywords_for_regex(kws)
-        auto_regex = "|".join(optimized_kws)
-        
+    """
+    LLM出力結果（新形式 keywords_by_category / 旧形式 keywords 両対応）を正規化し、
+    keywords の統合・NDC矛盾排除・title_regex / desc_regex の安全生成を行います。
+    """
+    if not isinstance(result, dict):
+        result = {}
+
+    # 1. keywords_by_category および keywords を順序保持でフラット化・重複排除
+    merged_kws: list[str] = []
+    seen_kws: set[str] = set()
+
+    def _add_kw(raw_val):
+        if raw_val is None:
+            return
+        kw_str = str(raw_val).strip()
+        if kw_str and kw_str not in seen_kws:
+            seen_kws.add(kw_str)
+            merged_kws.append(kw_str)
+
+    raw_by_cat = result.get("keywords_by_category")
+    if isinstance(raw_by_cat, dict):
+        cleaned_by_cat: dict[str, list[str]] = {}
+        ordered_keys = list(KEYWORD_CATEGORY_ORDER) + [
+            k for k in raw_by_cat.keys() if k not in KEYWORD_CATEGORY_ORDER
+        ]
+        for cat_key in ordered_keys:
+            if cat_key not in raw_by_cat:
+                continue
+            vals = raw_by_cat.get(cat_key)
+            if isinstance(vals, str):
+                vals = [v.strip() for v in re.split(r"[,、\n]+", vals) if v.strip()]
+            elif not isinstance(vals, list):
+                vals = []
+            cat_list: list[str] = []
+            cat_seen: set[str] = set()
+            for v in vals:
+                s = str(v).strip()
+                if s and s not in cat_seen:
+                    cat_seen.add(s)
+                    cat_list.append(s)
+                _add_kw(s)
+            cleaned_by_cat[cat_key] = cat_list
+        result["keywords_by_category"] = cleaned_by_cat
+
+    raw_flat_kws = result.get("keywords")
+    if isinstance(raw_flat_kws, list):
+        for k in raw_flat_kws:
+            _add_kw(k)
+    elif isinstance(raw_flat_kws, str):
+        for k in re.split(r"[,、\n]+", raw_flat_kws):
+            _add_kw(k)
+
+    if merged_kws:
+        result["keywords"] = merged_kws
+        # title_regex: 全キーワードで包含最適化
+        auto_title_regex = "|".join(optimize_keywords_for_regex(merged_kws))
+        # desc_regex: 説明文検索（2文字以上対象）で1文字語に重要語が食われるのを防ぐため2文字以上のみで最適化
+        multi_char_kws = [k for k in merged_kws if len(k) >= 2]
+        auto_desc_regex = (
+            "|".join(optimize_keywords_for_regex(multi_char_kws))
+            if multi_char_kws
+            else auto_title_regex
+        )
+
         if not result.get("title_regex"):
-            result["title_regex"] = auto_regex
+            result["title_regex"] = auto_title_regex
         else:
             result["title_regex"] = optimize_regex_str(result["title_regex"])
 
         if not result.get("desc_regex"):
-            result["desc_regex"] = auto_regex
+            result["desc_regex"] = auto_desc_regex
         else:
             result["desc_regex"] = optimize_regex_str(result["desc_regex"])
     else:
+        result["keywords"] = []
         if result.get("title_regex"):
             result["title_regex"] = optimize_regex_str(result["title_regex"])
         if result.get("desc_regex"):
             result["desc_regex"] = optimize_regex_str(result["desc_regex"])
+
+    # 2. NDC コードの正規化と対象/除外の矛盾排除
+    #    LLM拡張では無条件全件取得による過剰収集を防ぐため ndc_codes は常に空 [] とし、
+    #    relevant_ndc_codes（および旧形式の ndc_codes）は誤除外防止ガードとしてのみ利用する。
+    relevant_ndc_codes = _normalize_ndc_code_list(result.get("relevant_ndc_codes", []))
+    legacy_ndc_codes = _normalize_ndc_code_list(result.get("ndc_codes", []))
+    protected_ndc_codes: list[str] = []
+    for code in relevant_ndc_codes + legacy_ndc_codes:
+        if code not in protected_ndc_codes:
+            protected_ndc_codes.append(code)
+
+    raw_exclude_ndc = _normalize_ndc_code_list(result.get("exclude_ndc_codes", []))
+    exclude_ndc_codes = [
+        ex for ex in raw_exclude_ndc
+        if not any(ex == inc or ex.startswith(inc) or inc.startswith(ex) for inc in protected_ndc_codes)
+    ]
+    result["relevant_ndc_codes"] = protected_ndc_codes
+    result["ndc_codes"] = []
+    result["exclude_ndc_codes"] = exclude_ndc_codes
+
+    # 3. 文字列フィールドの安全化
+    if "theme" in result and result["theme"] is not None:
+        result["theme"] = str(result["theme"]).strip()
+    if "domain_definition" in result and result["domain_definition"] is not None:
+        result["domain_definition"] = str(result["domain_definition"]).strip()
 
     return result
 
@@ -907,9 +1085,20 @@ def generate_sparql_queries(expansion_result: dict, limit: int = None, **kwargs)
                     )
                   }}"""
     
+    # --- 資料エンティティ限定フィルター (デフォルト有効: 語彙・典拠・外部ノードを除外) ---
+    data_entities_only = expansion_result.get("data_entities_only", True)
+    data_entity_filter_str = (
+        f'FILTER (STRSTARTS(STR(?s), "{DATA_ENTITY_URI_PREFIX}"))'
+        if data_entities_only
+        else ""
+    )
+
     # 共通フィルタ文字列の結合
-    filter_elements = [f for f in [type_filter_str, exclude_ndc_filter_str] if f]
+    filter_elements = [f for f in [data_entity_filter_str, type_filter_str, exclude_ndc_filter_str] if f]
     combined_filter_str = "\n                  ".join(filter_elements) if filter_elements else ""
+    ndc_type_filter_str = "\n                  ".join(
+        [f for f in [data_entity_filter_str, type_filter_str] if f]
+    )
 
     queries = []
     
@@ -1041,7 +1230,7 @@ def generate_sparql_queries(expansion_result: dict, limit: int = None, **kwargs)
                 PREFIX schema: <http://schema.org/>
                 
                 SELECT DISTINCT ?s WHERE {{
-                  {type_filter_str}
+                  {ndc_type_filter_str}
                   {{ ?s schema:genre ?genre . }} UNION {{ ?s schema:about ?genre . }}
                   FILTER (
                     REGEX(STR(?genre), "(ndc[0-9]*[#/]|/ndc/|^)({inc_ndc_pattern})")
@@ -1069,6 +1258,7 @@ def generate_sparql_queries(expansion_result: dict, limit: int = None, **kwargs)
                 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
                 
                 SELECT DISTINCT ?s WHERE {{
+                  {data_entity_filter_str}
                   ?s rdf:type <{tgt_uri}> .
                 }}
                 OFFSET {offset}
